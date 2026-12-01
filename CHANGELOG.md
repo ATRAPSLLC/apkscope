@@ -5,7 +5,7 @@ All notable changes to the `apkscope` crate are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.0] - 2026-11-30
 
 ### Added
 
@@ -62,8 +62,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   bounded by `Limits::metadata_bytes`; names resolved through the string
   table's records; class, function and property names.
 - `jni`: JNI short and long names of native methods (`MangleForJni`).
-- `Limits::metadata_bytes`; `Limits::lineage_nodes` now bounds
-  `Lineage::levels`.
 - `layout`: the view tree (`Layout`, `View`, `ViewKind`), class names as
   the inflater reads them, ids, styles, include targets, `Size`, and every
   attribute; `Arsc::write_resource_name`; `manifest::attribute_id`.
@@ -90,10 +88,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   lambda); `facade_parts` gives a facade's part class names.
 - `benches/parse.rs`: walk, read and index times with allocation counts.
 - `profile`: ART profiles 010, 015 and 016, profile metadata 002, `.dm`.
-- Inflating no longer passes `Limits::inflate_bytes` when the output buffer
-  already has more capacity than the bound.
-- Inflating input that ends before its final block is `Error::Decompress`,
-  not `Error::LimitExceeded`.
 - `Dex::audit` checks the order of class definitions only from version 037,
   as ART does.
 - A class's member streams end with `Error::BadIndex` at the first index
@@ -112,3 +106,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `NoteKind::AuditIncomplete` says where it stopped.
 - `descriptor`: type descriptors and Java names.
 - Foundation: `Error`, `Note` and `Notes`, `Limits`, `Platform`, `Table`.
+
+[0.1.0]: https://github.com/ATRAPSLLC/apkscope/releases/tag/v0.1.0
