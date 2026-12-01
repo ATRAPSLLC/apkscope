@@ -1,0 +1,17 @@
+# cargo-deny configuration. Run with `cargo deny check bans`.
+#
+# Scoped deliberately narrowly: this file holds supply-chain bans on specific
+# compromised releases. Licences and advisories are not checked here.
+
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+
+# Supply-chain: `arrayref` 0.3.10 was published as part of an attack on
+# crates.io. Nothing in this dependency graph uses `arrayref`; the ban keeps a
+# future transitive dependency from pulling the compromised release in
+# silently. The range is open-ended rather than `=0.3.10` because the publishing
+# account is compromised, so any later version is equally untrusted until
+# ownership is confirmed recovered.
+[[bans.deny]]
+crate = "arrayref:>=0.3.10"

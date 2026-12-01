@@ -1,0 +1,100 @@
+[package]
+name = "apkscope-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+apkscope = { path = ".." }
+libfuzzer-sys = "0.4"
+
+# Kept out of any parent workspace: the fuzz crate builds on nightly only.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "dex"
+path = "fuzz_targets/dex.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dalvik"
+path = "fuzz_targets/dalvik.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "zip"
+path = "fuzz_targets/zip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "axml"
+path = "fuzz_targets/axml.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "arsc"
+path = "fuzz_targets/arsc.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "manifest"
+path = "fuzz_targets/manifest.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sign"
+path = "fuzz_targets/sign.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "bundle"
+path = "fuzz_targets/bundle.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "wire"
+path = "fuzz_targets/wire.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "profile"
+path = "fuzz_targets/profile.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "store"
+path = "fuzz_targets/store.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "mutate"
+path = "fuzz_targets/mutate.rs"
+test = false
+doc = false
+bench = false

@@ -1,0 +1,48 @@
+Opened 'container.dex:classes.dex', DEX version '041'
+magic               : 'dex\n041\0'
+checksum            : a0ad3f46
+signature           : 6a7f...755f
+container_size      : 808688
+file_size           : 12368
+header_size         : 120
+header_off          : 0 (0x000000)
+link_size           : 0
+link_off            : 0 (0x000000)
+string_ids_size     : 1136
+string_ids_off      : 12488 (0x0030c8)
+type_ids_size       : 3
+type_ids_off        : 120 (0x000078)
+proto_ids_size      : 1
+proto_ids_off       : 132 (0x000084)
+field_ids_size      : 0
+field_ids_off       : 0 (0x000000)
+method_ids_size     : 1002
+method_ids_off      : 144 (0x000090)
+class_defs_size     : 1
+class_defs_off      : 8160 (0x001fe0)
+data_size           : 0
+data_off            : 0 (0x000000)
+Opened 'container.dex:classes2.dex', DEX version '041'
+magic               : 'dex\n041\0'
+checksum            : 6a5bcf20
+signature           : 6b41...20cc
+container_size      : 808688
+file_size           : 796320
+header_size         : 120
+header_off          : 12368 (0x003050)
+link_size           : 0
+link_off            : 0 (0x000000)
+string_ids_size     : 1136
+string_ids_off      : 12488 (0x0030c8)
+type_ids_size       : 67
+type_ids_off        : 17032 (0x004288)
+proto_ids_size      : 1
+proto_ids_off       : 17300 (0x004394)
+field_ids_size      : 0
+field_ids_off       : 0 (0x000000)
+method_ids_size     : 65066
+method_ids_off      : 17312 (0x0043a0)
+class_defs_size     : 65
+class_defs_off      : 537840 (0x0834f0)
+data_size           : 0
+data_off            : 0 (0x000000)

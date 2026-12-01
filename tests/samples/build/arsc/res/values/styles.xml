@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Fixture" parent="android:Theme.Material.Light">
+        <item name="android:colorAccent">@color/rrggbb</item>
+        <item name="mode">second</item>
+        <item name="edges">top|bottom</item>
+        <item name="size">@dimen/pad</item>
+    </style>
+    <style name="Fixture.Child">
+        <item name="title">child title</item>
+    </style>
+</resources>

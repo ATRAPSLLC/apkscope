@@ -1,0 +1,128 @@
+Package 'org.dexscope.bundle':
+0x7f010000 - array/mixed
+	(default) - [ARRAY] [@drawable/icon, @color/rgb, 7]
+0x7f010001 - array/names
+	(default) - [ARRAY] ["first", @string/app_name, "third", "fourth", "fifth"]
+0x7f010002 - array/numbers
+	(default) - [ARRAY] [1, 2, 3]
+0x7f020000 - attr/anything
+	(default) - [ATTR] {}
+0x7f020001 - attr/edges
+	(default) - [ATTR] {id/both=3, id/bottom=2, id/top=1}
+0x7f020002 - attr/mode
+	(default) - [ATTR] {id/first=1, id/second=2}
+0x7f020003 - attr/size
+	(default) - [ATTR] {}
+0x7f020004 - attr/title
+	(default) - [ATTR] {}
+0x7f030000 - bool/flag
+	(default) - [BOOLEAN] true
+	layout_direction: LAYOUT_DIRECTION_RTL - [BOOLEAN] false
+0x7f040000 - color/aarrggbb
+	(default) - [COLOR_ARGB8] #80336699
+0x7f040001 - color/argb
+	(default) - [COLOR_ARGB4] #88aabbcc
+0x7f040002 - color/rgb
+	(default) - [COLOR_RGB4] #aabbcc
+0x7f040003 - color/rrggbb
+	(default) - [COLOR_RGB8] #336699
+	ui_mode_night: UI_MODE_NIGHT_NIGHT - [COLOR_ARGB8] #ff111111
+0x7f040004 - color/text_color
+	(default) - [REF] ?android:attr/textColorPrimary
+0x7f050000 - dimen/inch
+	(default) - [DIMENSION] 1073741876
+0x7f050001 - dimen/mm
+	(default) - [DIMENSION] 2565
+0x7f050002 - dimen/pad
+	(default) - [DIMENSION] 4097
+	smallest_screen_width_dp: 600 - [DIMENSION] 8193
+	orientation: ORIENTATION_LAND - [DIMENSION] 6145
+0x7f050003 - dimen/pt
+	(default) - [DIMENSION] 3075
+0x7f050004 - dimen/px
+	(default) - [DIMENSION] -768
+0x7f050005 - dimen/ratio
+	(default) - [FLOAT] 1.5
+0x7f050006 - dimen/text
+	(default) - [DIMENSION] 121634850
+0x7f050007 - dimen/whole
+	(default) - [FLOAT] 3.0
+0x7f060000 - drawable/icon
+	density: 120 - [FILE] res/drawable-ldpi-v4/icon.png
+	density: 160 - [FILE] res/drawable-mdpi-v4/icon.png
+	density: 240 - [FILE] res/drawable-hdpi-v4/icon.png
+	density: 320 - [FILE] res/drawable-xhdpi-v4/icon.png
+	density: 480 - [FILE] res/drawable-xxhdpi-v4/icon.png
+	density: 65534
+sdk_version: 26 - [FILE] res/drawable-anydpi-v26/icon.xml
+0x7f060001 - drawable/nothing
+	(default) - [REF] 0x00000000
+0x7f070000 - fraction/half
+	(default) - [FRACTION] 1073741872
+0x7f070001 - fraction/quarter_parent
+	(default) - [FRACTION] 536870961
+0x7f080000 - id/anchor
+	(default) - [ID] <ID>
+0x7f080001 - id/both
+	(default) - [ID] <ID>
+0x7f080002 - id/bottom
+	(default) - [ID] <ID>
+0x7f080003 - id/first
+	(default) - [ID] <ID>
+0x7f080004 - id/other_anchor
+	(default) - [ID] <ID>
+0x7f080005 - id/second
+	(default) - [ID] <ID>
+0x7f080006 - id/top
+	(default) - [ID] <ID>
+0x7f090000 - integer/count
+	(default) - [INT_DECIMAL] 42
+	sdk_version: 26 - [INT_DECIMAL] 26
+0x7f090001 - integer/hex
+	(default) - [INT_HEXADECIMAL] 0x7fffffff
+0x7f090002 - integer/negative
+	(default) - [INT_DECIMAL] -7
+	screen_round: SCREEN_ROUND_ROUND
+sdk_version: 23 - [INT_DECIMAL] -8
+0x7f0a0000 - layout/main
+	(default) - [FILE] res/layout/main.xml
+	orientation: ORIENTATION_LAND - [FILE] res/layout-land/main.xml
+0x7f0b0000 - plurals/apples
+	(default) - [PLURAL] {ONE="one apple", FEW="a few apples", OTHER="%d apples"}
+0x7f0c0000 - raw/data
+	(default) - [FILE] res/raw/data.bin
+0x7f0d0000 - string/alias
+	(default) - [REF] @string/app_name
+0x7f0d0001 - string/app_name
+	(default) - [STR] "dexscope arsc"
+	locale: "fr" - [STR] "dexscope fr"
+	locale: "sr-Latn" - [STR] "dexscope sr-Latn"
+	locale: "en-GB" - [STR] "dexscope en-GB"
+	locale: "de-DE" - [STR] "dexscope de-DE"
+	locale: "es-US" - [STR] "dexscope es-US"
+	locale: "zh-TW" - [STR] "dexscope zh-TW"
+0x7f0d0002 - string/carrier
+	(default) - [STR] "default carrier"
+	mcc: 310
+mnc: 4 - [STR] "carrier 310-004"
+0x7f0d0003 - string/greeting_overlay
+	(default) - [STR] "overlay me"
+0x7f0d0004 - string/long
+	(default) - [STR] "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+0x7f0d0005 - string/path_like
+	(default) - [STR] "res/not/a/file.xml"
+0x7f0d0006 - string/quoted
+	(default) - [STR] "a \"quoted\" value with \\ and \n"
+0x7f0d0007 - string/styled
+	(default) - [STYLED_STR] "Some <b>bold</b> and <i>italic</i> text"
+0x7f0d0008 - string/unicode
+	(default) - [STR] "héllo 中文 😀"
+0x7f0e0000 - style/Fixture
+	(default) - [STYLE] [2, 0x00000003, @dimen/pad, @color/rrggbb]
+0x7f0e0001 - style/Fixture.Child
+	(default) - [STYLE] ["child title"]
+0x7f0f0000 - styleable/FixtureView
+	(default) - [STYLEABLE] [@attr/mode, @attr/edges, @attr/size, @android:attr/text]
+0x7f100000 - xml/prefs
+	(default) - [FILE] res/xml/prefs.xml
+

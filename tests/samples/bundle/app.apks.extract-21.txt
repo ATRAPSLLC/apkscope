@@ -1,0 +1,3 @@
+base-fr.apk
+base-master.apk
+base-mdpi.apk

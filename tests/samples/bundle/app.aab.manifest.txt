@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:versionCode="7" android:versionName="1.7" package="org.dexscope.bundle" platformBuildVersionCode="36" platformBuildVersionName="16">
+      
+  <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="36"/>
+      
+  <application android:icon="@drawable/icon" android:label="@string/app_name">
+            
+    <activity android:exported="true" android:name="org.dexscope.hello.Main">
+                  
+      <intent-filter>
+                        
+        <action android:name="android.intent.action.MAIN"/>
+                        
+        <category android:name="android.intent.category.LAUNCHER"/>
+                    
+      </intent-filter>
+              
+    </activity>
+        
+  </application>
+  
+</manifest>

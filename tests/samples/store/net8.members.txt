@@ -1,0 +1,17 @@
+AndroidManifest.xml
+META-INF/ANDROIDD.RSA
+META-INF/ANDROIDD.SF
+META-INF/MANIFEST.MF
+assemblies/assemblies.arm64_v8a.blob
+assemblies/assemblies.blob
+assemblies/assemblies.manifest
+assemblies/rc.bin
+classes.dex
+lib/arm64-v8a/libSystem.IO.Compression.Native.so
+lib/arm64-v8a/libSystem.Native.so
+lib/arm64-v8a/libSystem.Security.Cryptography.Native.Android.so
+lib/arm64-v8a/libmono-component-marshal-ilgen.so
+lib/arm64-v8a/libmonodroid.so
+lib/arm64-v8a/libmonosgen-2.0.so
+lib/arm64-v8a/libxamarin-app.so
+resources.arsc

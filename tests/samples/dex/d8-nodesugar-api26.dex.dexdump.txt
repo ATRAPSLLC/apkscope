@@ -1,0 +1,2271 @@
+Processing 'd8-nodesugar-api26.dex'...
+Opened 'd8-nodesugar-api26.dex', DEX version '038'
+DEX file header:
+magic               : 'dex\n038\0'
+checksum            : d0b51b15
+signature           : ad68...7b38
+file_size           : 13564
+header_size         : 112
+link_size           : 0
+link_off            : 0 (0x000000)
+string_ids_size     : 269
+string_ids_off      : 112 (0x000070)
+type_ids_size       : 74
+type_ids_off        : 1188 (0x0004a4)
+proto_ids_size      : 64
+proto_ids_off       : 1484 (0x0005cc)
+field_ids_size      : 38
+field_ids_off       : 2252 (0x0008cc)
+method_ids_size     : 103
+method_ids_off      : 2556 (0x0009fc)
+class_defs_size     : 13
+class_defs_off      : 3380 (0x000d34)
+data_size           : 9688
+data_off            : 3876 (0x000f24)
+
+Class #0 header:
+class_idx           : 50
+access_flags        : 1 (0x0001)
+superclass_idx      : 25
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 25
+annotations_off     : 12832 (0x003220)
+class_data_off      : 11843 (0x002e43)
+static_fields_size  : 12
+instance_fields_size: 4
+direct_methods_size : 12
+virtual_methods_size: 4
+
+Class #0 annotations:
+Annotations on field #23 'names'
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "Ljava/util/List<" "Ljava/lang/String;" ">;" }
+Annotations on method #34 '<init>'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "start" }
+Annotations on method #35 'arithmetic'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 0 } names={ "a" "b" }
+Annotations on method #36 'arrays'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "n" }
+Annotations on method #38 'exceptions'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "s" }
+Annotations on method #39 'locked'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "x" }
+Annotations on method #40 'mix'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 0 0 0 0 0 0 } names={ "a" "b" "c" "d" "e" "f" "g" }
+Annotations on method #41 'nativeAdd'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 0 } names={ "a" "b" }
+Annotations on method #42 'packed'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "n" }
+Annotations on method #43 'sparse'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "n" }
+Annotations on method #44 'strings'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "s" }
+Annotations on method #45 'sum'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "values" }
+Annotations on method #47 'types'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "o" }
+
+Class #0            -
+  Class descriptor  : 'Lorg/dexscope/corpus/Basics;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+    #0              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'B'
+      type          : 'B'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : -7
+    #1              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'C'
+      type          : 'C'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 8364
+    #2              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'D'
+      type          : 'D'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : -2.25
+    #3              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'F'
+      type          : 'F'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 1.5
+    #4              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'I'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 305419896
+    #5              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'J'
+      type          : 'J'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : -81985529216486895
+    #6              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'NOTHING'
+      type          : 'Ljava/lang/String;'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : null
+    #7              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'S'
+      type          : 'S'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : -300
+    #8              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'TABLE'
+      type          : '[I'
+      access        : 0x0018 (STATIC FINAL)
+      value         : null
+    #9              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'TEXT'
+      type          : 'Ljava/lang/String;'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : "caf√© Ì†ΩÌ∏Ä ¿Ä end"
+    #10              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'WIDE'
+      type          : '[J'
+      access        : 0x0018 (STATIC FINAL)
+      value         : null
+    #11              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'Z'
+      type          : 'Z'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : true
+  Instance fields   -
+    #0              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'counter'
+      type          : 'I'
+      access        : 0x0042 (PRIVATE VOLATILE)
+    #1              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'lock'
+      type          : 'Ljava/lang/Object;'
+      access        : 0x0012 (PRIVATE FINAL)
+    #2              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'names'
+      type          : 'Ljava/util/List;'
+      access        : 0x0000 ()
+    #3              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'stamp'
+      type          : 'J'
+      access        : 0x0084 (PROTECTED TRANSIENT)
+  Direct methods    -
+    #0              : (in Lorg/dexscope/corpus/Basics;)
+      name          : '<clinit>'
+      type          : '()V'
+      access        : 0x10008 (STATIC CONSTRUCTOR)
+      method_idx    : 32
+      code          -
+      registers     : 1
+      ins           : 0
+      outs          : 0
+      insns size    : 54 16-bit code units
+00137c:                                        |[00137c] org.dexscope.corpus.Basics.<clinit>:()V
+00138c: 1300 0800                              |0000: const/16 v0, #int 8 // #8
+001390: 2300 4300                              |0002: new-array v0, v0, [I // type@0043
+001394: 2600 0e00 0000                         |0004: fill-array-data v0, 00000012 // +0000000e
+00139a: 6900 1100                              |0007: sput-object v0, Lorg/dexscope/corpus/Basics;.TABLE:[I // field@0011
+00139e: 1230                                   |0009: const/4 v0, #int 3 // #3
+0013a0: 2300 4400                              |000a: new-array v0, v0, [J // type@0044
+0013a4: 2600 1a00 0000                         |000c: fill-array-data v0, 00000026 // +0000001a
+0013aa: 6900 1300                              |000f: sput-object v0, Lorg/dexscope/corpus/Basics;.WIDE:[J // field@0013
+0013ae: 0e00                                   |0011: return-void
+0013b0: 0003 0400 0800 0000 0100 0000 0200 ... |0012: array-data (20 units)
+0013d8: 0003 0800 0300 0000 0000 0000 0001 ... |0026: array-data (16 units)
+      catches       : (none)
+      positions     :
+        0x0002 line=18
+        0x000a line=19
+      locals        :
+
+    #1              : (in Lorg/dexscope/corpus/Basics;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 33
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 1
+      insns size    : 18 16-bit code units
+0013f8:                                        |[0013f8] org.dexscope.corpus.Basics.<init>:()V
+001408: 7010 0900 0100                         |0000: invoke-direct {v1}, Ljava/lang/Object;.<init>:()V // method@0009
+00140e: 2200 1900                              |0003: new-instance v0, Ljava/lang/Object; // type@0019
+001412: 7010 0900 0000                         |0005: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0009
+001418: 5b10 1600                              |0008: iput-object v0, v1, Lorg/dexscope/corpus/Basics;.lock:Ljava/lang/Object; // field@0016
+00141c: 2200 2c00                              |000a: new-instance v0, Ljava/util/ArrayList; // type@002c
+001420: 7010 1900 0000                         |000c: invoke-direct {v0}, Ljava/util/ArrayList;.<init>:()V // method@0019
+001426: 5b10 1700                              |000f: iput-object v0, v1, Lorg/dexscope/corpus/Basics;.names:Ljava/util/List; // field@0017
+00142a: 0e00                                   |0011: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=26
+        0x0003 line=23
+        0x000a line=24
+      locals        :
+        0x0000 - 0x0012 reg=1 this Lorg/dexscope/corpus/Basics;
+
+    #2              : (in Lorg/dexscope/corpus/Basics;)
+      name          : '<init>'
+      type          : '(I)V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 34
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 1
+      insns size    : 20 16-bit code units
+00142c:                                        |[00142c] org.dexscope.corpus.Basics.<init>:(I)V
+00143c: 7010 0900 0100                         |0000: invoke-direct {v1}, Ljava/lang/Object;.<init>:()V // method@0009
+001442: 2200 1900                              |0003: new-instance v0, Ljava/lang/Object; // type@0019
+001446: 7010 0900 0000                         |0005: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0009
+00144c: 5b10 1600                              |0008: iput-object v0, v1, Lorg/dexscope/corpus/Basics;.lock:Ljava/lang/Object; // field@0016
+001450: 2200 2c00                              |000a: new-instance v0, Ljava/util/ArrayList; // type@002c
+001454: 7010 1900 0000                         |000c: invoke-direct {v0}, Ljava/util/ArrayList;.<init>:()V // method@0019
+00145a: 5b10 1700                              |000f: iput-object v0, v1, Lorg/dexscope/corpus/Basics;.names:Ljava/util/List; // field@0017
+00145e: 5912 1500                              |0011: iput v2, v1, Lorg/dexscope/corpus/Basics;.counter:I // field@0015
+001462: 0e00                                   |0013: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=29
+        0x0003 line=23
+        0x000a line=24
+        0x0011 line=30
+      locals        :
+        0x0000 - 0x0014 reg=1 this Lorg/dexscope/corpus/Basics;
+        0x0000 - 0x0014 reg=2 (null) I
+
+    #3              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'arithmetic'
+      type          : '(II)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 35
+      code          -
+      registers     : 11
+      ins           : 2
+      outs          : 0
+      insns size    : 61 16-bit code units
+000f6c:                                        |[000f6c] org.dexscope.corpus.Basics.arithmetic:(II)I
+000f7c: 1400 497d feff                         |0000: const v0, #float -nan // #fffe7d49
+000f82: b009                                   |0003: add-int/2addr v9, v0
+000f84: da09 0903                              |0004: mul-int/lit8 v9, v9, #int 3 // #03
+000f88: 1210                                   |0006: const/4 v0, #int 1 // #1
+000f8a: b60a                                   |0007: or-int/2addr v10, v0
+000f8c: b3a9                                   |0008: div-int/2addr v9, v10
+000f8e: dc09 0911                              |0009: rem-int/lit8 v9, v9, #int 17 // #11
+000f92: 122a                                   |000b: const/4 v10, #int 2 // #2
+000f94: b8a9                                   |000c: shl-int/2addr v9, v10
+000f96: b909                                   |000d: shr-int/2addr v9, v0
+000f98: e209 0903                              |000e: ushr-int/lit8 v9, v9, #int 3 // #03
+000f9c: dd09 097f                              |0010: and-int/lit8 v9, v9, #int 127 // #7f
+000fa0: d699 0001                              |0012: or-int/lit16 v9, v9, #int 256 // #0100
+000fa4: df09 0955                              |0014: xor-int/lit8 v9, v9, #int 85 // #55
+000fa8: 7b99                                   |0016: neg-int v9, v9
+000faa: 7c99                                   |0017: not-int v9, v9
+000fac: 8299                                   |0018: int-to-float v9, v9
+000fae: 8991                                   |0019: float-to-double v1, v9
+000fb0: 8b13                                   |001a: double-to-long v3, v1
+000fb2: 8435                                   |001b: long-to-int v5, v3
+000fb4: 8d56                                   |001c: int-to-byte v6, v5
+000fb6: 8e57                                   |001d: int-to-char v7, v5
+000fb8: 8f55                                   |001e: int-to-short v5, v5
+000fba: b076                                   |001f: add-int/2addr v6, v7
+000fbc: b056                                   |0020: add-int/2addr v6, v5
+000fbe: 1505 0040                              |0021: const/high16 v5, #int 1073741824 // #4000
+000fc2: 2d09 0905                              |0023: cmpl-float v9, v9, v5
+000fc6: 1205                                   |0025: const/4 v5, #int 0 // #0
+000fc8: 3d09 0300                              |0026: if-lez v9, 0029 // +0003
+000fcc: 2802                                   |0028: goto 002a // +0002
+000fce: 0150                                   |0029: move v0, v5
+000fd0: b006                                   |002a: add-int/2addr v6, v0
+000fd2: 1907 f03f                              |002b: const-wide/high16 v7, #long 4607182418800017408 // #3ff0
+000fd6: 3009 0107                              |002d: cmpg-double v9, v1, v7
+000fda: 3b09 0300                              |002f: if-gez v9, 0032 // +0003
+000fde: 2802                                   |0031: goto 0033 // +0002
+000fe0: 015a                                   |0032: move v10, v5
+000fe2: b0a6                                   |0033: add-int/2addr v6, v10
+000fe4: 1609 0300                              |0034: const-wide/16 v9, #int 3 // #3
+000fe8: 3109 0309                              |0036: cmp-long v9, v3, v9
+000fec: 3909 0300                              |0038: if-nez v9, 003b // +0003
+000ff0: 1245                                   |003a: const/4 v5, #int 4 // #4
+000ff2: b056                                   |003b: add-int/2addr v6, v5
+000ff4: 0f06                                   |003c: return v6
+      catches       : (none)
+      positions     :
+        0x0008 line=70
+        0x0009 line=71
+      locals        :
+        0x0000 - 0x003d reg=9 (null) I
+        0x0000 - 0x003d reg=10 (null) I
+
+    #4              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'arrays'
+      type          : '(I)[[I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 36
+      code          -
+      registers     : 7
+      ins           : 1
+      outs          : 3
+      insns size    : 78 16-bit code units
+0011e4:                                        |[0011e4] org.dexscope.corpus.Basics.arrays:(I)[[I
+0011f4: d800 0601                              |0000: add-int/lit8 v0, v6, #int 1 // #01
+0011f8: 1221                                   |0002: const/4 v1, #int 2 // #2
+0011fa: 2311 4300                              |0003: new-array v1, v1, [I // type@0043
+0011fe: 1212                                   |0005: const/4 v2, #int 1 // #1
+001200: 4b00 0102                              |0006: aput v0, v1, v2
+001204: 1200                                   |0008: const/4 v0, #int 0 // #0
+001206: 4b06 0100                              |0009: aput v6, v1, v0
+00120a: 6203 0000                              |000b: sget-object v3, Ljava/lang/Integer;.TYPE:Ljava/lang/Class; // field@0000
+00120e: 7120 1800 1300                         |000d: invoke-static {v3, v1}, Ljava/lang/reflect/Array;.newInstance:(Ljava/lang/Class;[I)Ljava/lang/Object; // method@0018
+001214: 0c01                                   |0010: move-result-object v1
+001216: 1f01 4900                              |0011: check-cast v1, [[I // type@0049
+00121a: 7110 0800 0600                         |0013: invoke-static {v6}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0008
+001220: 0c03                                   |0016: move-result-object v3
+001222: 1204                                   |0017: const/4 v4, #int 0 // #0
+001224: 1a05 9b00                              |0018: const-string v5, "a" // string@009b
+001228: 2430 4500 3504                         |001a: filled-new-array {v5, v3, v4}, [Ljava/lang/Object; // type@0045
+00122e: 1a03 0901                              |001d: const-string v3, "y" // string@0109
+001232: 1a04 0a01                              |001f: const-string v4, "z" // string@010a
+001236: 1a05 0801                              |0021: const-string v5, "x" // string@0108
+00123a: 2430 4600 3504                         |0023: filled-new-array {v5, v3, v4}, [Ljava/lang/String; // type@0046
+001240: 1233                                   |0026: const/4 v3, #int 3 // #3
+001242: 2333 4200                              |0027: new-array v3, v3, [D // type@0042
+001246: 2603 1500 0000                         |0029: fill-array-data v3, 0000003e // +00000015
+00124c: 4604 0100                              |002c: aget-object v4, v1, v0
+001250: 4502 0302                              |002e: aget-wide v2, v3, v2
+001254: 8a22                                   |0030: double-to-int v2, v2
+001256: 1303 0900                              |0031: const/16 v3, #int 9 // #9
+00125a: b023                                   |0033: add-int/2addr v3, v2
+00125c: 6202 1100                              |0034: sget-object v2, Lorg/dexscope/corpus/Basics;.TABLE:[I // field@0011
+001260: 2125                                   |0036: array-length v5, v2
+001262: b456                                   |0037: rem-int/2addr v6, v5
+001264: 4406 0206                              |0038: aget v6, v2, v6
+001268: b063                                   |003a: add-int/2addr v3, v6
+00126a: 4b03 0400                              |003b: aput v3, v4, v0
+00126e: 1101                                   |003d: return-object v1
+001270: 0003 0800 0300 0000 0000 0000 0000 ... |003e: array-data (16 units)
+      catches       : (none)
+      positions     :
+        0x0003 line=122
+        0x0013 line=123
+        0x001d line=124
+        0x0027 line=126
+        0x002c line=127
+      locals        :
+        0x0000 - 0x004e reg=6 (null) I
+
+    #5              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'exceptions'
+      type          : '(Ljava/lang/String;)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 38
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 2
+      insns size    : 41 16-bit code units
+000ff8:                                        |[000ff8] org.dexscope.corpus.Basics.exceptions:(Ljava/lang/String;)I
+001008: 7110 0700 0200                         |0000: invoke-static {v2}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@0007
+00100e: 0a00                                   |0003: move-result v0
+001010: 3a00 0500                              |0004: if-ltz v0, 0009 // +0005
+001014: d800 0064                              |0006: add-int/lit8 v0, v0, #int 100 // #64
+001018: 2813                                   |0008: goto 001b // +0013
+00101a: 2201 1500                              |0009: new-instance v1, Ljava/lang/IllegalArgumentException; // type@0015
+00101e: fc10 0000 0000                         |000b: invoke-custom {v0}, call_site@0000
+001024: 0c00                                   |000e: move-result-object v0
+001026: 7020 0500 0100                         |000f: invoke-direct {v1, v0}, Ljava/lang/IllegalArgumentException;.<init>:(Ljava/lang/String;)V // method@0005
+00102c: 2701                                   |0012: throw v1
+00102e: 1300 6100                              |0013: const/16 v0, #int 97 // #61
+001032: 2806                                   |0015: goto 001b // +0006
+001034: 1300 6200                              |0016: const/16 v0, #int 98 // #62
+001038: 2803                                   |0018: goto 001b // +0003
+00103a: 1300 6300                              |0019: const/16 v0, #int 99 // #63
+00103e: 6e10 0e00 0200                         |001b: invoke-virtual {v2}, Ljava/lang/String;.length:()I // method@000e
+001044: 0a02                                   |001e: move-result v2
+001046: d802 02fd                              |001f: add-int/lit8 v2, v2, #int -3 // #fd
+00104a: b320                                   |0021: div-int/2addr v0, v2
+00104c: df02 0001                              |0022: xor-int/lit8 v2, v0, #int 1 // #01
+001050: 2804                                   |0024: goto 0028 // +0004
+001052: 0d02                                   |0025: move-exception v2
+001054: 2702                                   |0026: throw v2
+001056: 1202                                   |0027: const/4 v2, #int 0 // #0
+001058: 0f02                                   |0028: return v2
+      catches       : 3
+        0x0000 - 0x0013
+          Ljava/lang/NumberFormatException; -> 0x0019
+          Ljava/lang/IllegalArgumentException; -> 0x0016
+          Ljava/lang/ArithmeticException; -> 0x0016
+          <any> -> 0x0013
+        0x001b - 0x0022
+          <any> -> 0x0025
+        0x0026 - 0x0027
+          Ljava/lang/RuntimeException; -> 0x0027
+      positions     :
+        0x0000 line=134
+        0x0009 line=136
+        0x001b line=149
+        0x0026 line=152
+      locals        :
+        0x0000 - 0x0029 reg=2 (null) Ljava/lang/String;
+
+    #6              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'mix'
+      type          : '(JDIFSBC)J'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 40
+      code          -
+      registers     : 15
+      ins           : 9
+      outs          : 0
+      insns size    : 46 16-bit code units
+001310:                                        |[001310] org.dexscope.corpus.Basics.mix:(JDIFSBC)J
+001320: 8b80                                   |0000: double-to-long v0, v8
+001322: c260                                   |0001: xor-long/2addr v0, v6
+001324: 81a2                                   |0002: int-to-long v2, v10
+001326: 1604 1f00                              |0003: const-wide/16 v4, #int 31 // #1f
+00132a: bd42                                   |0005: mul-long/2addr v2, v4
+00132c: bb20                                   |0006: add-long/2addr v0, v2
+00132e: 150a e040                              |0007: const/high16 v10, #int 1088421888 // #40e0
+001332: c8ab                                   |0009: mul-float/2addr v11, v10
+001334: 88ba                                   |000a: float-to-long v10, v11
+001336: bca0                                   |000b: sub-long/2addr v0, v10
+001338: dd0a 0c07                              |000c: and-int/lit8 v10, v12, #int 7 // #07
+00133c: a30a 000a                              |000e: shl-long v10, v0, v10
+001340: 121c                                   |0010: const/4 v12, #int 1 // #1
+001342: c4ca                                   |0011: shr-long/2addr v10, v12
+001344: dd0d 0d03                              |0012: and-int/lit8 v13, v13, #int 3 // #03
+001348: c5da                                   |0014: ushr-long/2addr v10, v13
+00134a: 81ed                                   |0015: int-to-long v13, v14
+00134c: c1da                                   |0016: or-long/2addr v10, v13
+00134e: 160d 00ff                              |0017: const-wide/16 v13, #int -256 // #ff00
+001352: c0da                                   |0019: and-long/2addr v10, v13
+001354: 170d 4342 0f00                         |001a: const-wide/32 v13, #float 1.4013e-39 // #000f4243
+00135a: bfda                                   |001d: rem-long/2addr v10, v13
+00135c: 190d 0840                              |001e: const-wide/high16 v13, #long 4613937818241073152 // #4008
+001360: ced8                                   |0020: div-double/2addr v8, v13
+001362: 8b88                                   |0021: double-to-long v8, v8
+001364: bb8a                                   |0022: add-long/2addr v10, v8
+001366: 1608 0000                              |0023: const-wide/16 v8, #int 0 // #0
+00136a: 3106 0608                              |0025: cmp-long v6, v6, v8
+00136e: 3d06 0300                              |0027: if-lez v6, 002a // +0003
+001372: 2802                                   |0029: goto 002b // +0002
+001374: 12fc                                   |002a: const/4 v12, #int -1 // #ff
+001376: 81c6                                   |002b: int-to-long v6, v12
+001378: bc6a                                   |002c: sub-long/2addr v10, v6
+00137a: 100a                                   |002d: return-wide v10
+      catches       : (none)
+      positions     :
+        0x001d line=62
+      locals        :
+        0x0000 - 0x002e reg=6 (null) J
+        0x0000 - 0x002e reg=8 (null) D
+        0x0000 - 0x002e reg=10 (null) I
+        0x0000 - 0x002e reg=11 (null) F
+        0x0000 - 0x002e reg=12 (null) S
+        0x0000 - 0x002e reg=13 (null) B
+        0x0000 - 0x002e reg=14 (null) C
+
+    #7              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'nativeAdd'
+      type          : '(II)I'
+      access        : 0x0109 (PUBLIC STATIC NATIVE)
+      method_idx    : 41
+      code          : (none)
+
+    #8              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'packed'
+      type          : '(I)Ljava/lang/String;'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 42
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 0
+      insns size    : 32 16-bit code units
+001290:                                        |[001290] org.dexscope.corpus.Basics.packed:(I)Ljava/lang/String;
+0012a0: 3801 1d00                              |0000: if-eqz v1, 001d // +001d
+0012a4: 1210                                   |0002: const/4 v0, #int 1 // #1
+0012a6: 3201 1700                              |0003: if-eq v1, v0, 001a // +0017
+0012aa: 1220                                   |0005: const/4 v0, #int 2 // #2
+0012ac: 3201 1100                              |0006: if-eq v1, v0, 0017 // +0011
+0012b0: 1230                                   |0008: const/4 v0, #int 3 // #3
+0012b2: 3201 0b00                              |0009: if-eq v1, v0, 0014 // +000b
+0012b6: 1240                                   |000b: const/4 v0, #int 4 // #4
+0012b8: 3201 0500                              |000c: if-eq v1, v0, 0011 // +0005
+0012bc: 1a01 d800                              |000e: const-string v1, "many" // string@00d8
+0012c0: 1101                                   |0010: return-object v1
+0012c2: 1a01 b900                              |0011: const-string v1, "four" // string@00b9
+0012c6: 1101                                   |0013: return-object v1
+0012c8: 1a01 fb00                              |0014: const-string v1, "three" // string@00fb
+0012cc: 1101                                   |0016: return-object v1
+0012ce: 1a01 ff00                              |0017: const-string v1, "two" // string@00ff
+0012d2: 1101                                   |0019: return-object v1
+0012d4: 1a01 e800                              |001a: const-string v1, "one" // string@00e8
+0012d8: 1101                                   |001c: return-object v1
+0012da: 1a01 0b01                              |001d: const-string v1, "zero" // string@010b
+0012de: 1101                                   |001f: return-object v1
+      catches       : (none)
+      positions     :
+        0x000e line=97
+        0x0011 line=96
+        0x0014 line=95
+        0x0017 line=94
+        0x001a line=93
+        0x001d line=92
+      locals        :
+        0x0000 - 0x0020 reg=1 (null) I
+
+    #9              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'sparse'
+      type          : '(I)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 43
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 0
+      insns size    : 32 16-bit code units
+0010bc:                                        |[0010bc] org.dexscope.corpus.Basics.sparse:(I)I
+0010cc: 1300 18fc                              |0000: const/16 v0, #int -1000 // #fc18
+0010d0: 3201 1c00                              |0002: if-eq v1, v0, 001e // +001c
+0010d4: 1270                                   |0004: const/4 v0, #int 7 // #7
+0010d6: 3201 1700                              |0005: if-eq v1, v0, 001c // +0017
+0010da: 1300 0010                              |0007: const/16 v0, #int 4096 // #1000
+0010de: 3201 1100                              |0009: if-eq v1, v0, 001a // +0011
+0010e2: 1500 1000                              |000b: const/high16 v0, #int 1048576 // #10
+0010e6: 3201 0b00                              |000d: if-eq v1, v0, 0018 // +000b
+0010ea: 1400 ffff ff7f                         |000f: const v0, #float nan // #7fffffff
+0010f0: 3201 0400                              |0012: if-eq v1, v0, 0016 // +0004
+0010f4: 1201                                   |0014: const/4 v1, #int 0 // #0
+0010f6: 0f01                                   |0015: return v1
+0010f8: 1251                                   |0016: const/4 v1, #int 5 // #5
+0010fa: 0f01                                   |0017: return v1
+0010fc: 1241                                   |0018: const/4 v1, #int 4 // #4
+0010fe: 0f01                                   |0019: return v1
+001100: 1231                                   |001a: const/4 v1, #int 3 // #3
+001102: 0f01                                   |001b: return v1
+001104: 1221                                   |001c: const/4 v1, #int 2 // #2
+001106: 0f01                                   |001d: return v1
+001108: 1211                                   |001e: const/4 v1, #int 1 // #1
+00110a: 0f01                                   |001f: return v1
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #10              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'strings'
+      type          : '(Ljava/lang/String;)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 44
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 2
+      insns size    : 80 16-bit code units
+00110c:                                        |[00110c] org.dexscope.corpus.Basics.strings:(Ljava/lang/String;)I
+00111c: 6e10 0c00 0400                         |0000: invoke-virtual {v4}, Ljava/lang/String;.hashCode:()I // method@000c
+001122: 6e10 0c00 0400                         |0003: invoke-virtual {v4}, Ljava/lang/String;.hashCode:()I // method@000c
+001128: 0a00                                   |0006: move-result v0
+00112a: 1221                                   |0007: const/4 v1, #int 2 // #2
+00112c: 1212                                   |0008: const/4 v2, #int 1 // #1
+00112e: 12f3                                   |0009: const/4 v3, #int -1 // #ff
+001130: 2c00 2e00 0000                         |000a: sparse-switch v0, 00000038 // +0000002e
+001136: 0134                                   |000d: move v4, v3
+001138: 2821                                   |000e: goto 002f // +0021
+00113a: 1a00 bb00                              |000f: const-string v0, "gamma" // string@00bb
+00113e: 6e20 0b00 0400                         |0011: invoke-virtual {v4, v0}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@000b
+001144: 0a04                                   |0014: move-result v4
+001146: 3904 0300                              |0015: if-nez v4, 0018 // +0003
+00114a: 28f6                                   |0017: goto 000d // -000a
+00114c: 0114                                   |0018: move v4, v1
+00114e: 2816                                   |0019: goto 002f // +0016
+001150: 1a00 9e00                              |001a: const-string v0, "alpha" // string@009e
+001154: 6e20 0b00 0400                         |001c: invoke-virtual {v4, v0}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@000b
+00115a: 0a04                                   |001f: move-result v4
+00115c: 3904 0300                              |0020: if-nez v4, 0023 // +0003
+001160: 28eb                                   |0022: goto 000d // -0015
+001162: 0124                                   |0023: move v4, v2
+001164: 280b                                   |0024: goto 002f // +000b
+001166: 1a00 a400                              |0025: const-string v0, "beta" // string@00a4
+00116a: 6e20 0b00 0400                         |0027: invoke-virtual {v4, v0}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@000b
+001170: 0a04                                   |002a: move-result v4
+001172: 3904 0300                              |002b: if-nez v4, 002e // +0003
+001176: 28e0                                   |002d: goto 000d // -0020
+001178: 1204                                   |002e: const/4 v4, #int 0 // #0
+00117a: 2b04 1700 0000                         |002f: packed-switch v4, 00000046 // +00000017
+001180: 0f03                                   |0032: return v3
+001182: 1234                                   |0033: const/4 v4, #int 3 // #3
+001184: 0f04                                   |0034: return v4
+001186: 0f02                                   |0035: return v2
+001188: 0f01                                   |0036: return v1
+00118a: 0000                                   |0037: nop // spacer
+00118c: 0002 0300 f015 2e00 5eb1 8905 a733 ... |0038: sparse-switch-data (14 units)
+0011a8: 0001 0300 0000 0000 0700 0000 0600 ... |0046: packed-switch-data (10 units)
+      catches       : (none)
+      positions     :
+        0x0000 line=113
+      locals        :
+        0x0000 - 0x0050 reg=4 (null) Ljava/lang/String;
+
+    #11              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'sum'
+      type          : '([I)I'
+      access        : 0x0089 (PUBLIC STATIC VARARGS)
+      method_idx    : 45
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 0
+      insns size    : 12 16-bit code units
+0011bc:                                        |[0011bc] org.dexscope.corpus.Basics.sum:([I)I
+0011cc: 2140                                   |0000: array-length v0, v4
+0011ce: 1201                                   |0001: const/4 v1, #int 0 // #0
+0011d0: 0112                                   |0002: move v2, v1
+0011d2: 3501 0800                              |0003: if-ge v1, v0, 000b // +0008
+0011d6: 4403 0401                              |0005: aget v3, v4, v1
+0011da: b032                                   |0007: add-int/2addr v2, v3
+0011dc: d801 0101                              |0008: add-int/lit8 v1, v1, #int 1 // #01
+0011e0: 28f9                                   |000a: goto 0003 // -0007
+0011e2: 0f02                                   |000b: return v2
+      catches       : (none)
+      positions     :
+        0x0000 line=47
+      locals        :
+        0x0000 - 0x000c reg=4 (null) [I
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'bump'
+      type          : '()V'
+      access        : 0x20001 (PUBLIC DECLARED_SYNCHRONIZED)
+      method_idx    : 37
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 0
+      insns size    : 12 16-bit code units
+001464:                                        |[001464] org.dexscope.corpus.Basics.bump:()V
+001474: 1d01                                   |0000: monitor-enter v1
+001476: 5210 1500                              |0001: iget v0, v1, Lorg/dexscope/corpus/Basics;.counter:I // field@0015
+00147a: d800 0001                              |0003: add-int/lit8 v0, v0, #int 1 // #01
+00147e: 5910 1500                              |0005: iput v0, v1, Lorg/dexscope/corpus/Basics;.counter:I // field@0015
+001482: 1e01                                   |0007: monitor-exit v1
+001484: 0e00                                   |0008: return-void
+001486: 0d00                                   |0009: move-exception v0
+001488: 1e01                                   |000a: monitor-exit v1
+00148a: 2700                                   |000b: throw v0
+      catches       : 2
+        0x0001 - 0x0007
+          <any> -> 0x0009
+        0x000a - 0x000b
+          <any> -> 0x0009
+      positions     :
+        0x0001 line=36
+        0x0007 line=37
+      locals        :
+        0x0000 - 0x000c reg=1 this Lorg/dexscope/corpus/Basics;
+
+    #1              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'locked'
+      type          : '(I)I'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 39
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 0
+      insns size    : 13 16-bit code units
+001084:                                        |[001084] org.dexscope.corpus.Basics.locked:(I)I
+001094: 5410 1600                              |0000: iget-object v0, v1, Lorg/dexscope/corpus/Basics;.lock:Ljava/lang/Object; // field@0016
+001098: 1d00                                   |0002: monitor-enter v0
+00109a: da02 0202                              |0003: mul-int/lit8 v2, v2, #int 2 // #02
+00109e: 5211 1500                              |0005: iget v1, v1, Lorg/dexscope/corpus/Basics;.counter:I // field@0015
+0010a2: b012                                   |0007: add-int/2addr v2, v1
+0010a4: 1e00                                   |0008: monitor-exit v0
+0010a6: 0f02                                   |0009: return v2
+0010a8: 0d01                                   |000a: move-exception v1
+0010aa: 1e00                                   |000b: monitor-exit v0
+0010ac: 2701                                   |000c: throw v1
+      catches       : 1
+        0x0005 - 0x000c
+          <any> -> 0x000a
+      positions     :
+        0x0000 line=40
+        0x0005 line=41
+        0x000b line=42
+      locals        :
+        0x0000 - 0x000d reg=1 this Lorg/dexscope/corpus/Basics;
+        0x0000 - 0x000d reg=2 (null) I
+
+    #2              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'toString'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 46
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 4
+      insns size    : 15 16-bit code units
+0012e0:                                        |[0012e0] org.dexscope.corpus.Basics.toString:()Ljava/lang/String;
+0012f0: 5230 1500                              |0000: iget v0, v3, Lorg/dexscope/corpus/Basics;.counter:I // field@0015
+0012f4: 5331 1800                              |0002: iget-wide v1, v3, Lorg/dexscope/corpus/Basics;.stamp:J // field@0018
+0012f8: 5433 1700                              |0004: iget-object v3, v3, Lorg/dexscope/corpus/Basics;.names:Ljava/util/List; // field@0017
+0012fc: 7110 1000 0300                         |0006: invoke-static {v3}, Ljava/lang/String;.valueOf:(Ljava/lang/Object;)Ljava/lang/String; // method@0010
+001302: 0c03                                   |0009: move-result-object v3
+001304: fc40 0100 1032                         |000a: invoke-custom {v0, v1, v2, v3}, call_site@0001
+00130a: 0c03                                   |000d: move-result-object v3
+00130c: 1103                                   |000e: return-object v3
+      catches       : (none)
+      positions     :
+        0x0000 line=171
+      locals        :
+        0x0000 - 0x000f reg=3 this Lorg/dexscope/corpus/Basics;
+
+    #3              : (in Lorg/dexscope/corpus/Basics;)
+      name          : 'types'
+      type          : '(Ljava/lang/Object;)Z'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 47
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 1
+      insns size    : 28 16-bit code units
+000f24:                                        |[000f24] org.dexscope.corpus.Basics.types:(Ljava/lang/Object;)Z
+000f34: 2040 1c00                              |0000: instance-of v0, v4, Ljava/lang/String; // type@001c
+000f38: 3800 0900                              |0002: if-eqz v0, 000b // +0009
+000f3c: 1f04 1c00                              |0004: check-cast v4, Ljava/lang/String; // type@001c
+000f40: 6e10 0d00 0400                         |0006: invoke-virtual {v4}, Ljava/lang/String;.isEmpty:()Z // method@000d
+000f46: 0a03                                   |0009: move-result v3
+000f48: 0f03                                   |000a: return v3
+000f4a: 2040 4700                              |000b: instance-of v0, v4, [Lorg/dexscope/corpus/Basics; // type@0047
+000f4e: 1211                                   |000d: const/4 v1, #int 1 // #1
+000f50: 1202                                   |000e: const/4 v2, #int 0 // #0
+000f52: 3800 0900                              |000f: if-eqz v0, 0018 // +0009
+000f56: 1f04 4700                              |0011: check-cast v4, [Lorg/dexscope/corpus/Basics; // type@0047
+000f5a: 2143                                   |0013: array-length v3, v4
+000f5c: 3d03 0300                              |0014: if-lez v3, 0017 // +0003
+000f60: 0f01                                   |0016: return v1
+000f62: 0f02                                   |0017: return v2
+000f64: 3334 0300                              |0018: if-ne v4, v3, 001b // +0003
+000f68: 0f01                                   |001a: return v1
+000f6a: 0f02                                   |001b: return v2
+      catches       : (none)
+      positions     :
+        0x0000 line=160
+        0x0004 line=161
+        0x000b line=163
+        0x0011 line=164
+      locals        :
+        0x0000 - 0x001c reg=3 this Lorg/dexscope/corpus/Basics;
+        0x0000 - 0x001c reg=4 (null) Ljava/lang/Object;
+
+  source_file_idx   : 25 (Basics.java)
+
+Class #1 header:
+class_idx           : 51
+access_flags        : 1 (0x0001)
+superclass_idx      : 25
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 35
+annotations_off     : 12952 (0x003298)
+class_data_off      : 11953 (0x002eb1)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 3
+virtual_methods_size: 0
+
+Class #1 annotations:
+Annotations on method #49 'call'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "x" }
+  VISIBILITY_SYSTEM Ldalvik/annotation/Throws; value={ Ljava/lang/Throwable; }
+Annotations on method #50 'twice'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "x" }
+
+Class #1            -
+  Class descriptor  : 'Lorg/dexscope/corpus/Handles;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/corpus/Handles;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 48
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+001520:                                        |[001520] org.dexscope.corpus.Handles.<init>:()V
+001530: 7010 0900 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0009
+001536: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=8
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/corpus/Handles;
+
+    #1              : (in Lorg/dexscope/corpus/Handles;)
+      name          : 'call'
+      type          : '(I)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 49
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 4
+      insns size    : 44 16-bit code units
+0014a0:                                        |[0014a0] org.dexscope.corpus.Handles.call:(I)I
+0014b0: 7100 1500 0000                         |0000: invoke-static {}, Ljava/lang/invoke/MethodHandles;.lookup:()Ljava/lang/invoke/MethodHandles$Lookup; // method@0015
+0014b6: 0c00                                   |0003: move-result-object v0
+0014b8: 6201 0000                              |0004: sget-object v1, Ljava/lang/Integer;.TYPE:Ljava/lang/Class; // field@0000
+0014bc: 6202 0000                              |0006: sget-object v2, Ljava/lang/Integer;.TYPE:Ljava/lang/Class; // field@0000
+0014c0: 7120 1600 2100                         |0008: invoke-static {v1, v2}, Ljava/lang/invoke/MethodType;.methodType:(Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/invoke/MethodType; // method@0016
+0014c6: 0c01                                   |000b: move-result-object v1
+0014c8: 1c02 3300                              |000c: const-class v2, Lorg/dexscope/corpus/Handles; // type@0033
+0014cc: 1a03 fe00                              |000e: const-string v3, "twice" // string@00fe
+0014d0: 6e40 1400 2013                         |0010: invoke-virtual {v0, v2, v3, v1}, Ljava/lang/invoke/MethodHandles$Lookup;.findStatic:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/MethodHandle; // method@0014
+0014d6: 0c00                                   |0013: move-result-object v0
+0014d8: fa20 1300 4000 0500                    |0014: invoke-polymorphic {v0, v4}, Ljava/lang/invoke/MethodHandle;.invokeExact:([Ljava/lang/Object;)Ljava/lang/Object;, (I)I // method@0013, proto@0005
+0014e0: 0a01                                   |0018: move-result v1
+0014e2: d804 0401                              |0019: add-int/lit8 v4, v4, #int 1 // #01
+0014e6: 7110 0800 0400                         |001b: invoke-static {v4}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0008
+0014ec: 0c04                                   |001e: move-result-object v4
+0014ee: fa20 1200 4000 1800                    |001f: invoke-polymorphic {v0, v4}, Ljava/lang/invoke/MethodHandle;.invoke:([Ljava/lang/Object;)Ljava/lang/Object;, (Ljava/lang/Integer;)Ljava/lang/Object; // method@0012, proto@0018
+0014f6: 0c04                                   |0023: move-result-object v4
+0014f8: 1f04 1700                              |0024: check-cast v4, Ljava/lang/Integer; // type@0017
+0014fc: 6e10 0600 0400                         |0026: invoke-virtual {v4}, Ljava/lang/Integer;.intValue:()I // method@0006
+001502: 0a04                                   |0029: move-result v4
+001504: b041                                   |002a: add-int/2addr v1, v4
+001506: 0f01                                   |002b: return v1
+      catches       : (none)
+      positions     :
+        0x0000 line=14
+        0x0008 line=15
+        0x0014 line=16
+        0x001b line=17
+        0x0024 line=18
+      locals        :
+        0x0000 - 0x002c reg=4 (null) I
+
+    #2              : (in Lorg/dexscope/corpus/Handles;)
+      name          : 'twice'
+      type          : '(I)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 50
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 0
+      insns size    : 3 16-bit code units
+001508:                                        |[001508] org.dexscope.corpus.Handles.twice:(I)I
+001518: da00 0002                              |0000: mul-int/lit8 v0, v0, #int 2 // #02
+00151c: 0f00                                   |0002: return v0
+      catches       : (none)
+      positions     :
+      locals        :
+
+  Virtual methods   -
+  source_file_idx   : 35 (Handles.java)
+
+Class #2 header:
+class_idx           : 52
+access_flags        : 0 (0x0000)
+superclass_idx      : 25
+interfaces_off      : 6992 (0x001b50)
+source_file_idx     : 130
+annotations_off     : 12984 (0x0032b8)
+class_data_off      : 11971 (0x002ec3)
+static_fields_size  : 0
+instance_fields_size: 2
+direct_methods_size : 1
+virtual_methods_size: 1
+
+Class #2 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingMethod; value=lambdas
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=0 name=null
+Annotations on method #51 '<init>'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 32784 4112 } names={ "this$0" "val$base" }
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "()V" }
+
+Class #2            -
+  Class descriptor  : 'Lorg/dexscope/corpus/Shapes$1;'
+  Access flags      : 0x0000 ()
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+    #0              : 'Ljava/lang/Runnable;'
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$1;)
+      name          : 'this$0'
+      type          : 'Lorg/dexscope/corpus/Shapes;'
+      access        : 0x1010 (FINAL SYNTHETIC)
+    #1              : (in Lorg/dexscope/corpus/Shapes$1;)
+      name          : 'val$base'
+      type          : 'I'
+      access        : 0x1010 (FINAL SYNTHETIC)
+  Direct methods    -
+    #0              : (in Lorg/dexscope/corpus/Shapes$1;)
+      name          : '<init>'
+      type          : '(Lorg/dexscope/corpus/Shapes;I)V'
+      access        : 0x10000 (CONSTRUCTOR)
+      method_idx    : 51
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 1
+      insns size    : 8 16-bit code units
+001574:                                        |[001574] org.dexscope.corpus.Shapes$1.<init>:(Lorg/dexscope/corpus/Shapes;I)V
+001584: 5b01 1900                              |0000: iput-object v1, v0, Lorg/dexscope/corpus/Shapes$1;.this$0:Lorg/dexscope/corpus/Shapes; // field@0019
+001588: 5902 1a00                              |0002: iput v2, v0, Lorg/dexscope/corpus/Shapes$1;.val$base:I // field@001a
+00158c: 7010 0900 0000                         |0004: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0009
+001592: 0e00                                   |0007: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=153
+      locals        :
+        0x0000 - 0x0008 reg=0 this Lorg/dexscope/corpus/Shapes$1;
+        0x0000 - 0x0008 reg=1 (null) Lorg/dexscope/corpus/Shapes;
+        0x0000 - 0x0008 reg=2 (null) I
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$1;)
+      name          : 'run'
+      type          : '()V'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 52
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 2
+      insns size    : 8 16-bit code units
+001594:                                        |[001594] org.dexscope.corpus.Shapes$1.run:()V
+0015a4: 6200 0100                              |0000: sget-object v0, Ljava/lang/System;.out:Ljava/io/PrintStream; // field@0001
+0015a8: 5211 1a00                              |0002: iget v1, v1, Lorg/dexscope/corpus/Shapes$1;.val$base:I // field@001a
+0015ac: 6e20 0100 1000                         |0004: invoke-virtual {v0, v1}, Ljava/io/PrintStream;.println:(I)V // method@0001
+0015b2: 0e00                                   |0007: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=156
+      locals        :
+        0x0000 - 0x0008 reg=1 this Lorg/dexscope/corpus/Shapes$1;
+
+  source_file_idx   : 130 (Shapes.java)
+
+Class #3 header:
+class_idx           : 53
+access_flags        : 0 (0x0000)
+superclass_idx      : 25
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 130
+annotations_off     : 13008 (0x0032d0)
+class_data_off      : 11991 (0x002ed7)
+static_fields_size  : 0
+instance_fields_size: 2
+direct_methods_size : 1
+virtual_methods_size: 1
+
+Class #3 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingMethod; value=lambdas
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=0 name="Local"
+Annotations on method #53 '<init>'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 32784 4112 } names={ "this$0" "val$base" }
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "()V" }
+
+Class #3            -
+  Class descriptor  : 'Lorg/dexscope/corpus/Shapes$1Local;'
+  Access flags      : 0x0000 ()
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$1Local;)
+      name          : 'this$0'
+      type          : 'Lorg/dexscope/corpus/Shapes;'
+      access        : 0x1010 (FINAL SYNTHETIC)
+    #1              : (in Lorg/dexscope/corpus/Shapes$1Local;)
+      name          : 'val$base'
+      type          : 'I'
+      access        : 0x1010 (FINAL SYNTHETIC)
+  Direct methods    -
+    #0              : (in Lorg/dexscope/corpus/Shapes$1Local;)
+      name          : '<init>'
+      type          : '(Lorg/dexscope/corpus/Shapes;I)V'
+      access        : 0x10000 (CONSTRUCTOR)
+      method_idx    : 53
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 1
+      insns size    : 8 16-bit code units
+001554:                                        |[001554] org.dexscope.corpus.Shapes$1Local.<init>:(Lorg/dexscope/corpus/Shapes;I)V
+001564: 5b01 1b00                              |0000: iput-object v1, v0, Lorg/dexscope/corpus/Shapes$1Local;.this$0:Lorg/dexscope/corpus/Shapes; // field@001b
+001568: 5902 1c00                              |0002: iput v2, v0, Lorg/dexscope/corpus/Shapes$1Local;.val$base:I // field@001c
+00156c: 7010 0900 0000                         |0004: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0009
+001572: 0e00                                   |0007: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=159
+      locals        :
+        0x0000 - 0x0008 reg=0 this Lorg/dexscope/corpus/Shapes$1Local;
+        0x0000 - 0x0008 reg=1 (null) Lorg/dexscope/corpus/Shapes;
+        0x0000 - 0x0008 reg=2 (null) I
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$1Local;)
+      name          : 'twice'
+      type          : '()I'
+      access        : 0x0000 ()
+      method_idx    : 54
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 0
+      insns size    : 5 16-bit code units
+001538:                                        |[001538] org.dexscope.corpus.Shapes$1Local.twice:()I
+001548: 5200 1c00                              |0000: iget v0, v0, Lorg/dexscope/corpus/Shapes$1Local;.val$base:I // field@001c
+00154c: da00 0002                              |0002: mul-int/lit8 v0, v0, #int 2 // #02
+001550: 0f00                                   |0004: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=161
+      locals        :
+        0x0000 - 0x0005 reg=0 this Lorg/dexscope/corpus/Shapes$1Local;
+
+  source_file_idx   : 130 (Shapes.java)
+
+Class #4 header:
+class_idx           : 61
+access_flags        : 1537 (0x0601)
+superclass_idx      : 25
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 130
+annotations_off     : 13032 (0x0032e8)
+class_data_off      : 12011 (0x002eeb)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 2
+virtual_methods_size: 2
+
+Class #4 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/corpus/Shapes;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=1545 name="Named"
+Annotations on method #92 'of'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "n" }
+
+Class #4            -
+  Class descriptor  : 'Lorg/dexscope/corpus/Shapes$Named;'
+  Access flags      : 0x0601 (PUBLIC INTERFACE ABSTRACT)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Named;)
+      name          : 'lambda$of$0'
+      type          : '(Ljava/lang/String;)Ljava/lang/String;'
+      access        : 0x100a (PRIVATE STATIC SYNTHETIC)
+      method_idx    : 90
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 0
+      insns size    : 1 16-bit code units
+001810:                                        |[001810] org.dexscope.corpus.Shapes$Named.lambda$of$0:(Ljava/lang/String;)Ljava/lang/String;
+001820: 1100                                   |0000: return-object v0
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #1              : (in Lorg/dexscope/corpus/Shapes$Named;)
+      name          : 'of'
+      type          : '(Ljava/lang/String;)Lorg/dexscope/corpus/Shapes$Named;'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 92
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 5 16-bit code units
+001824:                                        |[001824] org.dexscope.corpus.Shapes$Named.of:(Ljava/lang/String;)Lorg/dexscope/corpus/Shapes$Named;
+001834: fc10 0400 0000                         |0000: invoke-custom {v0}, call_site@0004
+00183a: 0c00                                   |0003: move-result-object v0
+00183c: 1100                                   |0004: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=76
+      locals        :
+        0x0000 - 0x0005 reg=0 (null) Ljava/lang/String;
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Named;)
+      name          : 'greet'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 89
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 9 16-bit code units
+0017ec:                                        |[0017ec] org.dexscope.corpus.Shapes$Named.greet:()Ljava/lang/String;
+0017fc: 7210 5b00 0000                         |0000: invoke-interface {v0}, Lorg/dexscope/corpus/Shapes$Named;.name:()Ljava/lang/String; // method@005b
+001802: 0c00                                   |0003: move-result-object v0
+001804: fc10 0300 0000                         |0004: invoke-custom {v0}, call_site@0003
+00180a: 0c00                                   |0007: move-result-object v0
+00180c: 1100                                   |0008: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=72
+      locals        :
+        0x0000 - 0x0009 reg=0 this Lorg/dexscope/corpus/Shapes$Named;
+
+    #1              : (in Lorg/dexscope/corpus/Shapes$Named;)
+      name          : 'name'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 91
+      code          : (none)
+
+  source_file_idx   : 130 (Shapes.java)
+
+Class #5 header:
+class_idx           : 54
+access_flags        : 1025 (0x0401)
+superclass_idx      : 25
+interfaces_off      : 7000 (0x001b58)
+source_file_idx     : 130
+annotations_off     : 13056 (0x003300)
+class_data_off      : 12032 (0x002f00)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 1
+virtual_methods_size: 2
+
+Class #5 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/corpus/Shapes;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=1033 name="Base"
+
+Class #5            -
+  Class descriptor  : 'Lorg/dexscope/corpus/Shapes$Base;'
+  Access flags      : 0x0401 (PUBLIC ABSTRACT)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+    #0              : 'Lorg/dexscope/corpus/Shapes$Named;'
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Base;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 55
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+0015d4:                                        |[0015d4] org.dexscope.corpus.Shapes$Base.<init>:()V
+0015e4: 7010 0900 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0009
+0015ea: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=81
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/corpus/Shapes$Base;
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Base;)
+      name          : 'doubled'
+      type          : '()I'
+      access        : 0x0011 (PUBLIC FINAL)
+      method_idx    : 56
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 7 16-bit code units
+0015b4:                                        |[0015b4] org.dexscope.corpus.Shapes$Base.doubled:()I
+0015c4: 6e10 3900 0000                         |0000: invoke-virtual {v0}, Lorg/dexscope/corpus/Shapes$Base;.weight:()I // method@0039
+0015ca: 0a00                                   |0003: move-result v0
+0015cc: da00 0002                              |0004: mul-int/lit8 v0, v0, #int 2 // #02
+0015d0: 0f00                                   |0006: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=85
+      locals        :
+        0x0000 - 0x0007 reg=0 this Lorg/dexscope/corpus/Shapes$Base;
+
+    #1              : (in Lorg/dexscope/corpus/Shapes$Base;)
+      name          : 'weight'
+      type          : '()I'
+      access        : 0x0404 (PROTECTED ABSTRACT)
+      method_idx    : 57
+      code          : (none)
+
+  source_file_idx   : 130 (Shapes.java)
+
+Class #6 header:
+class_idx           : 56
+access_flags        : 16385 (0x4001)
+superclass_idx      : 20
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 130
+annotations_off     : 13072 (0x003310)
+class_data_off      : 12050 (0x002f12)
+static_fields_size  : 4
+instance_fields_size: 1
+direct_methods_size : 5
+virtual_methods_size: 2
+
+Class #6 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/corpus/Shapes;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=16393 name="Color"
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "Ljava/lang/Enum<" "Lorg/dexscope/corpus/Shapes$Color;" ">;" }
+Annotations on method #62 '<init>'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 4096 4096 0 } names={ "$enum$name" "$enum$ordinal" "rgb" }
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "(I)V" }
+Annotations on method #67 'valueOf'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 32768 } names={ "name" }
+
+Class #6            -
+  Class descriptor  : 'Lorg/dexscope/corpus/Shapes$Color;'
+  Access flags      : 0x4001 (PUBLIC ENUM)
+  Superclass        : 'Ljava/lang/Enum;'
+  Interfaces        -
+  Static fields     -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Color;)
+      name          : '$VALUES'
+      type          : '[Lorg/dexscope/corpus/Shapes$Color;'
+      access        : 0x101a (PRIVATE STATIC FINAL SYNTHETIC)
+    #1              : (in Lorg/dexscope/corpus/Shapes$Color;)
+      name          : 'BLUE'
+      type          : 'Lorg/dexscope/corpus/Shapes$Color;'
+      access        : 0x4019 (PUBLIC STATIC FINAL ENUM)
+    #2              : (in Lorg/dexscope/corpus/Shapes$Color;)
+      name          : 'GREEN'
+      type          : 'Lorg/dexscope/corpus/Shapes$Color;'
+      access        : 0x4019 (PUBLIC STATIC FINAL ENUM)
+    #3              : (in Lorg/dexscope/corpus/Shapes$Color;)
+      name          : 'RED'
+      type          : 'Lorg/dexscope/corpus/Shapes$Color;'
+      access        : 0x4019 (PUBLIC STATIC FINAL ENUM)
+  Instance fields   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Color;)
+      name          : 'rgb'
+      type          : 'I'
+      access        : 0x0012 (PRIVATE FINAL)
+  Direct methods    -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Color;)
+      name          : '$values'
+      type          : '()[Lorg/dexscope/corpus/Shapes$Color;'
+      access        : 0x100a (PRIVATE STATIC SYNTHETIC)
+      method_idx    : 60
+      code          -
+      registers     : 3
+      ins           : 0
+      outs          : 3
+      insns size    : 11 16-bit code units
+001688:                                        |[001688] org.dexscope.corpus.Shapes$Color.$values:()[Lorg/dexscope/corpus/Shapes$Color;
+001698: 6200 2000                              |0000: sget-object v0, Lorg/dexscope/corpus/Shapes$Color;.RED:Lorg/dexscope/corpus/Shapes$Color; // field@0020
+00169c: 6201 1f00                              |0002: sget-object v1, Lorg/dexscope/corpus/Shapes$Color;.GREEN:Lorg/dexscope/corpus/Shapes$Color; // field@001f
+0016a0: 6202 1e00                              |0004: sget-object v2, Lorg/dexscope/corpus/Shapes$Color;.BLUE:Lorg/dexscope/corpus/Shapes$Color; // field@001e
+0016a4: 2430 4800 1002                         |0006: filled-new-array {v0, v1, v2}, [Lorg/dexscope/corpus/Shapes$Color; // type@0048
+0016aa: 0c00                                   |0009: move-result-object v0
+0016ac: 1100                                   |000a: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=44
+      locals        :
+
+    #1              : (in Lorg/dexscope/corpus/Shapes$Color;)
+      name          : '<clinit>'
+      type          : '()V'
+      access        : 0x10008 (STATIC CONSTRUCTOR)
+      method_idx    : 61
+      code          -
+      registers     : 4
+      ins           : 0
+      outs          : 4
+      insns size    : 44 16-bit code units
+0016d4:                                        |[0016d4] org.dexscope.corpus.Shapes$Color.<clinit>:()V
+0016e4: 2200 3800                              |0000: new-instance v0, Lorg/dexscope/corpus/Shapes$Color; // type@0038
+0016e8: 1201                                   |0002: const/4 v1, #int 0 // #0
+0016ea: 1502 ff00                              |0003: const/high16 v2, #int 16711680 // #ff
+0016ee: 1a03 7f00                              |0005: const-string v3, "RED" // string@007f
+0016f2: 7040 3e00 3021                         |0007: invoke-direct {v0, v3, v1, v2}, Lorg/dexscope/corpus/Shapes$Color;.<init>:(Ljava/lang/String;II)V // method@003e
+0016f8: 6900 2000                              |000a: sput-object v0, Lorg/dexscope/corpus/Shapes$Color;.RED:Lorg/dexscope/corpus/Shapes$Color; // field@0020
+0016fc: 2200 3800                              |000c: new-instance v0, Lorg/dexscope/corpus/Shapes$Color; // type@0038
+001700: 1211                                   |000e: const/4 v1, #int 1 // #1
+001702: 1402 00ff 0000                         |000f: const v2, #float 9.14768e-41 // #0000ff00
+001708: 1a03 2200                              |0012: const-string v3, "GREEN" // string@0022
+00170c: 7040 3e00 3021                         |0014: invoke-direct {v0, v3, v1, v2}, Lorg/dexscope/corpus/Shapes$Color;.<init>:(Ljava/lang/String;II)V // method@003e
+001712: 6900 1f00                              |0017: sput-object v0, Lorg/dexscope/corpus/Shapes$Color;.GREEN:Lorg/dexscope/corpus/Shapes$Color; // field@001f
+001716: 2200 3700                              |0019: new-instance v0, Lorg/dexscope/corpus/Shapes$Color$1; // type@0037
+00171a: 1221                                   |001b: const/4 v1, #int 2 // #2
+00171c: 1302 ff00                              |001c: const/16 v2, #int 255 // #ff
+001720: 1a03 1600                              |001e: const-string v3, "BLUE" // string@0016
+001724: 7040 3a00 3021                         |0020: invoke-direct {v0, v3, v1, v2}, Lorg/dexscope/corpus/Shapes$Color$1;.<init>:(Ljava/lang/String;II)V // method@003a
+00172a: 6900 1e00                              |0023: sput-object v0, Lorg/dexscope/corpus/Shapes$Color;.BLUE:Lorg/dexscope/corpus/Shapes$Color; // field@001e
+00172e: 7100 3c00 0000                         |0025: invoke-static {}, Lorg/dexscope/corpus/Shapes$Color;.$values:()[Lorg/dexscope/corpus/Shapes$Color; // method@003c
+001734: 0c00                                   |0028: move-result-object v0
+001736: 6900 1d00                              |0029: sput-object v0, Lorg/dexscope/corpus/Shapes$Color;.$VALUES:[Lorg/dexscope/corpus/Shapes$Color; // field@001d
+00173a: 0e00                                   |002b: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=45
+        0x0025 line=44
+      locals        :
+
+    #2              : (in Lorg/dexscope/corpus/Shapes$Color;)
+      name          : '<init>'
+      type          : '(Ljava/lang/String;II)V'
+      access        : 0x10002 (PRIVATE CONSTRUCTOR)
+      method_idx    : 62
+      code          -
+      registers     : 4
+      ins           : 4
+      outs          : 3
+      insns size    : 6 16-bit code units
+00173c:                                        |[00173c] org.dexscope.corpus.Shapes$Color.<init>:(Ljava/lang/String;II)V
+00174c: 7030 0300 1002                         |0000: invoke-direct {v0, v1, v2}, Ljava/lang/Enum;.<init>:(Ljava/lang/String;I)V // method@0003
+001752: 5903 2100                              |0003: iput v3, v0, Lorg/dexscope/corpus/Shapes$Color;.rgb:I // field@0021
+001756: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=54
+        0x0003 line=55
+      locals        :
+        0x0000 - 0x0006 reg=0 this Lorg/dexscope/corpus/Shapes$Color;
+        0x0000 - 0x0006 reg=1 (null) Ljava/lang/String;
+        0x0000 - 0x0006 reg=2 (null) I
+        0x0000 - 0x0006 reg=3 (null) I
+
+    #3              : (in Lorg/dexscope/corpus/Shapes$Color;)
+      name          : 'valueOf'
+      type          : '(Ljava/lang/String;)Lorg/dexscope/corpus/Shapes$Color;'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 67
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 2
+      insns size    : 9 16-bit code units
+001664:                                        |[001664] org.dexscope.corpus.Shapes$Color.valueOf:(Ljava/lang/String;)Lorg/dexscope/corpus/Shapes$Color;
+001674: 1c00 3800                              |0000: const-class v0, Lorg/dexscope/corpus/Shapes$Color; // type@0038
+001678: 7120 0400 1000                         |0002: invoke-static {v0, v1}, Ljava/lang/Enum;.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum; // method@0004
+00167e: 0c01                                   |0005: move-result-object v1
+001680: 1f01 3800                              |0006: check-cast v1, Lorg/dexscope/corpus/Shapes$Color; // type@0038
+001684: 1101                                   |0008: return-object v1
+      catches       : (none)
+      positions     :
+        0x0000 line=44
+      locals        :
+        0x0000 - 0x0009 reg=1 (null) Ljava/lang/String;
+
+    #4              : (in Lorg/dexscope/corpus/Shapes$Color;)
+      name          : 'values'
+      type          : '()[Lorg/dexscope/corpus/Shapes$Color;'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 68
+      code          -
+      registers     : 1
+      ins           : 0
+      outs          : 1
+      insns size    : 9 16-bit code units
+0016b0:                                        |[0016b0] org.dexscope.corpus.Shapes$Color.values:()[Lorg/dexscope/corpus/Shapes$Color;
+0016c0: 6200 1d00                              |0000: sget-object v0, Lorg/dexscope/corpus/Shapes$Color;.$VALUES:[Lorg/dexscope/corpus/Shapes$Color; // field@001d
+0016c4: 6e10 6600 0000                         |0002: invoke-virtual {v0}, [Lorg/dexscope/corpus/Shapes$Color;.clone:()Ljava/lang/Object; // method@0066
+0016ca: 0c00                                   |0005: move-result-object v0
+0016cc: 1f00 4800                              |0006: check-cast v0, [Lorg/dexscope/corpus/Shapes$Color; // type@0048
+0016d0: 1100                                   |0008: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=44
+      locals        :
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Color;)
+      name          : 'label'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 63
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 9 16-bit code units
+001640:                                        |[001640] org.dexscope.corpus.Shapes$Color.label:()Ljava/lang/String;
+001650: 6e10 4000 0000                         |0000: invoke-virtual {v0}, Lorg/dexscope/corpus/Shapes$Color;.name:()Ljava/lang/String; // method@0040
+001656: 0c00                                   |0003: move-result-object v0
+001658: 6e10 0f00 0000                         |0004: invoke-virtual {v0}, Ljava/lang/String;.toLowerCase:()Ljava/lang/String; // method@000f
+00165e: 0c00                                   |0007: move-result-object v0
+001660: 1100                                   |0008: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=63
+      locals        :
+        0x0000 - 0x0009 reg=0 this Lorg/dexscope/corpus/Shapes$Color;
+
+    #1              : (in Lorg/dexscope/corpus/Shapes$Color;)
+      name          : 'rgb'
+      type          : '()I'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 66
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 0
+      insns size    : 3 16-bit code units
+001628:                                        |[001628] org.dexscope.corpus.Shapes$Color.rgb:()I
+001638: 5200 2100                              |0000: iget v0, v0, Lorg/dexscope/corpus/Shapes$Color;.rgb:I // field@0021
+00163c: 0f00                                   |0002: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=59
+      locals        :
+        0x0000 - 0x0003 reg=0 this Lorg/dexscope/corpus/Shapes$Color;
+
+  source_file_idx   : 130 (Shapes.java)
+
+Class #7 header:
+class_idx           : 55
+access_flags        : 16400 (0x4010)
+superclass_idx      : 56
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 130
+annotations_off     : 13104 (0x003330)
+class_data_off      : 12104 (0x002f48)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 1
+virtual_methods_size: 1
+
+Class #7 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/corpus/Shapes$Color;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=16400 name=null
+Annotations on method #58 '<init>'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 4096 4096 0 } names={ "$enum$name" "$enum$ordinal" "rgb" }
+
+Class #7            -
+  Class descriptor  : 'Lorg/dexscope/corpus/Shapes$Color$1;'
+  Access flags      : 0x4010 (FINAL ENUM)
+  Superclass        : 'Lorg/dexscope/corpus/Shapes$Color;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Color$1;)
+      name          : '<init>'
+      type          : '(Ljava/lang/String;II)V'
+      access        : 0x10002 (PRIVATE CONSTRUCTOR)
+      method_idx    : 58
+      code          -
+      registers     : 4
+      ins           : 4
+      outs          : 4
+      insns size    : 4 16-bit code units
+001610:                                        |[001610] org.dexscope.corpus.Shapes$Color$1.<init>:(Ljava/lang/String;II)V
+001620: 7040 3e00 1032                         |0000: invoke-direct {v0, v1, v2, v3}, Lorg/dexscope/corpus/Shapes$Color;.<init>:(Ljava/lang/String;II)V // method@003e
+001626: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=45
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/corpus/Shapes$Color$1;
+        0x0000 - 0x0004 reg=1 (null) Ljava/lang/String;
+        0x0000 - 0x0004 reg=2 (null) I
+        0x0000 - 0x0004 reg=3 (null) I
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Color$1;)
+      name          : 'label'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 59
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 9 16-bit code units
+0015ec:                                        |[0015ec] org.dexscope.corpus.Shapes$Color$1.label:()Ljava/lang/String;
+0015fc: 6f10 3f00 0000                         |0000: invoke-super {v0}, Lorg/dexscope/corpus/Shapes$Color;.label:()Ljava/lang/String; // method@003f
+001602: 0c00                                   |0003: move-result-object v0
+001604: fc10 0200 0000                         |0004: invoke-custom {v0}, call_site@0002
+00160a: 0c00                                   |0007: move-result-object v0
+00160c: 1100                                   |0008: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=48
+      locals        :
+        0x0000 - 0x0009 reg=0 this Lorg/dexscope/corpus/Shapes$Color$1;
+
+  source_file_idx   : 130 (Shapes.java)
+
+Class #8 header:
+class_idx           : 57
+access_flags        : 9729 (0x2601)
+superclass_idx      : 25
+interfaces_off      : 7008 (0x001b60)
+source_file_idx     : 130
+annotations_off     : 13128 (0x003348)
+class_data_off      : 12118 (0x002f56)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 0
+virtual_methods_size: 14
+
+Class #8 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/AnnotationDefault; value=Lorg/dexscope/corpus/Shapes$Everything; b=1 c=99 color=GREEN d=1e+300 f=0.25 i=1048576 j=-9223372036854775808 marker=Lorg/dexscope/corpus/Shapes$Marker; value="inner" numbers={ 1 2 3 } s=-2 text="default" type=Ljava/lang/Object; words={ } z=true
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/corpus/Shapes;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=9737 name="Everything"
+  VISIBILITY_RUNTIME Ljava/lang/annotation/Retention; value=RUNTIME
+  VISIBILITY_RUNTIME Ljava/lang/annotation/Target; value={ TYPE FIELD METHOD PARAMETER CONSTRUCTOR }
+Annotations on method #80 'type'
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "()" "Ljava/lang/Class<" "*>;" }
+
+Class #8            -
+  Class descriptor  : 'Lorg/dexscope/corpus/Shapes$Everything;'
+  Access flags      : 0x2601 (PUBLIC INTERFACE ABSTRACT ANNOTATION)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+    #0              : 'Ljava/lang/annotation/Annotation;'
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 'b'
+      type          : '()B'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 69
+      code          : (none)
+
+    #1              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 'c'
+      type          : '()C'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 70
+      code          : (none)
+
+    #2              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 'color'
+      type          : '()Lorg/dexscope/corpus/Shapes$Color;'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 71
+      code          : (none)
+
+    #3              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 'd'
+      type          : '()D'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 72
+      code          : (none)
+
+    #4              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 'f'
+      type          : '()F'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 73
+      code          : (none)
+
+    #5              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 'i'
+      type          : '()I'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 74
+      code          : (none)
+
+    #6              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 'j'
+      type          : '()J'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 75
+      code          : (none)
+
+    #7              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 'marker'
+      type          : '()Lorg/dexscope/corpus/Shapes$Marker;'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 76
+      code          : (none)
+
+    #8              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 'numbers'
+      type          : '()[I'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 77
+      code          : (none)
+
+    #9              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 's'
+      type          : '()S'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 78
+      code          : (none)
+
+    #10              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 'text'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 79
+      code          : (none)
+
+    #11              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 'type'
+      type          : '()Ljava/lang/Class;'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 80
+      code          : (none)
+
+    #12              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 'words'
+      type          : '()[Ljava/lang/String;'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 81
+      code          : (none)
+
+    #13              : (in Lorg/dexscope/corpus/Shapes$Everything;)
+      name          : 'z'
+      type          : '()Z'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 82
+      code          : (none)
+
+  source_file_idx   : 130 (Shapes.java)
+
+Class #9 header:
+class_idx           : 58
+access_flags        : 1 (0x0001)
+superclass_idx      : 25
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 130
+annotations_off     : 13152 (0x003360)
+class_data_off      : 12178 (0x002f92)
+static_fields_size  : 0
+instance_fields_size: 2
+direct_methods_size : 1
+virtual_methods_size: 1
+
+Class #9 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/corpus/Shapes;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=1 name="Inner"
+Annotations on field #34 'held'
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "TT;" }
+Annotations on method #83 '<init>'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 32784 0 } names={ "this$0" "held" }
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "(TT;)V" }
+Annotations on method #84 'against'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "other" }
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "(TT;)I" }
+
+Class #9            -
+  Class descriptor  : 'Lorg/dexscope/corpus/Shapes$Inner;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Inner;)
+      name          : 'held'
+      type          : 'Ljava/lang/Comparable;'
+      access        : 0x0010 (FINAL)
+    #1              : (in Lorg/dexscope/corpus/Shapes$Inner;)
+      name          : 'this$0'
+      type          : 'Lorg/dexscope/corpus/Shapes;'
+      access        : 0x1010 (FINAL SYNTHETIC)
+  Direct methods    -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Inner;)
+      name          : '<init>'
+      type          : '(Lorg/dexscope/corpus/Shapes;Ljava/lang/Comparable;)V'
+      access        : 0x10000 (CONSTRUCTOR)
+      method_idx    : 83
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 1
+      insns size    : 8 16-bit code units
+00177c:                                        |[00177c] org.dexscope.corpus.Shapes$Inner.<init>:(Lorg/dexscope/corpus/Shapes;Ljava/lang/Comparable;)V
+00178c: 5b01 2300                              |0000: iput-object v1, v0, Lorg/dexscope/corpus/Shapes$Inner;.this$0:Lorg/dexscope/corpus/Shapes; // field@0023
+001790: 7010 0900 0000                         |0002: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0009
+001796: 5b02 2200                              |0005: iput-object v2, v0, Lorg/dexscope/corpus/Shapes$Inner;.held:Ljava/lang/Comparable; // field@0022
+00179a: 0e00                                   |0007: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=111
+        0x0005 line=112
+      locals        :
+        0x0000 - 0x0008 reg=0 this Lorg/dexscope/corpus/Shapes$Inner;
+        0x0000 - 0x0008 reg=1 (null) Lorg/dexscope/corpus/Shapes;
+        0x0000 - 0x0008 reg=2 (null) Ljava/lang/Comparable;
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Inner;)
+      name          : 'against'
+      type          : '(Ljava/lang/Comparable;)I'
+      access        : 0x0000 ()
+      method_idx    : 84
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 3
+      insns size    : 9 16-bit code units
+001758:                                        |[001758] org.dexscope.corpus.Shapes$Inner.against:(Ljava/lang/Comparable;)I
+001768: 5410 2300                              |0000: iget-object v0, v1, Lorg/dexscope/corpus/Shapes$Inner;.this$0:Lorg/dexscope/corpus/Shapes; // field@0023
+00176c: 5411 2200                              |0002: iget-object v1, v1, Lorg/dexscope/corpus/Shapes$Inner;.held:Ljava/lang/Comparable; // field@0022
+001770: 6e30 6000 1002                         |0004: invoke-virtual {v0, v1, v2}, Lorg/dexscope/corpus/Shapes;.compare:(Ljava/lang/Comparable;Ljava/lang/Comparable;)I // method@0060
+001776: 0a01                                   |0007: move-result v1
+001778: 0f01                                   |0008: return v1
+      catches       : (none)
+      positions     :
+        0x0000 line=116
+      locals        :
+        0x0000 - 0x0009 reg=1 this Lorg/dexscope/corpus/Shapes$Inner;
+        0x0000 - 0x0009 reg=2 (null) Ljava/lang/Comparable;
+
+  source_file_idx   : 130 (Shapes.java)
+
+Class #10 header:
+class_idx           : 59
+access_flags        : 1 (0x0001)
+superclass_idx      : 54
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 130
+annotations_off     : 13192 (0x003388)
+class_data_off      : 12197 (0x002fa5)
+static_fields_size  : 0
+instance_fields_size: 1
+direct_methods_size : 1
+virtual_methods_size: 2
+
+Class #10 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/corpus/Shapes;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=9 name="Leaf"
+Annotations on field #36 'value'
+  VISIBILITY_RUNTIME Lorg/dexscope/corpus/Shapes$Everything; b=9 c=122 color=BLUE d=0 f=-1 i=-1 j=1125899906842624 marker=Lorg/dexscope/corpus/Shapes$Marker; value="m" numbers={ 7 } s=300 text="leaf" type=[[I words={ "a" "b" } z=false
+
+Class #10            -
+  Class descriptor  : 'Lorg/dexscope/corpus/Shapes$Leaf;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Lorg/dexscope/corpus/Shapes$Base;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Leaf;)
+      name          : 'value'
+      type          : 'I'
+      access        : 0x0001 (PUBLIC)
+  Direct methods    -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Leaf;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 85
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 1
+      insns size    : 7 16-bit code units
+0017cc:                                        |[0017cc] org.dexscope.corpus.Shapes$Leaf.<init>:()V
+0017dc: 7010 3700 0100                         |0000: invoke-direct {v1}, Lorg/dexscope/corpus/Shapes$Base;.<init>:()V // method@0037
+0017e2: 1230                                   |0003: const/4 v0, #int 3 // #3
+0017e4: 5910 2400                              |0004: iput v0, v1, Lorg/dexscope/corpus/Shapes$Leaf;.value:I // field@0024
+0017e8: 0e00                                   |0006: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=90
+        0x0004 line=91
+      locals        :
+        0x0000 - 0x0007 reg=1 this Lorg/dexscope/corpus/Shapes$Leaf;
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Leaf;)
+      name          : 'name'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 86
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 0
+      insns size    : 3 16-bit code units
+0017b4:                                        |[0017b4] org.dexscope.corpus.Shapes$Leaf.name:()Ljava/lang/String;
+0017c4: 1a00 d100                              |0000: const-string v0, "leaf" // string@00d1
+0017c8: 1100                                   |0002: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=98
+      locals        :
+        0x0000 - 0x0003 reg=0 this Lorg/dexscope/corpus/Shapes$Leaf;
+
+    #1              : (in Lorg/dexscope/corpus/Shapes$Leaf;)
+      name          : 'weight'
+      type          : '()I'
+      access        : 0x0004 (PROTECTED)
+      method_idx    : 87
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 0
+      insns size    : 3 16-bit code units
+00179c:                                        |[00179c] org.dexscope.corpus.Shapes$Leaf.weight:()I
+0017ac: 5200 2400                              |0000: iget v0, v0, Lorg/dexscope/corpus/Shapes$Leaf;.value:I // field@0024
+0017b0: 0f00                                   |0002: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=103
+      locals        :
+        0x0000 - 0x0003 reg=0 this Lorg/dexscope/corpus/Shapes$Leaf;
+
+  source_file_idx   : 130 (Shapes.java)
+
+Class #11 header:
+class_idx           : 60
+access_flags        : 9729 (0x2601)
+superclass_idx      : 25
+interfaces_off      : 7008 (0x001b60)
+source_file_idx     : 130
+annotations_off     : 13216 (0x0033a0)
+class_data_off      : 12217 (0x002fb9)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 0
+virtual_methods_size: 1
+
+Class #11 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/corpus/Shapes;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=9737 name="Marker"
+  VISIBILITY_RUNTIME Ljava/lang/annotation/Retention; value=CLASS
+
+Class #11            -
+  Class descriptor  : 'Lorg/dexscope/corpus/Shapes$Marker;'
+  Access flags      : 0x2601 (PUBLIC INTERFACE ABSTRACT ANNOTATION)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+    #0              : 'Ljava/lang/annotation/Annotation;'
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/corpus/Shapes$Marker;)
+      name          : 'value'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 88
+      code          : (none)
+
+  source_file_idx   : 130 (Shapes.java)
+
+Class #12 header:
+class_idx           : 62
+access_flags        : 1 (0x0001)
+superclass_idx      : 25
+interfaces_off      : 7016 (0x001b68)
+source_file_idx     : 130
+annotations_off     : 13232 (0x0033b0)
+class_data_off      : 12225 (0x002fc1)
+static_fields_size  : 0
+instance_fields_size: 1
+direct_methods_size : 4
+virtual_methods_size: 5
+
+Class #12 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/MemberClasses; value={ Lorg/dexscope/corpus/Shapes$Color; Lorg/dexscope/corpus/Shapes$Inner; Lorg/dexscope/corpus/Shapes$Leaf; Lorg/dexscope/corpus/Shapes$Base; Lorg/dexscope/corpus/Shapes$Named; Lorg/dexscope/corpus/Shapes$Marker; Lorg/dexscope/corpus/Shapes$Everything; }
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "<T::" "Ljava/lang/Comparable<" "TT;>;>" "Ljava/lang/Object;" "Ljava/util/Comparator<" "TT;>;" }
+Annotations on field #37 'items'
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "Ljava/util/List<" "TT;>;" }
+Annotations on method #93 '<init>'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "items" }
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "(" "Ljava/util/List<" "TT;>;)V" }
+  VISIBILITY_RUNTIME Lorg/dexscope/corpus/Shapes$Everything;
+Annotations on method #94 'apply'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 16 } names={ "f" "index" }
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "<R:" "Ljava/lang/Object;" ">(" "Ljava/util/function/Function<" "-TT;+TR;>;I)TR;" }
+Annotations on method #95 'colors'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "c" }
+Annotations on method #96 'compare'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 0 } names={ "a" "b" }
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "(TT;TT;)I" }
+Annotations on method #97 'compare'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 4096 4096 } names={ "a" "b" }
+Annotations on method #100 'lambdas'
+  VISIBILITY_SYSTEM Ldalvik/annotation/MethodParameters; accessFlags={ 0 } names={ "base" }
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "(I)" "Ljava/util/function/Supplier<" "Ljava/lang/String;" ">;" }
+Annotations on method #101 'max'
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "()TT;" }
+  VISIBILITY_SYSTEM Ldalvik/annotation/Throws; value={ Ljava/io/IOException; Ljava/lang/IllegalStateException; }
+  VISIBILITY_RUNTIME Ljava/lang/Deprecated;
+Annotations on method #94 'apply' parameters
+#0
+  VISIBILITY_RUNTIME Lorg/dexscope/corpus/Shapes$Everything; text="param"
+#1
+  empty-annotation-set
+
+Class #12            -
+  Class descriptor  : 'Lorg/dexscope/corpus/Shapes;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+    #0              : 'Ljava/util/Comparator;'
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lorg/dexscope/corpus/Shapes;)
+      name          : 'items'
+      type          : 'Ljava/util/List;'
+      access        : 0x0012 (PRIVATE FINAL)
+  Direct methods    -
+    #0              : (in Lorg/dexscope/corpus/Shapes;)
+      name          : '<init>'
+      type          : '(Ljava/util/List;)V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 93
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 1
+      insns size    : 6 16-bit code units
+001a04:                                        |[001a04] org.dexscope.corpus.Shapes.<init>:(Ljava/util/List;)V
+001a14: 7010 0900 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0009
+001a1a: 5b01 2500                              |0003: iput-object v1, v0, Lorg/dexscope/corpus/Shapes;.items:Ljava/util/List; // field@0025
+001a1e: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=123
+        0x0003 line=124
+      locals        :
+        0x0000 - 0x0006 reg=0 this Lorg/dexscope/corpus/Shapes;
+        0x0000 - 0x0006 reg=1 (null) Ljava/util/List;
+
+    #1              : (in Lorg/dexscope/corpus/Shapes;)
+      name          : 'colors'
+      type          : '(Lorg/dexscope/corpus/Shapes$Color;)Ljava/lang/String;'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 95
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 1
+      insns size    : 20 16-bit code units
+001950:                                        |[001950] org.dexscope.corpus.Shapes.colors:(Lorg/dexscope/corpus/Shapes$Color;)Ljava/lang/String;
+001960: 6e10 4100 0200                         |0000: invoke-virtual {v2}, Lorg/dexscope/corpus/Shapes$Color;.ordinal:()I // method@0041
+001966: 0a00                                   |0003: move-result v0
+001968: 3800 0d00                              |0004: if-eqz v0, 0011 // +000d
+00196c: 1211                                   |0006: const/4 v1, #int 1 // #1
+00196e: 3210 0700                              |0007: if-eq v0, v1, 000e // +0007
+001972: 6e10 3f00 0200                         |0009: invoke-virtual {v2}, Lorg/dexscope/corpus/Shapes$Color;.label:()Ljava/lang/String; // method@003f
+001978: 0c02                                   |000c: move-result-object v2
+00197a: 1102                                   |000d: return-object v2
+00197c: 1a02 ba00                              |000e: const-string v2, "g" // string@00ba
+001980: 1102                                   |0010: return-object v2
+001982: 1a02 f000                              |0011: const-string v2, "r" // string@00f0
+001986: 1102                                   |0013: return-object v2
+      catches       : (none)
+      positions     :
+        0x0000 line=169
+        0x0009 line=172
+        0x000e line=171
+        0x0011 line=170
+      locals        :
+        0x0000 - 0x0014 reg=2 (null) Lorg/dexscope/corpus/Shapes$Color;
+
+    #2              : (in Lorg/dexscope/corpus/Shapes;)
+      name          : 'lambda$lambdas$0'
+      type          : '(ILjava/lang/Integer;)Ljava/lang/Integer;'
+      access        : 0x100a (PRIVATE STATIC SYNTHETIC)
+      method_idx    : 98
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 1
+      insns size    : 15 16-bit code units
+0018f8:                                        |[0018f8] org.dexscope.corpus.Shapes.lambda$lambdas$0:(ILjava/lang/Integer;)Ljava/lang/Integer;
+001908: 6e10 0600 0200                         |0000: invoke-virtual {v2}, Ljava/lang/Integer;.intValue:()I // method@0006
+00190e: 0a00                                   |0003: move-result v0
+001910: 6e10 0600 0200                         |0004: invoke-virtual {v2}, Ljava/lang/Integer;.intValue:()I // method@0006
+001916: 0a02                                   |0007: move-result v2
+001918: b220                                   |0008: mul-int/2addr v0, v2
+00191a: b010                                   |0009: add-int/2addr v0, v1
+00191c: 7110 0800 0000                         |000a: invoke-static {v0}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0008
+001922: 0c01                                   |000d: move-result-object v1
+001924: 1101                                   |000e: return-object v1
+      catches       : (none)
+      positions     :
+        0x0000 line=151
+      locals        :
+        0x0000 - 0x000f reg=1 (null) I
+        0x0000 - 0x000f reg=2 (null) Ljava/lang/Integer;
+
+    #3              : (in Lorg/dexscope/corpus/Shapes;)
+      name          : 'lambda$lambdas$1'
+      type          : '(Ljava/util/function/Function;Ljava/util/function/Function;I)Ljava/lang/String;'
+      access        : 0x1002 (PRIVATE SYNTHETIC)
+      method_idx    : 99
+      code          -
+      registers     : 5
+      ins           : 4
+      outs          : 3
+      insns size    : 24 16-bit code units
+001988:                                        |[001988] org.dexscope.corpus.Shapes.lambda$lambdas$1:(Ljava/util/function/Function;Ljava/util/function/Function;I)Ljava/lang/String;
+001998: 2200 3500                              |0000: new-instance v0, Lorg/dexscope/corpus/Shapes$1Local; // type@0035
+00199c: 7030 3500 1004                         |0002: invoke-direct {v0, v1, v4}, Lorg/dexscope/corpus/Shapes$1Local;.<init>:(Lorg/dexscope/corpus/Shapes;I)V // method@0035
+0019a2: 6e10 3600 0000                         |0005: invoke-virtual {v0}, Lorg/dexscope/corpus/Shapes$1Local;.twice:()I // method@0036
+0019a8: 0a01                                   |0008: move-result v1
+0019aa: 7110 0800 0100                         |0009: invoke-static {v1}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0008
+0019b0: 0c01                                   |000c: move-result-object v1
+0019b2: 7220 1f00 1300                         |000d: invoke-interface {v3, v1}, Ljava/util/function/Function;.apply:(Ljava/lang/Object;)Ljava/lang/Object; // method@001f
+0019b8: 0c01                                   |0010: move-result-object v1
+0019ba: 7220 1f00 1200                         |0011: invoke-interface {v2, v1}, Ljava/util/function/Function;.apply:(Ljava/lang/Object;)Ljava/lang/Object; // method@001f
+0019c0: 0c01                                   |0014: move-result-object v1
+0019c2: 1f01 1c00                              |0015: check-cast v1, Ljava/lang/String; // type@001c
+0019c6: 1101                                   |0017: return-object v1
+      catches       : (none)
+      positions     :
+        0x0000 line=165
+      locals        :
+        0x0000 - 0x0018 reg=1 this Lorg/dexscope/corpus/Shapes;
+        0x0000 - 0x0018 reg=2 (null) Ljava/util/function/Function;
+        0x0000 - 0x0018 reg=3 (null) Ljava/util/function/Function;
+        0x0000 - 0x0018 reg=4 (null) I
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/corpus/Shapes;)
+      name          : 'apply'
+      type          : '(Ljava/util/function/Function;I)Ljava/lang/Object;'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 94
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 2
+      insns size    : 11 16-bit code units
+001928:                                        |[001928] org.dexscope.corpus.Shapes.apply:(Ljava/util/function/Function;I)Ljava/lang/Object;
+001938: 5400 2500                              |0000: iget-object v0, v0, Lorg/dexscope/corpus/Shapes;.items:Ljava/util/List; // field@0025
+00193c: 7220 1c00 2000                         |0002: invoke-interface {v0, v2}, Ljava/util/List;.get:(I)Ljava/lang/Object; // method@001c
+001942: 0c00                                   |0005: move-result-object v0
+001944: 7220 1f00 0100                         |0006: invoke-interface {v1, v0}, Ljava/util/function/Function;.apply:(Ljava/lang/Object;)Ljava/lang/Object; // method@001f
+00194a: 0c00                                   |0009: move-result-object v0
+00194c: 1100                                   |000a: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=147
+      locals        :
+        0x0000 - 0x000b reg=0 this Lorg/dexscope/corpus/Shapes;
+        0x0000 - 0x000b reg=1 (null) Ljava/util/function/Function;
+        0x0000 - 0x000b reg=2 (null) I
+
+    #1              : (in Lorg/dexscope/corpus/Shapes;)
+      name          : 'compare'
+      type          : '(Ljava/lang/Comparable;Ljava/lang/Comparable;)I'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 96
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 2
+      insns size    : 5 16-bit code units
+001840:                                        |[001840] org.dexscope.corpus.Shapes.compare:(Ljava/lang/Comparable;Ljava/lang/Comparable;)I
+001850: 7220 0200 2100                         |0000: invoke-interface {v1, v2}, Ljava/lang/Comparable;.compareTo:(Ljava/lang/Object;)I // method@0002
+001856: 0a00                                   |0003: move-result v0
+001858: 0f00                                   |0004: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=129
+      locals        :
+        0x0000 - 0x0005 reg=0 this Lorg/dexscope/corpus/Shapes;
+        0x0000 - 0x0005 reg=1 (null) Ljava/lang/Comparable;
+        0x0000 - 0x0005 reg=2 (null) Ljava/lang/Comparable;
+
+    #2              : (in Lorg/dexscope/corpus/Shapes;)
+      name          : 'compare'
+      type          : '(Ljava/lang/Object;Ljava/lang/Object;)I'
+      access        : 0x1041 (PUBLIC BRIDGE SYNTHETIC)
+      method_idx    : 97
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 3
+      insns size    : 9 16-bit code units
+00185c:                                        |[00185c] org.dexscope.corpus.Shapes.compare:(Ljava/lang/Object;Ljava/lang/Object;)I
+00186c: 1f01 1200                              |0000: check-cast v1, Ljava/lang/Comparable; // type@0012
+001870: 1f02 1200                              |0002: check-cast v2, Ljava/lang/Comparable; // type@0012
+001874: 6e30 6000 1002                         |0004: invoke-virtual {v0, v1, v2}, Lorg/dexscope/corpus/Shapes;.compare:(Ljava/lang/Comparable;Ljava/lang/Comparable;)I // method@0060
+00187a: 0a00                                   |0007: move-result v0
+00187c: 0f00                                   |0008: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=14
+      locals        :
+        0x0000 - 0x0009 reg=0 this Lorg/dexscope/corpus/Shapes;
+        0x0000 - 0x0009 reg=1 (null) Ljava/lang/Object;
+        0x0000 - 0x0009 reg=2 (null) Ljava/lang/Object;
+
+    #3              : (in Lorg/dexscope/corpus/Shapes;)
+      name          : 'lambdas'
+      type          : '(I)Ljava/util/function/Supplier;'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 100
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 4
+      insns size    : 21 16-bit code units
+0019c8:                                        |[0019c8] org.dexscope.corpus.Shapes.lambdas:(I)Ljava/util/function/Supplier;
+0019d8: fc10 0500 0400                         |0000: invoke-custom {v4}, call_site@0005
+0019de: 0c00                                   |0003: move-result-object v0
+0019e0: fc00 0600 0000                         |0004: invoke-custom {}, call_site@0006
+0019e6: 0c01                                   |0007: move-result-object v1
+0019e8: 2202 3400                              |0008: new-instance v2, Lorg/dexscope/corpus/Shapes$1; // type@0034
+0019ec: 7030 3300 3204                         |000a: invoke-direct {v2, v3, v4}, Lorg/dexscope/corpus/Shapes$1;.<init>:(Lorg/dexscope/corpus/Shapes;I)V // method@0033
+0019f2: 7210 0a00 0200                         |000d: invoke-interface {v2}, Ljava/lang/Runnable;.run:()V // method@000a
+0019f8: fc40 0700 1340                         |0010: invoke-custom {v3, v1, v0, v4}, call_site@0007
+0019fe: 0c03                                   |0013: move-result-object v3
+001a00: 1103                                   |0014: return-object v3
+      catches       : (none)
+      positions     :
+        0x0000 line=151
+        0x0004 line=152
+        0x0008 line=153
+        0x000d line=164
+        0x0010 line=165
+      locals        :
+        0x0000 - 0x0015 reg=3 this Lorg/dexscope/corpus/Shapes;
+        0x0000 - 0x0015 reg=4 (null) I
+
+    #4              : (in Lorg/dexscope/corpus/Shapes;)
+      name          : 'max'
+      type          : '()Ljava/lang/Comparable;'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 101
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 3
+      insns size    : 52 16-bit code units
+001880:                                        |[001880] org.dexscope.corpus.Shapes.max:()Ljava/lang/Comparable;
+001890: 5440 2500                              |0000: iget-object v0, v4, Lorg/dexscope/corpus/Shapes;.items:Ljava/util/List; // field@0025
+001894: 7210 1d00 0000                         |0002: invoke-interface {v0}, Ljava/util/List;.isEmpty:()Z // method@001d
+00189a: 0a00                                   |0005: move-result v0
+00189c: 3900 2600                              |0006: if-nez v0, 002c // +0026
+0018a0: 5440 2500                              |0008: iget-object v0, v4, Lorg/dexscope/corpus/Shapes;.items:Ljava/util/List; // field@0025
+0018a4: 1201                                   |000a: const/4 v1, #int 0 // #0
+0018a6: 7220 1c00 1000                         |000b: invoke-interface {v0, v1}, Ljava/util/List;.get:(I)Ljava/lang/Object; // method@001c
+0018ac: 0c00                                   |000e: move-result-object v0
+0018ae: 1f00 1200                              |000f: check-cast v0, Ljava/lang/Comparable; // type@0012
+0018b2: 5441 2500                              |0011: iget-object v1, v4, Lorg/dexscope/corpus/Shapes;.items:Ljava/util/List; // field@0025
+0018b6: 7210 1e00 0100                         |0013: invoke-interface {v1}, Ljava/util/List;.iterator:()Ljava/util/Iterator; // method@001e
+0018bc: 0c01                                   |0016: move-result-object v1
+0018be: 7210 1a00 0100                         |0017: invoke-interface {v1}, Ljava/util/Iterator;.hasNext:()Z // method@001a
+0018c4: 0a02                                   |001a: move-result v2
+0018c6: 3802 1000                              |001b: if-eqz v2, 002b // +0010
+0018ca: 7210 1b00 0100                         |001d: invoke-interface {v1}, Ljava/util/Iterator;.next:()Ljava/lang/Object; // method@001b
+0018d0: 0c02                                   |0020: move-result-object v2
+0018d2: 1f02 1200                              |0021: check-cast v2, Ljava/lang/Comparable; // type@0012
+0018d6: 6e30 6000 2400                         |0023: invoke-virtual {v4, v2, v0}, Lorg/dexscope/corpus/Shapes;.compare:(Ljava/lang/Comparable;Ljava/lang/Comparable;)I // method@0060
+0018dc: 0a03                                   |0026: move-result v3
+0018de: 3d03 f0ff                              |0027: if-lez v3, 0017 // -0010
+0018e2: 0720                                   |0029: move-object v0, v2
+0018e4: 28ed                                   |002a: goto 0017 // -0013
+0018e6: 1100                                   |002b: return-object v0
+0018e8: 2204 0e00                              |002c: new-instance v4, Ljava/io/IOException; // type@000e
+0018ec: 1a00 b400                              |002e: const-string v0, "empty" // string@00b4
+0018f0: 7020 0000 0400                         |0030: invoke-direct {v4, v0}, Ljava/io/IOException;.<init>:(Ljava/lang/String;)V // method@0000
+0018f6: 2704                                   |0033: throw v4
+      catches       : (none)
+      positions     :
+        0x0000 line=134
+        0x0008 line=137
+        0x0011 line=138
+        0x0023 line=139
+        0x002c line=135
+      locals        :
+        0x0000 - 0x0034 reg=4 this Lorg/dexscope/corpus/Shapes;
+
+  source_file_idx   : 130 (Shapes.java)
+
+Method handle #0:
+  type        : invoke-static
+  target      : Ljava/lang/String; valueOf
+  target_type : (Ljava/lang/Object;)Ljava/lang/String;
+Method handle #1:
+  type        : invoke-static
+  target      : Ljava/lang/invoke/LambdaMetafactory; metafactory
+  target_type : (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+Method handle #2:
+  type        : invoke-static
+  target      : Ljava/lang/invoke/StringConcatFactory; makeConcatWithConstants
+  target_type : (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+Method handle #3:
+  type        : invoke-static
+  target      : Lorg/dexscope/corpus/Shapes$Named; lambda$of$0
+  target_type : (Ljava/lang/String;)Ljava/lang/String;
+Method handle #4:
+  type        : invoke-static
+  target      : Lorg/dexscope/corpus/Shapes; lambda$lambdas$0
+  target_type : (ILjava/lang/Integer;)Ljava/lang/Integer;
+Method handle #5:
+  type        : invoke-direct
+  target      : Lorg/dexscope/corpus/Shapes; lambda$lambdas$1
+  target_type : (Lorg/dexscope/corpus/Shapes;Ljava/util/function/Function;Ljava/util/function/Function;I)Ljava/lang/String;
+Call site #0: // offset 12307
+  link_argument[0] : 2 (MethodHandle)
+  link_argument[1] : makeConcatWithConstants (String)
+  link_argument[2] : (I)Ljava/lang/String; (MethodType)
+  link_argument[3] : negative: \001 (String)
+Call site #1: // offset 12316
+  link_argument[0] : 2 (MethodHandle)
+  link_argument[1] : makeConcatWithConstants (String)
+  link_argument[2] : (IJLjava/lang/String;)Ljava/lang/String; (MethodType)
+  link_argument[3] : Basics(\001, \001, \001) (String)
+Call site #2: // offset 12325
+  link_argument[0] : 2 (MethodHandle)
+  link_argument[1] : makeConcatWithConstants (String)
+  link_argument[2] : (Ljava/lang/String;)Ljava/lang/String; (MethodType)
+  link_argument[3] : deep \001 (String)
+Call site #3: // offset 12334
+  link_argument[0] : 2 (MethodHandle)
+  link_argument[1] : makeConcatWithConstants (String)
+  link_argument[2] : (Ljava/lang/String;)Ljava/lang/String; (MethodType)
+  link_argument[3] : hello \001 (String)
+Call site #4: // offset 12343
+  link_argument[0] : 1 (MethodHandle)
+  link_argument[1] : name (String)
+  link_argument[2] : (Ljava/lang/String;)Lorg/dexscope/corpus/Shapes$Named; (MethodType)
+  link_argument[3] : ()Ljava/lang/String; (MethodType)
+  link_argument[4] : 3 (MethodHandle)
+  link_argument[5] : ()Ljava/lang/String; (MethodType)
+Call site #5: // offset 12356
+  link_argument[0] : 1 (MethodHandle)
+  link_argument[1] : apply (String)
+  link_argument[2] : (I)Ljava/util/function/Function; (MethodType)
+  link_argument[3] : (Ljava/lang/Object;)Ljava/lang/Object; (MethodType)
+  link_argument[4] : 4 (MethodHandle)
+  link_argument[5] : (Ljava/lang/Integer;)Ljava/lang/Integer; (MethodType)
+Call site #6: // offset 12369
+  link_argument[0] : 1 (MethodHandle)
+  link_argument[1] : apply (String)
+  link_argument[2] : ()Ljava/util/function/Function; (MethodType)
+  link_argument[3] : (Ljava/lang/Object;)Ljava/lang/Object; (MethodType)
+  link_argument[4] : 0 (MethodHandle)
+  link_argument[5] : (Ljava/lang/Object;)Ljava/lang/String; (MethodType)
+Call site #7: // offset 12382
+  link_argument[0] : 1 (MethodHandle)
+  link_argument[1] : get (String)
+  link_argument[2] : (Lorg/dexscope/corpus/Shapes;Ljava/util/function/Function;Ljava/util/function/Function;I)Ljava/util/function/Supplier; (MethodType)
+  link_argument[3] : ()Ljava/lang/Object; (MethodType)
+  link_argument[4] : 5 (MethodHandle)
+  link_argument[5] : ()Ljava/lang/String; (MethodType)

@@ -1,0 +1,9 @@
+N: android=http://schemas.android.com/apk/res/android (line=2)
+  E: rotate (line=2)
+    A: http://schemas.android.com/apk/res/android:interpolator(0x01010141)=@0x010a000b
+    A: http://schemas.android.com/apk/res/android:duration(0x01010198)=1200
+    A: http://schemas.android.com/apk/res/android:fromDegrees(0x010101b3)=0.000000e+00
+    A: http://schemas.android.com/apk/res/android:toDegrees(0x010101b4)=359.5
+    A: http://schemas.android.com/apk/res/android:pivotX(0x010101b5)=0.500000%
+    A: http://schemas.android.com/apk/res/android:pivotY(0x010101b6)=0.255000%p
+    A: http://schemas.android.com/apk/res/android:repeatCount(0x010101bf)=-1

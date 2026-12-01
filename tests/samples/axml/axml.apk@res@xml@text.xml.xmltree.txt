@@ -1,0 +1,12 @@
+N: d=http://example.org/dexscope/d (line=2)
+  E: root (line=2)
+    A: plain="a <b> & c" (Raw: "a <b> & c")
+    A: http://example.org/dexscope/d:kind="text" (Raw: "text")
+      E: item (line=3)
+          T: 'first line'
+      E: item (line=4)
+        A: http://example.org/dexscope/d:n=2
+          T: '\"quoted\" and \\\\backslash'
+      E: empty (line=5)
+      E: unicode (line=6)
+          T: '\\u00e9 \\u4e2d\\u6587 \\ud83d\\ude00'

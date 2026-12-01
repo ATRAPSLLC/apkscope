@@ -1,0 +1,29 @@
+<!-- A minimal .NET for Android app, built per SDK by build.sh with
+     -p:TargetFramework=netN.0-android: its managed assemblies are packed
+     into an assembly store. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <ApplicationId>org.dexscope.store</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidUseAssemblyStore>true</AndroidUseAssemblyStore>
+    <AndroidEnableAssemblyCompression>true</AndroidEnableAssemblyCompression>
+  </PropertyGroup>
+  <!-- No ahead-of-time code: the store holds the trimmed IL assemblies. Mono
+       takes RunAOTCompilation; CoreCLR (UseMonoRuntime false) refuses it and
+       takes PublishReadyToRun. -->
+  <PropertyGroup Condition="'$(UseMonoRuntime)' != 'false'">
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <RunAOTCompilation>false</RunAOTCompilation>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(UseMonoRuntime)' == 'false'">
+    <PublishReadyToRun>false</PublishReadyToRun>
+  </PropertyGroup>
+</Project>

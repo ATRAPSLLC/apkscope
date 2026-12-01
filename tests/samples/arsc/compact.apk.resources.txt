@@ -1,0 +1,158 @@
+Binary APK
+Package name=org.dexscope.arsc id=7f
+  type array id=01 entryCount=3
+    resource 0x7f010000 array/mixed
+      () (array) size=3
+        [@drawable/icon, @color/rgb, 7]
+    resource 0x7f010001 array/names
+      () (array) size=5
+        ["first", @string/app_name, "third", "fourth", 
+         "fifth"]
+    resource 0x7f010002 array/numbers
+      () (array) size=3
+        [1, 2, 3]
+  type attr id=02 entryCount=5
+    resource 0x7f020000 attr/anything
+      () (attr) type=any
+    resource 0x7f020001 attr/edges
+      () (attr) type=flags size=3
+        both(0x7f080001)=0x00000003
+        bottom(0x7f080002)=0x00000002
+        top(0x7f080006)=0x00000001
+    resource 0x7f020002 attr/mode PUBLIC
+      () (attr) type=enum size=2
+        first(0x7f080003)=0x00000001
+        second(0x7f080005)=0x00000002
+    resource 0x7f020003 attr/size
+      () (attr) type=reference|dimension
+    resource 0x7f020004 attr/title
+      () (attr) type=string
+  type bool id=03 entryCount=1
+    resource 0x7f030000 bool/flag
+      () true
+      (ldrtl) false
+  type color id=04 entryCount=5
+    resource 0x7f040000 color/aarrggbb
+      () #80336699
+    resource 0x7f040001 color/argb
+      () #88aabbcc
+    resource 0x7f040002 color/rgb
+      () #ffaabbcc
+    resource 0x7f040003 color/rrggbb OVERLAYABLE
+      () #ff336699
+      (night) #ff111111
+    resource 0x7f040004 color/text_color
+      () ?0x01010036
+  type dimen id=05 entryCount=8
+    resource 0x7f050000 dimen/inch
+      () 0.500000in
+    resource 0x7f050001 dimen/mm
+      () 10.000000mm
+    resource 0x7f050002 dimen/pad
+      () 16.000000dp
+      (sw600dp) 32.000000dp
+      (land) 24.000000dp
+    resource 0x7f050003 dimen/pt
+      () 12.000000pt
+    resource 0x7f050004 dimen/px
+      () 16777213.000000px
+    resource 0x7f050005 dimen/ratio
+      () 1.5
+    resource 0x7f050006 dimen/text
+      () 14.500000sp
+    resource 0x7f050007 dimen/whole
+      () 3
+  type drawable id=06 entryCount=2
+    resource 0x7f060000 drawable/icon
+      (ldpi) (file) res/drawable-ldpi-v4/icon.png type=PNG
+      (mdpi) (file) res/drawable-mdpi-v4/icon.png type=PNG
+      (tvdpi) (file) res/drawable-tvdpi-v4/icon.png type=PNG
+      (hdpi) (file) res/drawable-hdpi-v4/icon.png type=PNG
+      (xhdpi) (file) res/drawable-xhdpi-v4/icon.png type=PNG
+      (xxhdpi) (file) res/drawable-xxhdpi-v4/icon.png type=PNG
+      (xxxhdpi) (file) res/drawable-xxxhdpi-v4/icon.png type=PNG
+      (anydpi) (file) res/drawable-anydpi-v26/icon.xml type=XML
+      (nodpi) (file) res/drawable-nodpi-v4/icon.png type=PNG
+    resource 0x7f060001 drawable/nothing
+      () @null
+  type fraction id=07 entryCount=2
+    resource 0x7f070000 fraction/half
+      () 0.500000%
+    resource 0x7f070001 fraction/quarter_parent
+      () 0.250000%p
+  type id id=08 entryCount=7
+    resource 0x7f080000 id/anchor
+      () (id)
+    resource 0x7f080001 id/both
+      () (id)
+    resource 0x7f080002 id/bottom
+      () (id)
+    resource 0x7f080003 id/first
+      () (id)
+    resource 0x7f080004 id/other_anchor
+      () (id)
+    resource 0x7f080005 id/second
+      () (id)
+    resource 0x7f080006 id/top
+      () (id)
+  type integer id=09 entryCount=3
+    resource 0x7f090000 integer/count
+      () 26
+    resource 0x7f090001 integer/hex
+      () 0x7fffffff
+    resource 0x7f090002 integer/negative
+      () -7
+      (round) -8
+  type layout id=0a entryCount=1
+    resource 0x7f0a0000 layout/main
+      () (file) res/layout/main.xml type=XML
+      (land) (file) res/layout-land/main.xml type=XML
+  type plurals id=0b entryCount=1
+    resource 0x7f0b0000 plurals/apples
+      () (plurals) size=3
+        one="one apple"
+        few="a few apples"
+        other="%d apples"
+  type raw id=0c entryCount=1
+    resource 0x7f0c0000 raw/data
+      () (file) res/raw/data.bin
+  type style id=0d entryCount=2
+    resource 0x7f0d0000 style/Fixture
+      () (style) size=4 parent=0x01030237
+        0x01010435=@color/rrggbb
+        edges(0x7f020001)=0x00000003
+        mode(0x7f020002)=2
+        size(0x7f020003)=@dimen/pad
+    resource 0x7f0d0001 style/Fixture.Child
+      () (style) size=1 parent=style/Fixture (0x7f0d0000)
+        title(0x7f020004)="child title"
+  type string id=0e entryCount=9
+    resource 0x7f0e0000 string/app_name PUBLIC
+      () "dexscope arsc"
+      (fr) "dexscope fr"
+      (b+sr+Latn) "dexscope sr-Latn"
+      (en-rGB) "dexscope en-GB"
+      (de-rDE) "dexscope de-DE"
+      (es-rUS) "dexscope es-US"
+      (zh-rTW) "dexscope zh-TW"
+    resource 0x7f0e0001 string/alias
+      () @string/app_name
+    resource 0x7f0e0002 string/carrier
+      () "default carrier"
+      (mcc310-mnc4) "carrier 310-004"
+    resource 0x7f0e0003 string/greeting_overlay OVERLAYABLE
+      () "overlay me"
+    resource 0x7f0e0004 string/long
+      () "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+    resource 0x7f0e0005 string/path_like
+      () "res/not/a/file.xml"
+    resource 0x7f0e0006 string/quoted
+      () "a "quoted" value with \ and 
+      "
+    resource 0x7f0e0007 string/styled
+      () (styled string) "Some bold and italic text" b:5,8 i:14,19
+    resource 0x7f0e0008 string/unicode
+      () "héllo 中文 😀"
+  type xml id=10 entryCount=1
+    resource 0x7f100000 xml/prefs
+      () (file) res/xml/prefs.xml type=XML

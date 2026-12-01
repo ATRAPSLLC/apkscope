@@ -1,0 +1,5 @@
+N: android=http://schemas.android.com/apk/res/android (line=2)
+  E: merge (line=2)
+      E: Space (line=3)
+        A: http://schemas.android.com/apk/res/android:layout_width(0x010100f4)=1.000000dp
+        A: http://schemas.android.com/apk/res/android:layout_height(0x010100f5)=1.000000dp

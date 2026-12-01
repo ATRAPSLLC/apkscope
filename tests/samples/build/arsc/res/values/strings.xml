@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">dexscope arsc</string>
+    <string name="styled">Some <b>bold</b> and <i>italic</i> text</string>
+    <string name="quoted">"a \"quoted\" value with \\ and \n"</string>
+    <string name="unicode">héllo 中文 😀</string>
+    <string name="path_like">res/not/a/file.xml</string>
+    <string name="carrier">default carrier</string>
+    <string name="alias">@string/app_name</string>
+    <string name="long">0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789</string>
+</resources>

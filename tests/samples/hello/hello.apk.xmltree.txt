@@ -1,0 +1,20 @@
+N: android=http://schemas.android.com/apk/res/android (line=1)
+  E: manifest (line=1)
+    A: package="org.dexscope.hello" (Raw: "org.dexscope.hello")
+    A: http://schemas.android.com/apk/res/android:versionCode(0x0101021b)=1
+    A: http://schemas.android.com/apk/res/android:versionName(0x0101021c)="1.0" (Raw: "1.0")
+      E: uses-sdk (line=2)
+        A: http://schemas.android.com/apk/res/android:minSdkVersion(0x0101020c)=21
+        A: http://schemas.android.com/apk/res/android:targetSdkVersion(0x01010270)=23
+      E: uses-permission (line=4)
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.INTERNET" (Raw: "android.permission.INTERNET")
+      E: application (line=6)
+        A: http://schemas.android.com/apk/res/android:label(0x01010001)="dexscope hello" (Raw: "dexscope hello")
+        A: http://schemas.android.com/apk/res/android:hasCode(0x0101000c)=true
+          E: activity (line=7)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="org.dexscope.hello.Main" (Raw: "org.dexscope.hello.Main")
+              E: intent-filter (line=8)
+                  E: action (line=9)
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.action.MAIN" (Raw: "android.intent.action.MAIN")
+                  E: category (line=11)
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.category.LAUNCHER" (Raw: "android.intent.category.LAUNCHER")

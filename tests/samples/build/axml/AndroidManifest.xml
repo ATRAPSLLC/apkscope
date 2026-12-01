@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The binary XML fixture: attribute values of every type aapt2 writes. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:x="http://example.org/dexscope/x"
+    package="org.dexscope.axml"
+    android:versionCode="70000"
+    android:versionName="2.5 \u00e9t\u00e9"
+    android:installLocation="preferExternal"
+    x:custom="kept as written">
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="36" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" android:maxSdkVersion="28" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:glEsVersion="0x00030000" />
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/shape"
+        android:theme="@style/Fixture"
+        android:allowBackup="false"
+        android:hasCode="false"
+        android:supportsRtl="true">
+        <activity
+            android:name=".Main"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:windowSoftInputMode="stateHidden|adjustResize"
+            android:theme="?android:attr/windowBackground">
+            <intent-filter android:priority="-5">
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <data android:scheme="https" android:host="dexscope.org" android:pathPattern="/a.*" />
+            </intent-filter>
+        </activity>
+        <meta-data android:name="float" android:value="1.5" />
+        <meta-data android:name="whole" android:value="3.0" />
+        <meta-data android:name="tiny" android:value="1e-12" />
+        <meta-data android:name="int" android:value="-42" />
+        <meta-data android:name="hex" android:value="0x7f" />
+        <meta-data android:name="bool" android:value="true" />
+        <meta-data android:name="color" android:value="#ff112233" />
+        <meta-data android:name="color4" android:value="#abc" />
+        <meta-data android:name="quoted" android:value="a &quot;quoted&quot; value" />
+        <meta-data android:name="dimen" android:resource="@dimen/pad" />
+        <meta-data android:name="text" android:value="@string/greeting" />
+    </application>
+</manifest>

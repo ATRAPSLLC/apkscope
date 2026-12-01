@@ -1,0 +1,138 @@
+Processing 'classes.dex'...
+Opened 'classes.dex', DEX version '035'
+DEX file header:
+magic               : 'dex\n035\0'
+checksum            : 6f39b496
+signature           : ed13...e333
+file_size           : 1188
+header_size         : 112
+link_size           : 0
+link_off            : 0 (0x000000)
+string_ids_size     : 21
+string_ids_off      : 112 (0x000070)
+type_ids_size       : 6
+type_ids_off        : 196 (0x0000c4)
+proto_ids_size      : 6
+proto_ids_off       : 220 (0x0000dc)
+field_ids_size      : 1
+field_ids_off       : 292 (0x000124)
+method_ids_size     : 8
+method_ids_off      : 300 (0x00012c)
+class_defs_size     : 1
+class_defs_off      : 364 (0x00016c)
+data_size           : 792
+data_off            : 396 (0x00018c)
+
+Class #0 header:
+class_idx           : 4
+access_flags        : 1 (0x0001)
+superclass_idx      : 1
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 9
+annotations_off     : 0 (0x000000)
+class_data_off      : 989 (0x0003dd)
+static_fields_size  : 1
+instance_fields_size: 0
+direct_methods_size : 4
+virtual_methods_size: 0
+
+Class #0            -
+  Class descriptor  : 'Lorg/dexscope/hello/Main;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+    #0              : (in Lorg/dexscope/hello/Main;)
+      name          : 'PAGE_SCRIPT'
+      type          : 'Ljava/lang/String;'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : "function ready() { var title = document.title; window.status = title; }"
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/hello/Main;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 4
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+0001f8:                                        |[0001f8] org.dexscope.hello.Main.<init>:()V
+000208: 7010 0000 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0000
+00020e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=4
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/hello/Main;
+
+    #1              : (in Lorg/dexscope/hello/Main;)
+      name          : 'greeting'
+      type          : '(Ljava/lang/String;)Ljava/lang/String;'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 5
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 2
+      insns size    : 16 16-bit code units
+0001b0:                                        |[0001b0] org.dexscope.hello.Main.greeting:(Ljava/lang/String;)Ljava/lang/String;
+0001c0: 2200 0300                              |0000: new-instance v0, Ljava/lang/StringBuilder; // type@0003
+0001c4: 1a01 1000                              |0002: const-string v1, "hello, " // string@0010
+0001c8: 7020 0100 1000                         |0004: invoke-direct {v0, v1}, Ljava/lang/StringBuilder;.<init>:(Ljava/lang/String;)V // method@0001
+0001ce: 6e20 0200 2000                         |0007: invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0002
+0001d4: 0c02                                   |000a: move-result-object v2
+0001d6: 6e10 0300 0200                         |000b: invoke-virtual {v2}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0003
+0001dc: 0c02                                   |000e: move-result-object v2
+0001de: 1102                                   |000f: return-object v2
+      catches       : (none)
+      positions     :
+        0x0000 line=15
+      locals        :
+        0x0000 - 0x0010 reg=2 (null) Ljava/lang/String;
+
+    #2              : (in Lorg/dexscope/hello/Main;)
+      name          : 'script'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 6
+      code          -
+      registers     : 1
+      ins           : 0
+      outs          : 0
+      insns size    : 3 16-bit code units
+0001e0:                                        |[0001e0] org.dexscope.hello.Main.script:()Ljava/lang/String;
+0001f0: 1a00 0e00                              |0000: const-string v0, "function ready() { var title = document.title; window.status = title; }" // string@000e
+0001f4: 1100                                   |0002: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=29
+      locals        :
+
+    #3              : (in Lorg/dexscope/hello/Main;)
+      name          : 'sum'
+      type          : '(I)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 7
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 0
+      insns size    : 9 16-bit code units
+00018c:                                        |[00018c] org.dexscope.hello.Main.sum:(I)I
+00019c: 1200                                   |0000: const/4 v0, #int 0 // #0
+00019e: 1211                                   |0001: const/4 v1, #int 1 // #1
+0001a0: 3621 0600                              |0002: if-gt v1, v2, 0008 // +0006
+0001a4: b010                                   |0004: add-int/2addr v0, v1
+0001a6: d801 0101                              |0005: add-int/lit8 v1, v1, #int 1 // #01
+0001aa: 28fb                                   |0007: goto 0002 // -0005
+0001ac: 0f00                                   |0008: return v0
+      catches       : (none)
+      positions     :
+      locals        :
+
+  Virtual methods   -
+  source_file_idx   : 9 (Main.java)
+

@@ -1,0 +1,3 @@
+11-30 21:20:44.005    65    65 W ResourceType: Bad XML block: expected root block type 3, got 0
+
+error: failed to parse file as binary XML: failed to initialize ResXMLTree.

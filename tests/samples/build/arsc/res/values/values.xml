@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="flag">true</bool>
+    <integer name="count">42</integer>
+    <integer name="negative">-7</integer>
+    <integer name="hex">0x7fffffff</integer>
+    <fraction name="half">50%</fraction>
+    <fraction name="quarter_parent">25%p</fraction>
+    <dimen name="pad">16dp</dimen>
+    <dimen name="text">14.5sp</dimen>
+    <dimen name="px">-3px</dimen>
+    <dimen name="pt">12pt</dimen>
+    <dimen name="inch">0.5in</dimen>
+    <dimen name="mm">10mm</dimen>
+    <item name="ratio" type="dimen" format="float">1.5</item>
+    <item name="whole" type="dimen" format="float">3.0</item>
+    <color name="rgb">#abc</color>
+    <color name="argb">#8abc</color>
+    <color name="rrggbb">#336699</color>
+    <color name="aarrggbb">#80336699</color>
+    <color name="text_color">?android:attr/textColorPrimary</color>
+    <item name="nothing" type="drawable">@null</item>
+    <item name="anchor" type="id" />
+    <item name="other_anchor" type="id" />
+    <string-array name="names">
+        <item>first</item>
+        <item>@string/app_name</item>
+        <item>third</item>
+        <item>fourth</item>
+        <item>fifth</item>
+    </string-array>
+    <integer-array name="numbers">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </integer-array>
+    <array name="mixed">
+        <item>@drawable/icon</item>
+        <item>@color/rgb</item>
+        <item>7</item>
+    </array>
+    <plurals name="apples">
+        <item quantity="one">one apple</item>
+        <item quantity="few">a few apples</item>
+        <item quantity="other">%d apples</item>
+    </plurals>
+</resources>

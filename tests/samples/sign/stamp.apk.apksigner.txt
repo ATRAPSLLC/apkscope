@@ -1,0 +1,28 @@
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: true
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=dexscope old
+V3.0 Signer: certificate SHA-256 digest: 8dfbf75992d1e536833a1367ea2967b8ba344a0371b645b91baf721b71508c0f
+V3.0 Signer: certificate SHA-1 digest: 870c4ea21b0736ae226bcb20d2150236f4a7c441
+V3.0 Signer: certificate MD5 digest: d762842f6952a3672211818e30d2f351
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 2048
+V3.0 Signer: public key SHA-256 digest: 8b9a9a24d9030b32bad451f0e85039f0089a4edd0cfc30e573295048c0b79920
+V3.0 Signer: public key SHA-1 digest: 38df8896a9512b073f7ac9c2f91b498ebd6d9807
+V3.0 Signer: public key MD5 digest: a2bd33dc6bd5e67389b08bfb76a00a38
+Source Stamp Signer: certificate DN: CN=dexscope stamp
+Source Stamp Signer: certificate SHA-256 digest: 2f96403b72b9a21c349903e62700fde585bfe3e165719b50533a60dc132e4b90
+Source Stamp Signer: certificate SHA-1 digest: 873d97364a1f6d5c0f294790218d25d89860f500
+Source Stamp Signer: certificate MD5 digest: efb594642bbe61d4521238da76686281
+Source Stamp Signer: key algorithm: RSA
+Source Stamp Signer: key size (bits): 2048
+Source Stamp Signer: public key SHA-256 digest: c1eb45320b1360442e155c0b072cbd265a8ed5d0be0c8cdf37ba2878741918ee
+Source Stamp Signer: public key SHA-1 digest: 838df39ffb4f57848348ca91d34fe2ea8494237b
+Source Stamp Signer: public key MD5 digest: db416918d66aa004c8738c9401008679
+Source Stamp Timestamp: 1796079660

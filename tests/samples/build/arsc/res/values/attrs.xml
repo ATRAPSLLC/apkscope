@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="mode">
+        <enum name="first" value="1" />
+        <enum name="second" value="2" />
+    </attr>
+    <attr name="edges">
+        <flag name="top" value="0x1" />
+        <flag name="bottom" value="0x2" />
+        <flag name="both" value="0x3" />
+    </attr>
+    <attr name="size" format="dimension|reference" />
+    <attr name="title" format="string" />
+    <attr name="anything" />
+    <declare-styleable name="FixtureView">
+        <attr name="mode" />
+        <attr name="edges" />
+        <attr name="size" />
+        <attr name="android:text" />
+    </declare-styleable>
+</resources>

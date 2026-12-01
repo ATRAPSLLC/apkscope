@@ -1,0 +1,19 @@
+# Differential tests of apkscope against independent readers.
+# Not part of the published crate: its own workspace, so the oracle crates
+# never set apkscope's MSRV, lockfile or CI. Run with `cargo test` here.
+[package]
+name = "apkscope-oracle"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+apkscope = { path = ".." }
+ddc-dex = "0.2.6"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+apk-info = "1.1.1"
+apksig-rs = "1.0.2"
+x509-cert = "0.3.1"
+
+[workspace]
+members = ["."]

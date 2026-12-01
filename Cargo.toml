@@ -1,0 +1,63 @@
+[package]
+name = "apkscope"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Zero-copy readers for Android packages: ZIP, DEX, Dalvik bytecode, binary XML, resources, manifests, signatures, bundles, .NET assembly stores and ART profiles"
+license = "Apache-2.0"
+repository = "https://github.com/ATRAPSLLC/apkscope"
+readme = "README.md"
+keywords = ["android", "dex", "apk", "parser", "dalvik"]
+categories = ["parser-implementations"]
+exclude = ["tests/samples/", "tests/data/LocaleDataLookup.cpp", "tests/data/attrs_manifest.xml", "tests/data/public-final.xml", "fuzz/", "oracle/", "research/", "PLAN.md"]
+
+# apkscope reads packages in malware-analysis pipelines, where every input byte
+# is adversarial. These lints keep the readers from panicking on malformed
+# input. The `cfg_attr(test, allow(...))` escape hatch in `src/lib.rs` lets
+# unit tests use `unwrap`, `expect` and indexing for terseness.
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+arithmetic_side_effects = "deny"
+indexing_slicing = "deny"
+# Every item, public and private, is documented (AGENTS.md); tests are exempt.
+missing_docs_in_private_items = "deny"
+
+[dependencies]
+flate2 = { version = "1.1.11", default-features = false, features = ["zlib-rs"] }
+# The checksums, and run-time CPU detection for them and for inflate: the
+# zlib implementation flate2 already links.
+zlib-rs = { version = "0.6.9", default-features = false, features = ["std"] }
+goblin = { version = "0.10.7", default-features = false, features = ["elf32", "elf64", "endian_fd"] }
+scroll = { version = "0.13.0", default-features = false }
+lz4_flex = { version = "0.14.2", default-features = false, features = ["safe-decode"] }
+ruzstd = { version = "0.9.1", default-features = false, features = ["hash"] }
+sha1 = "0.11.0"
+sha2 = "0.11.1"
+
+[dev-dependencies]
+divan = "0.1.21"
+# The LZ4 encoder, for the assembly store tests.
+lz4_flex = "0.14.2"
+
+[[bench]]
+name = "parse"
+harness = false
+
+[[example]]
+name = "unpack"
+path = "examples/unpack/main.rs"
+test = true
+
+# The digest tests hash tens of MiB; the hashes are built optimised in test
+# builds of this crate (profiles do not apply to dependents).
+[profile.dev.package.sha2]
+opt-level = 3
+
+[profile.dev.package.sha1]
+opt-level = 3

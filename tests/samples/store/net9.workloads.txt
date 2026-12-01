@@ -1,0 +1,8 @@
+9.0.321
+
+Installed Workload Id      Manifest Version      Installation Source
+--------------------------------------------------------------------
+android                    35.0.105/9.0.100      SDK 9.0.300        
+
+Use `dotnet workload search` to find additional workloads to install.
+

@@ -1,0 +1,16 @@
+AndroidManifest.xml
+META-INF/ANDROIDD.RSA
+META-INF/ANDROIDD.SF
+META-INF/MANIFEST.MF
+classes.dex
+lib/x86_64/libSystem.Globalization.Native.so
+lib/x86_64/libSystem.IO.Compression.Native.so
+lib/x86_64/libSystem.Native.so
+lib/x86_64/libSystem.Security.Cryptography.Native.Android.so
+lib/x86_64/libarc.bin.so
+lib/x86_64/libassembly-store.so
+lib/x86_64/libmono-component-marshal-ilgen.so
+lib/x86_64/libmonodroid.so
+lib/x86_64/libmonosgen-2.0.so
+lib/x86_64/libxamarin-app.so
+resources.arsc

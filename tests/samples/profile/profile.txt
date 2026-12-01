@@ -1,0 +1,13 @@
+dex classes.dex classes.dex checksum=1974007002 methods=10 types=14
+  class 1
+  class 4
+  class 13
+  method 0 flags=3
+  method 3 flags=1
+  method 5 flags=6
+  method 9 flags=4
+dex classes2.dex classes2.dex checksum=1974007003 methods=10 types=14
+  class 0
+  class 2
+  method 1 flags=1
+  method 2 flags=5

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns:d="http://example.org/dexscope/d" d:kind="text" plain="a &lt;b&gt; &amp; c">
+    <item>first line</item>
+    <item d:n="2">"quoted" and \\backslash</item>
+    <empty />
+    <unicode>\u00e9 \u4e2d\u6587 \ud83d\ude00</unicode>
+</root>

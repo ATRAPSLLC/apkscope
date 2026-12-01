@@ -1,0 +1,53 @@
+// The Kotlin fixture: one declaration of each kind the metadata records
+// (with Multi1.kt and Multi2.kt, a multi-file class; lambdas are compiled as
+// classes, synthetic classes with a payload).
+@file:JvmName("AppKt")
+
+package org.dexscope.kt
+
+/** A class with properties, functions, a companion object and a nested class. */
+class Greeter(val name: String) {
+    var count: Int = 0
+
+    fun greet(): String = "hello $name ${count++}"
+
+    companion object {
+        fun create(): Greeter = Greeter("x")
+    }
+
+    class Box<T>(val value: T) {
+        fun get(): T = value
+    }
+}
+
+/** An enum, a data class, an object and an interface. */
+enum class Color { RED, GREEN }
+
+data class Point(val x: Int, val y: Int)
+
+object Registry {
+    val items = mutableListOf<String>()
+
+    fun register(s: String) = items.add(s)
+}
+
+interface Shape {
+    fun area(): Double
+}
+
+/** Top-level declarations: a file facade. */
+val topLevel = 42
+
+fun <T> List<T>.second(): T = this[1]
+
+/** A `when` over an enum: a synthetic `$WhenMappings` class without a payload. */
+fun describe(c: Color): String = when (c) {
+    Color.RED -> "red"
+    Color.GREEN -> "green"
+}
+
+fun main() {
+    val add = { x: Int -> x + topLevel }
+    println(Greeter.create().greet() + add(1) + listOf(1, 2).second() + describe(Color.RED) + Point(1, 2))
+    Registry.register("a")
+}

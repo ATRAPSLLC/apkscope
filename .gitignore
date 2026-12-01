@@ -1,0 +1,19 @@
+target/
+
+# The fuzz and oracle packages are their own workspaces with their own build
+# directories; their lockfiles are not part of the published crate.
+fuzz/target/
+fuzz/artifacts/
+fuzz/corpus/
+fuzz/Cargo.lock
+oracle/target/
+oracle/Cargo.lock
+
+# Reference sources cloned by research/fetch.sh (not committed; the script is).
+research/aosp/
+research/ref/
+research/docs/
+research/.store/
+
+# Scratch output of the fixture build; the fixtures it copies out are tracked.
+tests/samples/build/out/

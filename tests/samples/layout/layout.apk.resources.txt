@@ -1,0 +1,37 @@
+Binary APK
+Package name=org.dexscope.layout id=7f
+  type dimen id=01 entryCount=2
+    resource 0x7f010000 dimen/field_height
+      () 48.000000dp
+    resource 0x7f010001 dimen/gap
+      () 16.000000dp
+  type id id=02 entryCount=7
+    resource 0x7f020000 id/chart
+      () (id)
+    resource 0x7f020001 id/icon
+      () (id)
+    resource 0x7f020002 id/label
+      () (id)
+    resource 0x7f020003 id/name
+      () (id)
+    resource 0x7f020004 id/ok
+      () (id)
+    resource 0x7f020005 id/root
+      () (id)
+    resource 0x7f020006 id/title
+      () (id)
+  type layout id=03 entryCount=2
+    resource 0x7f030000 layout/main
+      () (file) res/layout/main.xml type=XML
+    resource 0x7f030001 layout/row
+      () (file) res/layout/row.xml type=XML
+  type string id=04 entryCount=2
+    resource 0x7f040000 string/hint
+      () "Your name"
+    resource 0x7f040001 string/title
+      () "Layout title"
+      (de) "Titel"
+  type style id=05 entryCount=1
+    resource 0x7f050000 style/Title
+      () (style) size=1
+        0x01010095=20.000000sp

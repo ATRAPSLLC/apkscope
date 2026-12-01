@@ -1,0 +1,14 @@
+N: android=http://schemas.android.com/apk/res/android (line=2)
+  E: merge (line=2)
+      E: ImageView (line=3)
+        A: http://schemas.android.com/apk/res/android:id(0x010100d0)=@0x7f020001
+        A: http://schemas.android.com/apk/res/android:layout_width(0x010100f4)=48.000000dp
+        A: http://schemas.android.com/apk/res/android:layout_height(0x010100f5)=48.000000dp
+        A: http://schemas.android.com/apk/res/android:contentDescription(0x01010273)=@0x7f040000
+      E: TextView (line=8)
+        A: http://schemas.android.com/apk/res/android:id(0x010100d0)=@0x7f020002
+        A: http://schemas.android.com/apk/res/android:layout_width(0x010100f4)=-1
+        A: http://schemas.android.com/apk/res/android:layout_height(0x010100f5)=-2
+        A: http://schemas.android.com/apk/res/android:text(0x0101014f)=@0x7f040001
+        A: http://schemas.android.com/apk/res/android:paddingStart(0x010103b3)=4.000000dp
+        A: http://schemas.android.com/apk/res/android:paddingEnd(0x010103b4)=8.000000dp

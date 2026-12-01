@@ -1,0 +1,10 @@
+11.0.100
+
+Workload version: 11.0.100.1
+
+Installed Workload Id      Manifest Version      Installation Source
+--------------------------------------------------------------------
+android                    37.2.31/11.0.100      SDK 11.0.100       
+
+Use `dotnet workload search` to find additional workloads to install.
+

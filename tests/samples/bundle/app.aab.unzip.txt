@@ -1,0 +1,14 @@
+BundleConfig.pb
+base/dex/classes.dex
+base/res/drawable-hdpi-v4/icon.png
+base/res/xml/prefs.xml
+base/res/drawable-anydpi-v26/icon.xml
+base/res/layout-land/main.xml
+base/res/drawable-mdpi-v4/icon.png
+base/res/drawable-xhdpi-v4/icon.png
+base/res/drawable-xxhdpi-v4/icon.png
+base/res/raw/data.bin
+base/res/drawable-ldpi-v4/icon.png
+base/res/layout/main.xml
+base/manifest/AndroidManifest.xml
+base/resources.pb

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">dexscope axml</string>
+    <string name="greeting">h\u00e9llo \ud83d\ude00</string>
+    <dimen name="pad">16dp</dimen>
+    <color name="accent">#ff336699</color>
+    <style name="Fixture" parent="android:Theme.Material.Light">
+        <item name="android:colorAccent">@color/accent</item>
+    </style>
+    <style name="Title">
+        <item name="android:textSize">18sp</item>
+    </style>
+</resources>

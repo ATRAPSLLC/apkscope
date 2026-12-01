@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The layout fixture: layouts with references, a style and an include. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.dexscope.layout">
+    <application android:label="@string/title" android:hasCode="false" />
+</manifest>

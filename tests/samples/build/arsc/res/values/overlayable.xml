@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <overlayable name="FixtureOverlay" actor="overlay://theme">
+        <policy type="public|product">
+            <item type="color" name="rrggbb" />
+            <item type="string" name="greeting_overlay" />
+        </policy>
+    </overlayable>
+    <string name="greeting_overlay">overlay me</string>
+</resources>

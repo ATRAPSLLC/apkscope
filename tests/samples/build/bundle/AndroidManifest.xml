@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The bundle fixture: the resource table app with code, built into an AAB. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.dexscope.bundle"
+    android:versionCode="7"
+    android:versionName="1.7">
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="36" />
+    <application android:label="@string/app_name" android:icon="@drawable/icon">
+        <activity android:name="org.dexscope.hello.Main" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
