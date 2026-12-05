@@ -66,6 +66,7 @@
 //! `android-5.0.0_r1` to `android-16.0.0_r1`.
 
 pub mod attrs;
+pub mod names;
 pub mod value;
 
 use core::{fmt, iter::FusedIterator};
@@ -192,18 +193,29 @@ pub enum ComponentKind {
 }
 
 impl ComponentKind {
+    /// Every kind with the tag of its element.
+    const TAGS: [(&'static str, ComponentKind); 5] = [
+        ("activity", ComponentKind::Activity),
+        ("activity-alias", ComponentKind::ActivityAlias),
+        ("service", ComponentKind::Service),
+        ("receiver", ComponentKind::Receiver),
+        ("provider", ComponentKind::Provider),
+    ];
+
     /// Returns the kind of the element named `tag`.
     pub fn of(tag: &PoolStr<'_>) -> Option<Self> {
-        [
-            ("activity", ComponentKind::Activity),
-            ("activity-alias", ComponentKind::ActivityAlias),
-            ("service", ComponentKind::Service),
-            ("receiver", ComponentKind::Receiver),
-            ("provider", ComponentKind::Provider),
-        ]
-        .into_iter()
-        .find(|(t, _)| tag.eq_str(t))
-        .map(|(_, k)| k)
+        Self::TAGS
+            .into_iter()
+            .find(|(t, _)| tag.eq_str(t))
+            .map(|(_, k)| k)
+    }
+
+    /// Returns the tag of the element of this kind (`activity-alias`).
+    pub fn tag(self) -> &'static str {
+        Self::TAGS
+            .into_iter()
+            .find(|&(_, k)| k == self)
+            .map_or("", |(t, _)| t)
     }
 
     /// Returns whether the platform keeps an intent filter without actions
@@ -634,6 +646,12 @@ impl<'x, 'a> Manifest<'x, 'a> {
         read_by_name(&self.root, None, "platformBuildVersionCode")
     }
 
+    /// Returns the platform build version name, read by name
+    /// (`platformBuildVersionName`, no namespace).
+    pub fn platform_build_version_name(&self) -> Option<Attribute<'a>> {
+        read_by_name(&self.root, None, "platformBuildVersionName")
+    }
+
     /// Returns the children of `<manifest>` named `tag`, each read with
     /// styleable `styleable_name`.
     pub fn elements(&self, tag: &'static str, styleable_name: &'static str) -> Elements<'x, 'a> {
@@ -987,6 +1005,69 @@ impl<'x, 'a> Item<'x, 'a> {
         self.attribute(attr::NAME)
     }
 
+    /// Writes the class attribute `id` names as the platform builds it from
+    /// the package (`buildClassName`): a name starting with `.` is appended
+    /// to the package, a name without `.` is appended after one, any other is
+    /// taken as written. The platform builds every class name a manifest
+    /// states this way: a component's or the application's `android:name`,
+    /// an alias's `targetActivity`, `appComponentFactory`, `backupAgent`, an
+    /// instrumentation's `android:name`. Writes nothing and returns `false`
+    /// without a name. The name is read through `resolver`
+    /// (`getNonConfigurationString`).
+    ///
+    /// # Errors
+    ///
+    /// The errors of `resolver`, and [`Error::Write`] for those of `out`.
+    pub fn write_class_name(
+        &self,
+        id: u32,
+        resolver: &impl Resolve<'a>,
+        out: &mut impl fmt::Write,
+    ) -> Result<bool> {
+        let name = self.get(id, resolver)?.get_non_configuration_string();
+        if name.is_empty() {
+            return Ok(false);
+        }
+        let mut head = FirstAndDot::default();
+        name.write(&mut head)?;
+        if head.first == Some('.') || !head.has_dot {
+            if let Some(p) = self.manifest.package() {
+                lite_text(&p).write(out)?;
+            }
+            if head.first != Some('.') {
+                out.write_char('.')?;
+            }
+        }
+        name.write(out)?;
+        Ok(true)
+    }
+
+    /// Writes the class attribute `id` names ([`Item::write_class_name`])
+    /// as a type descriptor: `L`, the name with `.` as `/`, `;`. Writes
+    /// nothing and returns `false` without a name.
+    ///
+    /// # Errors
+    ///
+    /// The errors of [`Item::write_class_name`].
+    pub fn write_class_descriptor(
+        &self,
+        id: u32,
+        resolver: &impl Resolve<'a>,
+        out: &mut impl fmt::Write,
+    ) -> Result<bool> {
+        if self
+            .get(id, resolver)?
+            .get_non_configuration_string()
+            .is_empty()
+        {
+            return Ok(false);
+        }
+        out.write_char('L')?;
+        self.write_class_name(id, resolver, &mut Slashes(out))?;
+        out.write_char(';')?;
+        Ok(true)
+    }
+
     /// Returns the SDK levels of a `<uses-sdk>` as the full parser computes
     /// them ([`Sdk::full`]).
     ///
@@ -1140,11 +1221,8 @@ impl<'x, 'a> Component<'x, 'a> {
     }
 
     /// Writes the class name as the platform builds it from the package
-    /// and `android:name` (`buildClassName`): a name starting with `.` is
-    /// appended to the package, a name without `.` is appended after one, any
-    /// other is taken as written. Writes nothing and returns `false` without
-    /// a name. The name is read through `resolver`
-    /// (`getNonConfigurationString`).
+    /// and `android:name` ([`Item::write_class_name`]). Writes nothing and
+    /// returns `false` without a name.
     ///
     /// # Errors
     ///
@@ -1154,29 +1232,11 @@ impl<'x, 'a> Component<'x, 'a> {
         resolver: &impl Resolve<'a>,
         out: &mut impl fmt::Write,
     ) -> Result<bool> {
-        let name = self
-            .item
-            .get(attr::NAME, resolver)?
-            .get_non_configuration_string();
-        if name.is_empty() {
-            return Ok(false);
-        }
-        let mut head = FirstAndDot::default();
-        name.write(&mut head)?;
-        if head.first == Some('.') || !head.has_dot {
-            if let Some(p) = self.item.manifest.package() {
-                lite_text(&p).write(out)?;
-            }
-            if head.first != Some('.') {
-                out.write_char('.')?;
-            }
-        }
-        name.write(out)?;
-        Ok(true)
+        self.item.write_class_name(attr::NAME, resolver, out)
     }
 
     /// Writes the class name ([`Component::write_class_name`]) as a type
-    /// descriptor: `L`, the name with `.` as `/`, `;`. Writes nothing and
+    /// descriptor ([`Item::write_class_descriptor`]). Writes nothing and
     /// returns `false` without a name.
     ///
     /// # Errors
@@ -1187,18 +1247,7 @@ impl<'x, 'a> Component<'x, 'a> {
         resolver: &impl Resolve<'a>,
         out: &mut impl fmt::Write,
     ) -> Result<bool> {
-        if self
-            .item
-            .get(attr::NAME, resolver)?
-            .get_non_configuration_string()
-            .is_empty()
-        {
-            return Ok(false);
-        }
-        out.write_char('L')?;
-        self.write_class_name(resolver, &mut Slashes(out))?;
-        out.write_char(';')?;
-        Ok(true)
+        self.item.write_class_descriptor(attr::NAME, resolver, out)
     }
 
     /// Returns the intent filters (children named `intent-filter`).

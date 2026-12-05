@@ -74,6 +74,7 @@ fn fixture_manifest_reads_as_the_platform() {
         Read::Value(36)
     );
     assert_eq!(text(m.platform_build_version_code()), "36");
+    assert_eq!(text(m.platform_build_version_name()), "16");
     assert_eq!(
         (
             m.min_sdk(&NoTable).unwrap(),
@@ -963,4 +964,63 @@ fn not_a_manifest() {
     let d = document(&el(APPLICATION, &[], vec![]));
     let doc = Axml::parse(&d, &Limits::NONE).unwrap();
     assert!(matches!(Manifest::new(&doc), Err(Error::NotFound { .. })));
+}
+
+#[test]
+fn every_class_name_a_manifest_states_is_built_from_the_package() {
+    let bytes = entry_bytes("manifest/manifest.apk", "AndroidManifest.xml");
+    let doc = Axml::parse(&bytes, &Limits::NONE).unwrap();
+    let m = Manifest::new(&doc).unwrap();
+    let named = |item: &Item<'_, '_>, id: u32| {
+        let mut s = String::new();
+        assert!(item.write_class_name(id, &NoTable, &mut s).unwrap());
+        s
+    };
+    let app = m.application().unwrap().unwrap();
+    assert_eq!(named(&app.item, attr::NAME), "org.dexscope.manifest.App");
+    assert_eq!(
+        named(&app.item, attr::APP_COMPONENT_FACTORY),
+        "org.dexscope.manifest.Factory"
+    );
+    let alias = app
+        .components()
+        .map(|c| c.unwrap())
+        .find(|c| c.kind() == ComponentKind::ActivityAlias)
+        .unwrap();
+    assert_eq!(class(&alias), "org.dexscope.manifest.Shortcut");
+    assert_eq!(alias.kind().tag(), "activity-alias");
+    let kinds: Vec<&str> = app.components().map(|c| c.unwrap().kind().tag()).collect();
+    assert_eq!(
+        kinds,
+        [
+            "activity",
+            "activity-alias",
+            "service",
+            "service",
+            "receiver",
+            "provider"
+        ]
+    );
+    assert_eq!(
+        named(&alias.item, attr::TARGET_ACTIVITY),
+        "org.dexscope.manifest.Main"
+    );
+    let mut d = String::new();
+    assert!(
+        alias
+            .item
+            .write_class_descriptor(attr::TARGET_ACTIVITY, &NoTable, &mut d)
+            .unwrap()
+    );
+    assert_eq!(d, "Lorg/dexscope/manifest/Main;");
+    let probe = m.instrumentations().next().unwrap().unwrap();
+    assert_eq!(named(&probe, attr::NAME), "org.dexscope.manifest.Probe");
+    // An attribute the element does not state writes nothing.
+    let mut out = String::new();
+    assert!(
+        !app.item
+            .write_class_name(attr::BACKUP_AGENT, &NoTable, &mut out)
+            .unwrap()
+    );
+    assert!(out.is_empty());
 }
