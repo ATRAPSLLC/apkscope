@@ -233,8 +233,27 @@ fn write_xmltree_attribute(
         write!(out, "({id})")?;
     }
     out.write_char('=')?;
+    write_xmltree_value(out, a, strings)?;
+    if let Some(raw) = a.raw_value().filter(|s| !s.is_empty()) {
+        write!(out, " (Raw: \"{raw}\")")?;
+    }
+    out.write_char('\n')
+}
+
+/// Writes the value of attribute `a` of a document whose strings are
+/// `strings` as `aapt2 dump xmltree` prints it: a compiled value as
+/// [`write_aapt2`] does, a string kept as written quoted, its raw string not
+/// repeated.
+///
+/// # Errors
+///
+/// The errors of `out`.
+pub fn write_xmltree_value(
+    out: &mut impl Write,
+    a: &Attribute<'_>,
+    strings: &Strings<'_>,
+) -> fmt::Result {
     let raw_index = a.raw.raw_value();
-    let raw = a.raw_value();
     let typed = a.typed();
     let compiled =
         typed.data_type() != TYPE_STRING || is_none(raw_index) || raw_index != typed.data();
@@ -245,16 +264,12 @@ fn write_xmltree_attribute(
             typed.data(),
             &strings.pool,
             StringStyle::Aapt2,
-        )?;
+        )
     } else {
         out.write_char('"')?;
-        put(out, raw)?;
-        out.write_char('"')?;
+        put(out, a.raw_value())?;
+        out.write_char('"')
     }
-    if let Some(raw) = raw.filter(|s| !s.is_empty()) {
-        write!(out, " (Raw: \"{raw}\")")?;
-    }
-    out.write_char('\n')
 }
 
 /// A namespace in scope for the XML writer.
