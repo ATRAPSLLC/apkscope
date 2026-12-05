@@ -5,6 +5,32 @@ All notable changes to the `apkscope` crate are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-05
+
+### Added
+
+- `Platform::OLDEST` and `Platform::studied`: the releases the crate was
+  checked against, Android 5 to 17. `Axml::refusals` and `Arsc::refusals`
+  give each of them that refuses a document or table, with why.
+- `axml::write_xmltree_value`: one attribute's value as `aapt2 dump
+  xmltree` prints it.
+- `AlgRecords::best`: the signature a release verifies among any signature
+  records (`compareSignatureAlgorithm`), for a signer or a source stamp
+  scheme; `Signer::best_signature` uses it.
+- `dex::java`: the names a DEX file's entities have in Java source
+  (`JavaNames`): types, fields and methods (`Member`, qualified or as a
+  method reference), prototypes as signatures, method handles by the
+  member they reach, call sites by bootstrap method and bound name.
+- `manifest`: `Item::write_class_name` and `Item::write_class_descriptor`
+  build the class any attribute names as `buildClassName` does (an alias's
+  `targetActivity`, `appComponentFactory`, `backupAgent`, an
+  instrumentation); `ComponentKind::tag`;
+  `Manifest::platform_build_version_name`; `manifest::names`, which
+  attribute values name a declaration rather than hold text.
+- Fixtures: the `manifest` stage (an app whose manifest states every
+  element the package layer reads, components over two DEX files, a native
+  library) and the `Ops` corpus source in the DEX fixtures.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added
@@ -107,4 +133,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `descriptor`: type descriptors and Java names.
 - Foundation: `Error`, `Note` and `Notes`, `Limits`, `Platform`, `Table`.
 
+[0.2.0]: https://github.com/ATRAPSLLC/apkscope/releases/tag/v0.2.0
 [0.1.0]: https://github.com/ATRAPSLLC/apkscope/releases/tag/v0.1.0
