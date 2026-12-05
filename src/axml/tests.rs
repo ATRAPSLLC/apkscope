@@ -347,6 +347,17 @@ fn first_node_after_the_header_is_skipped() {
 }
 
 #[test]
+fn refusals_list_every_refusing_release() {
+    let none = document(&[strings()]);
+    let none = Axml::parse(&none, &Limits::NONE).unwrap();
+    let refusals: Vec<_> = none.refusals().collect();
+    assert_eq!(refusals.len(), Platform::studied().len());
+    assert!(refusals.iter().zip(Platform::studied()).all(
+        |(&(platform, refusal), studied)| platform == studied && refusal == XmlRefusal::NoRoot
+    ));
+}
+
+#[test]
 fn refusals_in_android_order() {
     // No node at all.
     let d = document(&[strings()]);

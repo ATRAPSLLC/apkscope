@@ -441,6 +441,16 @@ impl<'a> Axml<'a> {
         &self.limits
     }
 
+    /// Returns each release Android was studied at ([`Platform::studied`])
+    /// that refuses to open the document, oldest first, with why. Every
+    /// release is listed for bytes no release opens.
+    pub fn refusals(&self) -> impl Iterator<Item = (Platform, XmlRefusal)> + '_ {
+        Platform::studied().filter_map(|platform| {
+            self.android_refusal(platform)
+                .map(|refusal| (platform, refusal))
+        })
+    }
+
     /// Returns why release `platform` refuses to open the document, or
     /// `None` if it opens it.
     pub fn android_refusal(&self, platform: Platform) -> Option<XmlRefusal> {

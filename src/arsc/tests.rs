@@ -146,9 +146,16 @@ const APIS: [u32; 13] = [21, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 37];
 /// The API levels among [`APIS`] that refuse `data`.
 fn refused(data: &[u8]) -> Vec<u32> {
     let arsc = Arsc::parse(data, &Limits::NONE).unwrap();
+    let refusing: Vec<u32> = arsc
+        .refusals()
+        .map(|(platform, _)| platform.level())
+        .collect();
+    assert!(Platform::studied().all(|platform| {
+        refusing.contains(&platform.level()) == arsc.android_refusal(platform).is_some()
+    }));
     APIS.iter()
         .copied()
-        .filter(|&api| arsc.android_refusal(Platform::api(api)).is_some())
+        .filter(|api| refusing.contains(api))
         .collect()
 }
 
