@@ -287,6 +287,28 @@ impl<'a> AlgRecords<'a> {
             records: Records::new(data, at, end, what),
         }
     }
+
+    /// Returns the signature release `platform` verifies among these: of
+    /// the supported algorithms, the one whose content digest it prefers
+    /// (the first of equals), or `None` (`compareSignatureAlgorithm`, as a
+    /// v2 or v3 signer and the source stamp choose theirs).
+    ///
+    /// # Errors
+    ///
+    /// The error of a record before the end (the platform refuses them).
+    pub fn best(self, platform: Platform) -> Result<Option<AlgBytes<'a>>> {
+        let mut best: Option<(AlgBytes<'a>, ContentDigestKind)> = None;
+        for s in self {
+            let s = s?;
+            let Some(kind) = content_digest_of(s.alg, platform) else {
+                continue;
+            };
+            if best.is_none_or(|(_, b)| kind.rank() > b.rank()) {
+                best = Some((s, kind));
+            }
+        }
+        Ok(best.map(|(s, _)| s))
+    }
 }
 
 impl<'a> Iterator for AlgRecords<'a> {
@@ -653,17 +675,7 @@ impl<'a> Signer<'a> {
     /// The error of a signature record before the end (the platform refuses
     /// the signer).
     pub fn best_signature(&self, platform: Platform) -> Result<Option<AlgBytes<'a>>> {
-        let mut best: Option<(AlgBytes<'a>, ContentDigestKind)> = None;
-        for s in self.signatures() {
-            let s = s?;
-            let Some(kind) = content_digest_of(s.alg, platform) else {
-                continue;
-            };
-            if best.is_none_or(|(_, b)| kind.rank() > b.rank()) {
-                best = Some((s, kind));
-            }
-        }
-        Ok(best.map(|(s, _)| s))
+        self.signatures().best(platform)
     }
 }
 
