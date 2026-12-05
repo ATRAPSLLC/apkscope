@@ -46,6 +46,7 @@ pub mod handle;
 pub mod header;
 pub mod hidden;
 pub mod ids;
+pub mod java;
 pub mod map;
 pub mod mutf8;
 pub mod refs;
