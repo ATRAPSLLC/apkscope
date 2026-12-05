@@ -23,9 +23,28 @@ pub struct Platform {
 }
 
 impl Platform {
+    /// The oldest release whose sources this crate was checked against:
+    /// Android 5, API level 21 (`android-5.0.0_r1`).
+    pub const OLDEST: Platform = Platform::api(21);
+
     /// The newest release whose sources this crate was checked against:
     /// Android 17, API level 37 (`android17-release`).
     pub const LATEST: Platform = Platform::api(37);
+
+    /// Returns every release from [`Platform::OLDEST`] to
+    /// [`Platform::LATEST`], oldest first: the releases a question "does any
+    /// release accept this" ranges over.
+    ///
+    /// ```
+    /// use apkscope::Platform;
+    ///
+    /// let mut all = Platform::studied();
+    /// assert_eq!(all.next(), Some(Platform::OLDEST));
+    /// assert_eq!(all.last(), Some(Platform::LATEST));
+    /// ```
+    pub fn studied() -> impl DoubleEndedIterator<Item = Platform> + ExactSizeIterator {
+        (Self::OLDEST.level..Self::LATEST.level.saturating_add(1)).map(Platform::api)
+    }
 
     /// Returns the release with API level `level`.
     pub const fn api(level: u32) -> Self {
@@ -53,5 +72,7 @@ mod tests {
         assert_eq!(Platform::LATEST.level(), 37);
         assert!(Platform::api(30).at_least(30));
         assert!(!Platform::api(29).at_least(30));
+        assert_eq!(Platform::studied().len(), 17);
+        assert!(Platform::studied().all(|p| Platform::OLDEST <= p && p <= Platform::LATEST));
     }
 }

@@ -993,6 +993,16 @@ impl<'a> Arsc<'a> {
             .filter_map(|(&f, o)| o.map(|o| (f, o)))
     }
 
+    /// Returns each release Android was studied at ([`Platform::studied`])
+    /// that refuses to load the table, oldest first, with why. Every release
+    /// is listed for bytes no release loads.
+    pub fn refusals(&self) -> impl Iterator<Item = (Platform, TableRefusal)> + '_ {
+        Platform::studied().filter_map(|platform| {
+            self.android_refusal(platform)
+                .map(|refusal| (platform, refusal))
+        })
+    }
+
     /// Returns why release `platform` refuses to load the table, the fault
     /// earliest in the file among those it applies; `None` if it loads it.
     pub fn android_refusal(&self, platform: Platform) -> Option<TableRefusal> {
