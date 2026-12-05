@@ -134,7 +134,12 @@ fn check(listing: &Path) -> usize {
             );
             compared += 1;
         } else if let Some(rest) = line.strip_prefix("uses-permission: ") {
-            permissions.push(field(rest, "name").unwrap().to_owned());
+            permissions.push(("uses-permission", field(rest, "name").unwrap().to_owned()));
+        } else if let Some(rest) = line.strip_prefix("uses-permission-sdk-23: ") {
+            permissions.push((
+                "uses-permission-sdk-23",
+                field(rest, "name").unwrap().to_owned(),
+            ));
         } else if let Some(rest) = line.strip_prefix("launchable-activity: ") {
             let want = field(rest, "name").unwrap();
             let app = m.application().unwrap().unwrap();
@@ -165,9 +170,20 @@ fn check(listing: &Path) -> usize {
             compared += 1;
         }
     }
-    let ours: Vec<String> = m
+    // Badging lists each element under its own key; `uses-permission-sdk-m`
+    // is the older spelling of `uses-permission-sdk-23`.
+    let ours: Vec<(&str, String)> = m
         .uses_permissions()
-        .map(|p| text(p.unwrap().name().unwrap()))
+        .map(|p| {
+            let p = p.unwrap();
+            let tag = p.element.name().unwrap();
+            let kind = if tag.eq_str("uses-permission") {
+                "uses-permission"
+            } else {
+                "uses-permission-sdk-23"
+            };
+            (kind, text(p.name().unwrap()))
+        })
         .collect();
     let mut sorted_ours = ours.clone();
     sorted_ours.sort();

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The manifest fixture: every element and attribute the package layer
+     reads, components of each kind with classes split over two DEX files, a
+     service whose class no DEX file defines, and a native library. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.dexscope.manifest"
+    android:versionCode="7"
+    android:versionName="1.7"
+    android:sharedUserId="org.dexscope.shared"
+    android:installLocation="preferExternal">
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34" android:maxSdkVersion="36" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" android:maxSdkVersion="28" />
+    <uses-permission-sdk-23 android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <permission android:name="org.dexscope.manifest.permission.SYNC"
+        android:protectionLevel="signature"
+        android:permissionGroup="org.dexscope.manifest.group"
+        android:label="@string/sync_label" />
+    <permission-group android:name="org.dexscope.manifest.group" android:label="@string/group_label" />
+    <permission-tree android:name="org.dexscope.manifest.tree" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:glEsVersion="0x00030000" />
+    <queries>
+        <package android:name="org.dexscope.hello" />
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="text/plain" />
+        </intent>
+        <provider android:authorities="org.dexscope.other" />
+    </queries>
+    <supports-screens android:smallScreens="false" android:largeScreens="true" />
+    <instrumentation android:name=".Probe" android:targetPackage="org.dexscope.manifest" />
+    <application
+        android:name=".App"
+        android:appComponentFactory="org.dexscope.manifest.Factory"
+        android:label="@string/app_name"
+        android:icon="@drawable/icon"
+        android:allowBackup="false"
+        android:debuggable="true"
+        android:usesCleartextTraffic="true"
+        android:extractNativeLibs="false"
+        android:networkSecurityConfig="@xml/network">
+        <uses-library android:name="org.apache.http.legacy" android:required="false" />
+        <uses-native-library android:name="libOpenCL.so" android:required="false" />
+        <meta-data android:name="org.dexscope.flag" android:value="true" />
+        <activity android:name=".Main"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="org.dexscope.task">
+            <intent-filter android:priority="5">
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="dexscope.org" android:port="8443"
+                    android:pathPrefix="/open" />
+            </intent-filter>
+        </activity>
+        <activity-alias android:name=".Shortcut"
+            android:targetActivity=".Main"
+            android:exported="true"
+            android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+        <service android:name=".Sync"
+            android:exported="false"
+            android:permission="org.dexscope.manifest.permission.SYNC"
+            android:process=":sync"
+            android:foregroundServiceType="dataSync" />
+        <service android:name="org.dexscope.elsewhere.Gone" android:exported="false" />
+        <receiver android:name=".Widget" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget" />
+        </receiver>
+        <provider android:name=".Store"
+            android:authorities="org.dexscope.manifest.store;org.dexscope.manifest.files"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            android:readPermission="org.dexscope.manifest.permission.SYNC"
+            android:writePermission="org.dexscope.manifest.permission.SYNC" />
+    </application>
+</manifest>
