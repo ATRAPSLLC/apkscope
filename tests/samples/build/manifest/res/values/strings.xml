@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">dexscope manifest</string>
+    <string name="sync_label">dexscope sync</string>
+    <string name="group_label">dexscope group</string>
+</resources>

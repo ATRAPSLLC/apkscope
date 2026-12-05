@@ -413,6 +413,20 @@ const FIXTURES: &[Fixture] = &[
         path: "sign/v4.apk.idsig",
         kind: Kind::Idsig,
     },
+    // The manifest (stage `manifest`): every element the package layer
+    // reads, components split over two DEX files, a native library.
+    Fixture {
+        path: "manifest/manifest.apk",
+        kind: Kind::Apk,
+    },
+    Fixture {
+        path: "manifest/classes.dex",
+        kind: Kind::Dex,
+    },
+    Fixture {
+        path: "manifest/classes2.dex",
+        kind: Kind::Dex,
+    },
     // Resource tables (stage `arsc`): one app linked by aapt2 four ways.
     Fixture {
         path: "arsc/arsc.apk",

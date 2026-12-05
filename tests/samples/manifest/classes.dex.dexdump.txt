@@ -1,0 +1,204 @@
+Processing 'classes.dex'...
+Opened 'classes.dex', DEX version '035'
+DEX file header:
+magic               : 'dex\n035\0'
+checksum            : f379c422
+signature           : 568b...ef81
+file_size           : 1192
+header_size         : 112
+link_size           : 0
+link_off            : 0 (0x000000)
+string_ids_size     : 17
+string_ids_off      : 112 (0x000070)
+type_ids_size       : 10
+type_ids_off        : 180 (0x0000b4)
+proto_ids_size      : 2
+proto_ids_off       : 220 (0x0000dc)
+field_ids_size      : 0
+field_ids_off       : 0 (0x000000)
+method_ids_size     : 9
+method_ids_off      : 244 (0x0000f4)
+class_defs_size     : 4
+class_defs_off      : 316 (0x00013c)
+data_size           : 748
+data_off            : 444 (0x0001bc)
+
+Class #0 header:
+class_idx           : 5
+access_flags        : 1 (0x0001)
+superclass_idx      : 3
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 1
+annotations_off     : 0 (0x000000)
+class_data_off      : 1012 (0x0003f4)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 1
+virtual_methods_size: 0
+
+Class #0            -
+  Class descriptor  : 'Lorg/dexscope/manifest/App;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Landroid/app/Application;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/manifest/App;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 4
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+0001bc:                                        |[0001bc] org.dexscope.manifest.App.<init>:()V
+0001cc: 7010 0200 0000                         |0000: invoke-direct {v0}, Landroid/app/Application;.<init>:()V // method@0002
+0001d2: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=4
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/manifest/App;
+
+  Virtual methods   -
+  source_file_idx   : 1 (App.java)
+
+Class #1 header:
+class_idx           : 6
+access_flags        : 1 (0x0001)
+superclass_idx      : 2
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 2
+annotations_off     : 0 (0x000000)
+class_data_off      : 1022 (0x0003fe)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 1
+virtual_methods_size: 0
+
+Class #1            -
+  Class descriptor  : 'Lorg/dexscope/manifest/Factory;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Landroid/app/AppComponentFactory;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/manifest/Factory;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 5
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+0001d4:                                        |[0001d4] org.dexscope.manifest.Factory.<init>:()V
+0001e4: 7010 0100 0000                         |0000: invoke-direct {v0}, Landroid/app/AppComponentFactory;.<init>:()V // method@0001
+0001ea: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=4
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/manifest/Factory;
+
+  Virtual methods   -
+  source_file_idx   : 2 (Factory.java)
+
+Class #2 header:
+class_idx           : 7
+access_flags        : 1 (0x0001)
+superclass_idx      : 1
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 12
+annotations_off     : 0 (0x000000)
+class_data_off      : 1032 (0x000408)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 1
+virtual_methods_size: 1
+
+Class #2            -
+  Class descriptor  : 'Lorg/dexscope/manifest/Main;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Landroid/app/Activity;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/manifest/Main;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 6
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+0001ec:                                        |[0001ec] org.dexscope.manifest.Main.<init>:()V
+0001fc: 7010 0000 0000                         |0000: invoke-direct {v0}, Landroid/app/Activity;.<init>:()V // method@0000
+000202: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=4
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/manifest/Main;
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/manifest/Main;)
+      name          : 'ping'
+      type          : '()I'
+      access        : 0x0100 (NATIVE)
+      method_idx    : 7
+      code          : (none)
+
+  source_file_idx   : 12 (Main.java)
+
+Class #3 header:
+class_idx           : 8
+access_flags        : 1 (0x0001)
+superclass_idx      : 4
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 13
+annotations_off     : 0 (0x000000)
+class_data_off      : 1046 (0x000416)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 1
+virtual_methods_size: 0
+
+Class #3            -
+  Class descriptor  : 'Lorg/dexscope/manifest/Probe;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Landroid/app/Instrumentation;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/manifest/Probe;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 8
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+000204:                                        |[000204] org.dexscope.manifest.Probe.<init>:()V
+000214: 7010 0300 0000                         |0000: invoke-direct {v0}, Landroid/app/Instrumentation;.<init>:()V // method@0003
+00021a: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=4
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/manifest/Probe;
+
+  Virtual methods   -
+  source_file_idx   : 13 (Probe.java)
+

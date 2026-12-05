@@ -480,6 +480,73 @@ stage_layout() {
     echo "layout: built"
 }
 
+# The manifest: an app whose manifest states every element the package
+# layer reads (manifest/AndroidManifest.xml), linked by aapt2 against
+# android-36 with its resources (a label, an icon, a network security config,
+# an app widget's XML). Its component classes (manifest/src) are dexed by D8
+# into two files, classes.dex and classes2.dex, as a multidex build splits
+# them; one service names a class neither defines. A library exporting the
+# JNI symbol of Main.ping is stored uncompressed and page-aligned under
+# lib/x86_64/, as extractNativeLibs="false" needs. Signed with the hello key
+# (JAR signing, v2 and v3). Listings: unzip, badging, the manifest's xmltree,
+# apksigner, and dexdump of each DEX file.
+stage_manifest() {
+    t=$(scratch manifest)
+    out=/samples/manifest
+    keys=/samples/build/keys
+    rm -rf "$out"
+    mkdir -p "$out" "$t/res/drawable" "$t/classes" "$t/dex1" "$t/dex2" "$t/pack/lib/x86_64"
+    cp -r manifest/res/. "$t/res/"
+    # A 2x2 PNG icon.
+    python3 -I - "$t/res/drawable/icon.png" <<'PY'
+import struct, sys, zlib
+def chunk(t, d):
+    return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+rows = b"".join(b"\0" + bytes([40, 90, 140, 255]) * 2 for _ in range(2))
+png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 2, 2, 8, 6, 0, 0, 0))
+png += chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b"")
+open(sys.argv[1], "wb").write(png)
+PY
+    aapt2 compile --dir "$t/res" -o "$t/res.zip"
+    aapt2 link -I /opt/sdk/platforms/android-36/android.jar --manifest manifest/AndroidManifest.xml \
+        -o "$t/linked.apk" "$t/res.zip"
+    javac --release 8 -nowarn -cp /opt/sdk/platforms/android-36/android.jar -d "$t/classes" \
+        $(find manifest/src -name '*.java' | sort) 2>&1 | grep -v '^warning\|^Note:' || true
+    c="$t/classes/org/dexscope/manifest"
+    d8() {
+        dir=$1
+        shift
+        java -cp /opt/sdk/build-tools/37.0/lib/d8.jar com.android.tools.r8.D8 --release --min-api 21 \
+            --lib /opt/sdk/platforms/android-36/android.jar --output "$dir" "$@"
+    }
+    d8 "$t/dex1" "$c/App.class" "$c/Main.class" "$c/Factory.class" "$c/Probe.class"
+    d8 "$t/dex2" "$c/Sync.class" "$c/Widget.class" "$c/Store.class"
+    cp "$t/dex1/classes.dex" "$t/pack/classes.dex"
+    cp "$t/dex2/classes.dex" "$t/pack/classes2.dex"
+    printf '%s\n' '#include <jni.h>' \
+        'JNIEXPORT jint JNICALL Java_org_dexscope_manifest_Main_ping(JNIEnv *env, jobject self) { return 0; }' \
+        >"$t/native.c"
+    inc=$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")/include
+    gcc -shared -fPIC -I"$inc" -I"$inc/linux" -o "$t/pack/lib/x86_64/libmanifest.so" "$t/native.c"
+    cp "$t/linked.apk" "$t/packed.apk"
+    (
+        cd "$t/pack"
+        touch -d 2020-01-02T03:04:06 classes.dex classes2.dex lib lib/x86_64 lib/x86_64/libmanifest.so
+        TZ=UTC zip -q -X "$t/packed.apk" classes.dex classes2.dex
+        TZ=UTC zip -q -X -0 "$t/packed.apk" lib/x86_64/libmanifest.so
+    )
+    zipalign -p -f 4 "$t/packed.apk" "$t/aligned.apk"
+    apksigner sign --ks "$keys/hello.jks" --ks-pass pass:fixture --min-sdk-version 21 \
+        --out "$out/manifest.apk" "$t/aligned.apk"
+    rm -f "$out/manifest.apk.idsig"
+    cp "$t/pack/classes.dex" "$out/classes.dex"
+    cp "$t/pack/classes2.dex" "$out/classes2.dex"
+    list_apk "$out/manifest.apk"
+    list_dex "$out/classes.dex"
+    list_dex "$out/classes2.dex"
+    echo "manifest: built"
+}
+
 # ART profiles: androidx's ProfileTranscoder (copied under profile/src, with
 # stubs for the Android classes it names) writes fixed data about the JNI
 # fixture's DEX file as a baseline profile (010), a device profile (015) and
@@ -494,7 +561,7 @@ stage_profile() {
     echo "profile: $(ls "$out" | wc -l) files"
 }
 
-stages=${*:-hello dex container zip axml arsc sign bundle jni kotlin layout profile}
+stages=${*:-hello dex container zip axml arsc sign bundle jni kotlin layout profile manifest}
 for s in $stages; do
     "stage_$s"
 done
