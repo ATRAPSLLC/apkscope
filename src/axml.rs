@@ -39,7 +39,7 @@ pub use self::{
         Attribute, Attributes, Element, EndElement, Event, FlagInfo, Namespace, Node, NodeFault,
         ResourceMap, Strings, Text,
     },
-    text::{AttrNames, NoNames},
+    text::{AttrNames, NoNames, write_xmltree_value},
 };
 use crate::{
     blob::Blob,
