@@ -1,6 +1,6 @@
 [package]
 name = "apkscope"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.88"
 description = "Zero-copy readers for Android packages: ZIP, DEX, Dalvik bytecode, binary XML, resources, manifests, signatures, bundles, .NET assembly stores and ART profiles"
