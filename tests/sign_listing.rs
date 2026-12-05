@@ -116,6 +116,15 @@ fn check(path: &Path) -> usize {
     if let Some(stamp) = signing.stamp().unwrap() {
         certs.push(hex(&Sha256::digest(stamp.certificate())));
         assert!(stamp.schemes().count() >= 2, "{name}");
+        // Each signed scheme has a signature the newest release verifies.
+        for scheme in stamp.schemes() {
+            let scheme = scheme.unwrap();
+            assert!(
+                scheme.signatures.best(Platform::LATEST).unwrap().is_some(),
+                "{name}: stamp scheme {}",
+                scheme.id
+            );
+        }
         // The archive's stamp-cert-sha256 entry holds the certificate's digest.
         let zip = Zip::parse(&data, &Limits::NONE).unwrap();
         let e = zip.by_name(b"stamp-cert-sha256").unwrap();
