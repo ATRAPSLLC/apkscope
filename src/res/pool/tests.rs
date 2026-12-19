@@ -408,3 +408,96 @@ fn header_must_lie_in_the_data() {
     let e = StringPool::empty();
     assert!(e.is_empty() && e.header().is_err() && e.lookup(0).is_err());
 }
+
+/// **A written pool reads back as written, in either encoding.** Lengths
+/// past one unit (0x7f bytes in UTF-8, 0x7fff units in UTF-16) take two;
+/// UTF-8 holds a character past the Basic Multilingual Plane as its two
+/// surrogates (U+1F600 is `ED A0 BD ED B8 80`), counted as two UTF-16 units.
+#[test]
+fn a_written_pool_reads_back() {
+    let wide = "y".repeat(0x8000);
+    let long = "x".repeat(200);
+    for (encoding, strings) in [
+        (
+            Encoding::Utf16,
+            vec!["", "a", long.as_str(), wide.as_str(), "é", "\u{1f600}"],
+        ),
+        (
+            Encoding::Utf8,
+            vec!["", "a", long.as_str(), "é", "\u{1f600}"],
+        ),
+    ] {
+        let mut out = Vec::new();
+        StringPool::write(&strings, &[], encoding, &mut out).unwrap();
+        assert_eq!(out.len() % 4, 0);
+        let mut notes = Notes::new(&Limits::NONE);
+        let pool = StringPool::parse(&out, 0, out.len(), &Limits::NONE, &mut notes).unwrap();
+        assert_eq!(pool.is_utf8(), encoding == Encoding::Utf8);
+        assert_eq!(pool.len(), strings.len() as u32);
+        for (i, s) in strings.iter().enumerate() {
+            let read = pool.lookup(i as u32).unwrap();
+            assert_eq!(
+                read.len_units(),
+                s.encode_utf16().count() as u32,
+                "{encoding:?} {i}"
+            );
+            if encoding == Encoding::Utf16 || !s.contains('\u{1f600}') {
+                assert!(read.eq_str(s), "{encoding:?} {i}");
+            }
+        }
+        if encoding == Encoding::Utf8 {
+            let emoji = pool.lookup(4).unwrap();
+            assert_eq!(emoji.raw(), [0xed, 0xa0, 0xbd, 0xed, 0xb8, 0x80]);
+        }
+    }
+}
+
+/// **A string its encoding cannot state is refused.** UTF-8 states at most
+/// 0x7fff units.
+#[test]
+fn a_string_too_long_for_its_encoding_is_refused() {
+    let wide = "y".repeat(0x8000);
+    let mut out = Vec::new();
+    assert!(matches!(
+        StringPool::write(&[wide.as_str()], &[], Encoding::Utf8, &mut out),
+        Err(Error::LimitExceeded { .. })
+    ));
+}
+
+/// **A written pool's styles read back.** The styled strings come first;
+/// each style lists its spans, a tag naming a pool string.
+#[test]
+fn a_written_pools_styles_read_back() {
+    let span = |name, first_char, last_char| StyleSpan {
+        name,
+        first_char,
+        last_char,
+    };
+    let mut out = Vec::new();
+    StringPool::write(
+        &["bold and italic", "plain", "b", "i"],
+        &[vec![span(2, 0, 3), span(3, 9, 14)], vec![]],
+        Encoding::Utf8,
+        &mut out,
+    )
+    .unwrap();
+    assert_eq!(out.len() % 4, 0);
+    let mut notes = Notes::new(&Limits::NONE);
+    let pool = StringPool::parse(&out, 0, out.len(), &Limits::NONE, &mut notes).unwrap();
+    assert_eq!(pool.len(), 4);
+    let spans = |i| -> Vec<(u32, u32, u32)> {
+        pool.style(i)
+            .unwrap()
+            .map(|s| s.unwrap())
+            .map(|s| (s.name(), s.first_char(), s.last_char()))
+            .collect()
+    };
+    assert_eq!(spans(0), [(2, 0, 3), (3, 9, 14)]);
+    assert_eq!(spans(1), []);
+    assert!(pool.style(2).is_none());
+    assert!(pool.lookup(2).unwrap().eq_str("b"));
+    assert!(matches!(
+        StringPool::write(&["a"], &[vec![], vec![]], Encoding::Utf8, &mut Vec::new()),
+        Err(Error::LimitExceeded { .. })
+    ));
+}
