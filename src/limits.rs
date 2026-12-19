@@ -44,7 +44,9 @@ macro_rules! setters {
 pub struct Limits {
     /// Central directory records indexed by one ZIP parse.
     pub zip_entries: u32,
-    /// Output bytes of one decompressed entry or stream.
+    /// Output bytes of one decompressed entry or stream, or of one
+    /// resource table converted from protobuf
+    /// ([`ProtoTable::flatten`](crate::proto::ProtoTable::flatten)).
     pub inflate_bytes: u64,
     /// Output bytes per input byte of one decompressed entry or stream.
     pub inflate_ratio: u32,

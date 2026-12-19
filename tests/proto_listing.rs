@@ -3,7 +3,9 @@
 //! `bundletool dump manifest` element by element (names and attribute
 //! values); the resource table (`resources.pb`) equals
 //! `bundletool dump resources --values` entry by entry (ids, names, the
-//! number of values, each value's kind and plain data).
+//! number of values, each value's kind and plain data). The manifest
+//! flattened to binary XML lists as bundletool's own conversion of it in
+//! the APK set.
 
 #![allow(
     clippy::unwrap_used,
@@ -16,13 +18,16 @@
 
 use std::{
     collections::{BTreeMap, BTreeSet},
+    fs,
     path::PathBuf,
+    str,
 };
 
 use apkscope::{
-    Limits, Zip,
+    Axml, Limits, Platform, Zip,
     bundle::Aab,
     proto::{Item, Primitive, ProtoTable, XmlNode, XmlNodeWalk},
+    res::pool::Encoding,
 };
 
 fn dir() -> PathBuf {
@@ -41,7 +46,7 @@ fn module_entry(zip: &Zip<'_>, name: &str) -> Vec<u8> {
 /// The elements of bundletool's manifest dump: name and sorted
 /// `qualified=value` attributes, in document order.
 fn dumped_elements() -> Vec<(String, BTreeSet<String>)> {
-    let text = std::fs::read_to_string(dir().join("app.aab.manifest.txt")).unwrap();
+    let text = fs::read_to_string(dir().join("app.aab.manifest.txt")).unwrap();
     let mut out = Vec::new();
     for tag in text.split('<').skip(1) {
         if tag.starts_with('/') {
@@ -66,10 +71,10 @@ fn dumped_elements() -> Vec<(String, BTreeSet<String>)> {
 
 #[test]
 fn manifest_equals_bundletool() {
-    let data = std::fs::read(dir().join("app.aab")).unwrap();
+    let data = fs::read(dir().join("app.aab")).unwrap();
     let zip = Zip::parse(&data, &Limits::NONE).unwrap();
     let base = Aab::parse(&zip).unwrap().modules().next().unwrap();
-    let manifest = module_entry(&zip, std::str::from_utf8(base.manifest().name()).unwrap());
+    let manifest = module_entry(&zip, str::from_utf8(base.manifest().name()).unwrap());
     let root = XmlNode::parse(&manifest);
     let mut prefixes = BTreeMap::new();
     let mut ours = Vec::new();
@@ -129,11 +134,11 @@ fn kind(item: &Item<'_>) -> String {
 
 #[test]
 fn table_equals_bundletool() {
-    let data = std::fs::read(dir().join("app.aab")).unwrap();
+    let data = fs::read(dir().join("app.aab")).unwrap();
     let zip = Zip::parse(&data, &Limits::NONE).unwrap();
     let table = module_entry(&zip, "base/resources.pb");
     // bundletool's listing: id, name, and per value its kind and text.
-    let text = std::fs::read_to_string(dir().join("app.aab.resources.txt")).unwrap();
+    let text = fs::read_to_string(dir().join("app.aab.resources.txt")).unwrap();
     let mut listed: BTreeMap<u32, (String, Vec<(String, String)>)> = BTreeMap::new();
     let mut current = 0;
     // A value starts on a tab-indented line; a configuration of several
@@ -224,4 +229,58 @@ fn table_equals_bundletool() {
     }
     assert_eq!(seen, listed.keys().copied().collect());
     assert!(compared > 30, "{compared}");
+}
+
+/// **The base module's manifest flattens to what bundletool's own
+/// conversion wrote into the APK set.** The `aapt2 dump xmltree` listing of
+/// the converted manifest equals the base master split's, element by
+/// element and line by line, once what bundletool adds to a master split is
+/// set aside: the split types on `<manifest>` and the two `meta-data`
+/// elements naming the required splits.
+#[test]
+fn manifest_flattens_as_bundletool_converts_it() {
+    let data = fs::read(dir().join("app.aab")).unwrap();
+    let zip = Zip::parse(&data, &Limits::NONE).unwrap();
+    let base = Aab::parse(&zip).unwrap().modules().next().unwrap();
+    let manifest = module_entry(&zip, str::from_utf8(base.manifest().name()).unwrap());
+    let flat = XmlNode::parse(&manifest)
+        .flatten(Encoding::Utf16, &Limits::NONE)
+        .unwrap();
+    let platform = Platform::LATEST;
+    let mut ours = String::new();
+    Axml::parse(&flat, &Limits::NONE)
+        .unwrap()
+        .write_xmltree(platform, &mut ours)
+        .unwrap();
+
+    let set = fs::read(dir().join("app.apks")).unwrap();
+    let set = Zip::parse(&set, &Limits::NONE).unwrap();
+    let master = module_entry(&set, "splits/base-master.apk");
+    let master = Zip::parse(&master, &Limits::NONE).unwrap();
+    let converted = module_entry(&master, "AndroidManifest.xml");
+    let mut theirs = String::new();
+    Axml::parse(&converted, &Limits::NONE)
+        .unwrap()
+        .write_xmltree(platform, &mut theirs)
+        .unwrap();
+
+    let added = [
+        r#"    A: http://schemas.android.com/apk/res/android:requiredSplitTypes(0x0101064e)="base__density" (Raw: "base__density")"#,
+        r#"    A: http://schemas.android.com/apk/res/android:splitTypes(0x0101064f)="""#,
+        "          E: meta-data (line=0)",
+        r#"            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.android.vending.splits.required" (Raw: "com.android.vending.splits.required")"#,
+        "            A: http://schemas.android.com/apk/res/android:value(0x01010024)=true",
+        "          E: meta-data (line=0)",
+        r#"            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.android.vending.splits" (Raw: "com.android.vending.splits")"#,
+        "            A: http://schemas.android.com/apk/res/android:resource(0x01010025)=@0x7f100001",
+    ];
+    let mut kept: Vec<&str> = theirs.lines().collect();
+    for line in added {
+        let at = kept
+            .iter()
+            .position(|l| *l == line)
+            .unwrap_or_else(|| panic!("{line}"));
+        kept.remove(at);
+    }
+    assert_eq!(ours.lines().collect::<Vec<_>>(), kept);
 }
