@@ -1,7 +1,8 @@
 //! APK packages: a [`Zip`] and the entries Android gives a meaning.
 //!
 //! [`Apk`] owns no decoded data; it locates the manifest, the resource table,
-//! the DEX files in the order ART loads them, and the native libraries, and
+//! the DEX files in the order ART loads them, the native libraries and the
+//! baseline profile, and
 //! reads entries through [`Zip::read`] into a buffer the caller owns.
 //!
 //! Sources: `art/libdexfile/dex/dex_file_loader.cc` (`OpenAll`: `classes.dex`,
@@ -14,6 +15,7 @@ use core::iter::FusedIterator;
 use crate::{
     error::{Error, Result},
     limits::Limits,
+    profile::{BASELINE_ENTRY, BASELINE_METADATA_ENTRY},
     zip::{Entry, Read, Zip},
 };
 
@@ -66,30 +68,27 @@ impl<'a> Apk<'a> {
         self.zip.by_name(RESOURCES)
     }
 
+    /// Returns the baseline profile entry ([`BASELINE_ENTRY`]), if any.
+    pub fn baseline_profile_entry(&self) -> Option<Entry<'a>> {
+        self.zip.by_name(BASELINE_ENTRY.as_bytes())
+    }
+
+    /// Returns the baseline profile metadata entry
+    /// ([`BASELINE_METADATA_ENTRY`]), if any.
+    pub fn baseline_metadata_entry(&self) -> Option<Entry<'a>> {
+        self.zip.by_name(BASELINE_METADATA_ENTRY.as_bytes())
+    }
+
     /// Returns the DEX entries in the order ART loads them: `classes.dex`,
     /// `classes2.dex`, `classes3.dex`, ... up to the first missing name.
     pub fn dex_entries(&self) -> DexEntries<'_, 'a> {
-        DexEntries {
-            zip: &self.zip,
-            next: 1,
-        }
+        DexEntries::new(&self.zip, b"", b"")
     }
 
     /// Returns the native libraries: entries `lib/<abi>/<name>.so` with no
     /// further directory.
-    pub fn native_libraries(&self) -> impl Iterator<Item = NativeLib<'a>> + '_ {
-        self.zip.entries().filter_map(|entry| {
-            let rest = entry.name().strip_prefix(b"lib/")?;
-            let slash = rest.iter().position(|&b| b == b'/')?;
-            let (abi, file) = rest.split_at(slash);
-            let file = file.get(1..)?;
-            let ok = !abi.is_empty() && file.ends_with(b".so") && !file.contains(&b'/');
-            ok.then_some(NativeLib {
-                abi,
-                name: file,
-                entry,
-            })
-        })
+    pub fn native_libraries(&self) -> NativeLibs<'_, 'a> {
+        NativeLibs::new(&self.zip, b"")
     }
 
     /// Reads an entry (see [`Zip::read`]).
@@ -107,13 +106,30 @@ impl<'a> Apk<'a> {
     }
 }
 
-/// The DEX entries of an [`Apk`] in load order.
+/// The DEX entries of an [`Apk`], or of a module of an App Bundle, in load
+/// order.
 #[derive(Debug, Clone)]
 pub struct DexEntries<'z, 'a> {
     /// The archive.
     zip: &'z Zip<'a>,
+    /// The root the names are under (`base/`), empty for an APK.
+    root: &'z [u8],
+    /// The directory under it the names are in (`dex/`), empty for an APK.
+    dir: &'static [u8],
     /// The number of the next name (1 for `classes.dex`).
     next: u32,
+}
+
+impl<'z, 'a> DexEntries<'z, 'a> {
+    /// The DEX entries of `zip` named in `dir` under `root`.
+    pub fn new(zip: &'z Zip<'a>, root: &'z [u8], dir: &'static [u8]) -> Self {
+        DexEntries {
+            zip,
+            root,
+            dir,
+            next: 1,
+        }
+    }
 }
 
 impl<'a> Iterator for DexEntries<'_, 'a> {
@@ -122,7 +138,9 @@ impl<'a> Iterator for DexEntries<'_, 'a> {
     fn next(&mut self) -> Option<Entry<'a>> {
         let mut name = [0_u8; 24];
         let len = dex_name(self.next, &mut name);
-        let entry = self.zip.by_name(name.get(..len)?)?;
+        let mut path = [self.root, self.dir].concat();
+        path.extend_from_slice(name.get(..len)?);
+        let entry = self.zip.by_name(&path)?;
         self.next = self.next.checked_add(1)?;
         Some(entry)
     }
@@ -159,6 +177,57 @@ fn dex_name(n: u32, out: &mut [u8; 24]) -> usize {
     b".dex".iter().for_each(|&b| put(b));
     pos
 }
+
+/// The native libraries of an [`Apk`], or of a module of an App Bundle:
+/// entries `lib/<abi>/<name>.so` under its root, with no further directory.
+#[derive(Debug, Clone)]
+pub struct NativeLibs<'z, 'a> {
+    /// The archive.
+    zip: &'z Zip<'a>,
+    /// The root the `lib/` directory is in (`base/`), empty for an APK.
+    root: &'z [u8],
+    /// The position of the next entry to look at.
+    next: usize,
+}
+
+impl<'z, 'a> NativeLibs<'z, 'a> {
+    /// The native libraries of `zip` under `root`.
+    pub fn new(zip: &'z Zip<'a>, root: &'z [u8]) -> Self {
+        NativeLibs { zip, root, next: 0 }
+    }
+}
+
+impl<'a> Iterator for NativeLibs<'_, 'a> {
+    type Item = NativeLib<'a>;
+
+    fn next(&mut self) -> Option<NativeLib<'a>> {
+        while let Some(entry) = self.zip.entry(self.next) {
+            self.next = self.next.saturating_add(1);
+            let name: &'a [u8] = entry.name();
+            let Some(rest) = name
+                .strip_prefix(self.root)
+                .and_then(|rest| rest.strip_prefix(b"lib/"))
+            else {
+                continue;
+            };
+            let Some(slash) = rest.iter().position(|&b| b == b'/') else {
+                continue;
+            };
+            let (abi, file) = rest.split_at(slash);
+            let file = file.get(1..).unwrap_or_default();
+            if !abi.is_empty() && file.ends_with(b".so") && !file.contains(&b'/') {
+                return Some(NativeLib {
+                    abi,
+                    name: file,
+                    entry,
+                });
+            }
+        }
+        None
+    }
+}
+
+impl FusedIterator for NativeLibs<'_, '_> {}
 
 /// A native library entry.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

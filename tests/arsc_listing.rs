@@ -19,18 +19,28 @@
 )]
 
 use std::{
-    collections::BTreeMap,
+    cmp::Ordering,
+    collections::{BTreeMap, BTreeSet},
+    env,
     fmt::Write,
+    fs, mem,
     path::{Path, PathBuf},
+    slice,
 };
 
 use apkscope::{
-    Apk, Arsc, Axml, Limits, Notes, Platform,
+    Apk, Arsc, Axml, Limits, Notes, Platform, Zip,
     arsc::{
         Config, PackageChunk, TableFault,
-        entry::{ATTR_FEW, ATTR_MANY, ATTR_ONE, ATTR_OTHER, ATTR_TWO, ATTR_TYPE, ATTR_ZERO},
-        types::SPEC_STAGED_API,
+        config::CONFIG_LOCALE,
+        entry::{
+            ATTR_FEW, ATTR_MANY, ATTR_MAX, ATTR_MIN, ATTR_ONE, ATTR_OTHER, ATTR_TWO, ATTR_TYPE,
+            ATTR_ZERO,
+        },
+        types::{SPEC_PUBLIC, SPEC_STAGED_API},
     },
+    error::Error,
+    proto::ProtoTable,
     res::{
         StringPool,
         value::{
@@ -46,7 +56,7 @@ fn samples() -> PathBuf {
 
 /// Reads the `resources.arsc` of an APK fixture.
 fn table_of(path: &Path) -> Vec<u8> {
-    let bytes = std::fs::read(path).unwrap();
+    let bytes = fs::read(path).unwrap();
     let apk = Apk::parse(&bytes, &Limits::NONE).unwrap();
     let entry = apk.resources_entry().unwrap();
     let mut scratch = Vec::new();
@@ -120,7 +130,7 @@ fn build(data: &[u8]) -> Table<'_> {
     // `staged_entries_to_remove_`); package chunks of one name share one
     // package (`FindOrCreatePackage`).
     let mut spec_flags: BTreeMap<u32, u32> = BTreeMap::new();
-    let mut to_remove: std::collections::BTreeSet<(String, u32)> = Default::default();
+    let mut to_remove: BTreeSet<(String, u32)> = Default::default();
     for package in arsc.packages() {
         let pkg_name = package.name().to_string();
         let pkg_id = package.id() as u8;
@@ -136,7 +146,7 @@ fn build(data: &[u8]) -> Table<'_> {
                 table.packages.len() - 1
             }
         };
-        let mut model = std::mem::replace(
+        let mut model = mem::replace(
             &mut table.packages[index],
             Model {
                 name: String::new(),
@@ -677,7 +687,7 @@ fn dump(t: &Table<'_>) -> String {
 }
 
 fn fixtures() -> Vec<PathBuf> {
-    let mut out: Vec<_> = std::fs::read_dir(samples().join("arsc"))
+    let mut out: Vec<_> = fs::read_dir(samples().join("arsc"))
         .unwrap()
         .map(|e| e.unwrap().path())
         .filter(|p| p.extension().is_some_and(|x| x == "apk"))
@@ -693,7 +703,7 @@ fn dump_resources_equals_aapt2() {
     for path in &all {
         let data = table_of(path);
         let table = build(&data);
-        let want = std::fs::read_to_string(format!("{}.resources.txt", path.display())).unwrap();
+        let want = fs::read_to_string(format!("{}.resources.txt", path.display())).unwrap();
         let got = dump(&table);
         if got != want {
             for (i, (g, w)) in got.lines().zip(want.lines()).enumerate() {
@@ -747,19 +757,19 @@ fn fixtures_load_where_android_loads_them() {
 #[test]
 #[ignore = "reads APKSCOPE_REAL_ARSC"]
 fn real_tables_equal_aapt2() {
-    let Ok(dir) = std::env::var("APKSCOPE_REAL_ARSC") else {
+    let Ok(dir) = env::var("APKSCOPE_REAL_ARSC") else {
         eprintln!("APKSCOPE_REAL_ARSC is not set");
         return;
     };
     let mut checked = 0;
-    for e in std::fs::read_dir(&dir).unwrap() {
+    for e in fs::read_dir(&dir).unwrap() {
         let path = e.unwrap().path();
         let name = path.to_string_lossy().into_owned();
         let Some(archive) = name.strip_suffix(".resources.txt") else {
             continue;
         };
         let data = table_of(Path::new(archive));
-        let want = std::fs::read_to_string(&path).unwrap();
+        let want = fs::read_to_string(&path).unwrap();
         let got = dump(&build(&data));
         let mut lines = 0;
         for (i, (g, w)) in got.lines().zip(want.lines()).enumerate() {
@@ -807,7 +817,7 @@ fn badging_best<'a>(
         }
         if let Some((b, _)) = &best
             && !config.is_better_than(b, Some(request))
-            && config.compare(b) != std::cmp::Ordering::Equal
+            && config.compare(b) != Ordering::Equal
         {
             continue;
         }
@@ -823,7 +833,7 @@ fn badging_best<'a>(
 /// lines were checked and how many of those the runtime chose differently.
 fn check_badging(path: &Path) -> (usize, usize) {
     let name = path.display().to_string();
-    let bytes = std::fs::read(path).unwrap();
+    let bytes = fs::read(path).unwrap();
     let apk = Apk::parse(&bytes, &Limits::NONE).unwrap();
     let mut scratch = Vec::new();
     let manifest = apk
@@ -851,7 +861,7 @@ fn check_badging(path: &Path) -> (usize, usize) {
     let arsc = Arsc::parse(&data, &Limits::NONE).unwrap();
     let pool = arsc.strings().unwrap();
     let text = |e: apkscope::arsc::Entry<'_>| string(pool, e.value().unwrap().data);
-    let listing = std::fs::read_to_string(format!("{name}.badging.txt")).unwrap();
+    let listing = fs::read_to_string(format!("{name}.badging.txt")).unwrap();
     let (mut checked, mut runtime_differs) = (0, 0);
     for line in listing.lines() {
         let (request, id, want) = if let Some(rest) = line.strip_prefix("application-label") {
@@ -910,10 +920,10 @@ fn badging_labels_and_icons_resolve_as_aapt2() {
 #[test]
 #[ignore = "reads APKSCOPE_REAL_ARSC"]
 fn real_badging_resolves_as_aapt2() {
-    let Ok(dir) = std::env::var("APKSCOPE_REAL_ARSC") else {
+    let Ok(dir) = env::var("APKSCOPE_REAL_ARSC") else {
         return;
     };
-    for e in std::fs::read_dir(&dir).unwrap() {
+    for e in fs::read_dir(&dir).unwrap() {
         let path = e.unwrap().path();
         let name = path.to_string_lossy().into_owned();
         if let Some(archive) = name.strip_suffix(".badging.txt") {
@@ -923,4 +933,623 @@ fn real_badging_resolves_as_aapt2() {
             );
         }
     }
+}
+
+/// Returns entry `name` of the ZIP at `path`.
+fn zip_entry(path: &Path, name: &str) -> Vec<u8> {
+    let bytes = fs::read(path).unwrap();
+    let zip = Zip::parse(&bytes, &Limits::NONE).unwrap();
+    let entry = zip.by_name(name.as_bytes()).unwrap();
+    let mut scratch = Vec::new();
+    zip.read(&entry, &mut scratch, &Limits::NONE)
+        .unwrap()
+        .data
+        .to_vec()
+}
+
+/// The values of each resource of an `aapt2 dump resources` listing: per
+/// resource line, each configuration's value with its continuation lines.
+fn values_by_resource(listing: &str) -> BTreeMap<String, BTreeSet<String>> {
+    let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    let mut resource: Option<String> = None;
+    let mut value: Option<String> = None;
+    let flush = |out: &mut BTreeMap<String, BTreeSet<String>>,
+                 resource: &Option<String>,
+                 value: &mut Option<String>| {
+        if let (Some(r), Some(v)) = (resource, value.take()) {
+            out.entry(r.clone()).or_default().insert(v);
+        }
+    };
+    for line in listing.lines() {
+        if let Some(rest) = line.strip_prefix("    resource ") {
+            flush(&mut out, &resource, &mut value);
+            resource = Some(rest.to_owned());
+            out.entry(rest.to_owned()).or_default();
+        } else if line.starts_with("        ") {
+            if let Some(v) = value.as_mut() {
+                v.push('\n');
+                v.push_str(line.trim());
+            }
+        } else if line.starts_with("      ") {
+            flush(&mut out, &resource, &mut value);
+            value = Some(line.trim().to_owned());
+        } else {
+            flush(&mut out, &resource, &mut value);
+            resource = None;
+        }
+    }
+    flush(&mut out, &resource, &mut value);
+    out
+}
+
+/// **An App Bundle's table converts as bundletool converts it.** The base
+/// module's `resources.pb`, flattened, holds every resource with every
+/// value the APK set bundletool built from the bundle holds across its
+/// master and configuration splits: names, ids, flags, overlayables,
+/// attributes with their symbols, styles with their parents and ordered
+/// keys, arrays, plurals, styled and escaped strings, files, and each
+/// value's configuration. Bundletool adds one resource, `xml/splits0`, the
+/// list of splits the master's manifest names.
+#[test]
+fn aab_table_flattens_as_bundletool_converts_it() {
+    let bundle = samples().join("bundle");
+    let pb = zip_entry(&bundle.join("app.aab"), "base/resources.pb");
+    let flat = ProtoTable::parse(&pb).flatten(&Limits::NONE).unwrap();
+    let ours = values_by_resource(&dump(&build(&flat)));
+
+    let set = fs::read_to_string(bundle.join("app.apks.unzip.txt")).unwrap();
+    let splits: Vec<&str> = set
+        .lines()
+        .filter(|l| l.starts_with("splits/base-") && !l.contains('_'))
+        .collect();
+    assert_eq!(splits.len(), 14);
+    let mut theirs: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    for split in splits {
+        let apk = zip_entry(&bundle.join("app.apks"), split);
+        let apk = Apk::parse(&apk, &Limits::NONE).unwrap();
+        let entry = apk.resources_entry().unwrap();
+        let mut scratch = Vec::new();
+        let table = apk
+            .read(&entry, &mut scratch, &Limits::NONE)
+            .unwrap()
+            .data
+            .to_vec();
+        for (resource, values) in values_by_resource(&dump(&build(&table))) {
+            theirs.entry(resource).or_default().extend(values);
+        }
+    }
+    assert!(
+        theirs
+            .remove("0x7f100001 xml/splits0")
+            .is_some_and(|v| v.len() == 1)
+    );
+    assert_eq!(ours.len(), 51);
+    assert_eq!(ours, theirs);
+
+    // The pools hold their strings in bundletool's order: the value pool
+    // styles first, then by priority (file paths first), configuration
+    // and bytes; the type and key pools in first use order. Bundletool's
+    // master holds what its splits do not, and its own `splits0`.
+    let master = zip_entry(&bundle.join("app.apks"), "splits/base-master.apk");
+    let master = Apk::parse(&master, &Limits::NONE).unwrap();
+    let entry = master.resources_entry().unwrap();
+    let mut scratch = Vec::new();
+    let master = master
+        .read(&entry, &mut scratch, &Limits::NONE)
+        .unwrap()
+        .data
+        .to_vec();
+    let pools = |data: &[u8]| -> [(Vec<String>, u32); 3] {
+        let arsc = Arsc::parse(data, &Limits::NONE).unwrap();
+        let all = |pool: &StringPool<'_>| -> (Vec<String>, u32) {
+            (
+                (0..pool.len()).map(|i| string(pool, i)).collect(),
+                (0..pool.len()).filter(|&i| pool.style(i).is_some()).count() as u32,
+            )
+        };
+        let package = arsc.packages().next().unwrap();
+        [
+            all(arsc.strings().unwrap()),
+            all(package.type_strings().unwrap()),
+            all(package.key_strings().unwrap()),
+        ]
+    };
+    let ours = pools(&flat);
+    let theirs = pools(&master);
+    for ((ours, our_styles), (theirs, their_styles)) in ours.iter().zip(&theirs) {
+        assert_eq!(our_styles, their_styles);
+        let common: Vec<&String> = ours.iter().filter(|s| theirs.contains(s)).collect();
+        let their_common: Vec<&String> = theirs.iter().filter(|s| ours.contains(s)).collect();
+        assert_eq!(common, their_common);
+        let added: Vec<&String> = theirs.iter().filter(|s| !ours.contains(s)).collect();
+        assert!(added.iter().all(|s| s.contains("splits0")), "{added:?}");
+    }
+    assert_eq!(ours[0].0[0], "Some bold and italic text");
+    assert!(ours[0].0[1].starts_with("res/"));
+}
+
+/// A protobuf varint.
+fn pb_varint(mut v: u64) -> Vec<u8> {
+    let mut out = Vec::new();
+    loop {
+        let byte = (v & 0x7f) as u8;
+        v >>= 7;
+        if v == 0 {
+            out.push(byte);
+            return out;
+        }
+        out.push(byte | 0x80);
+    }
+}
+
+/// A varint field.
+fn pb_int(field: u32, v: u64) -> Vec<u8> {
+    let mut out = pb_varint(u64::from(field) << 3);
+    out.extend(pb_varint(v));
+    out
+}
+
+/// A length-delimited field holding `parts`.
+fn pb_msg(field: u32, parts: &[Vec<u8>]) -> Vec<u8> {
+    let body = parts.concat();
+    let mut out = pb_varint((u64::from(field) << 3) | 2);
+    out.extend(pb_varint(body.len() as u64));
+    out.extend(body);
+    out
+}
+
+/// A string field.
+fn pb_str(field: u32, s: &str) -> Vec<u8> {
+    pb_msg(field, &[s.as_bytes().to_vec()])
+}
+
+/// A `ConfigValue` of `locale` and `product` holding `value`.
+fn pb_value(locale: &str, product: &str, value: Vec<u8>) -> Vec<u8> {
+    pb_msg(
+        6,
+        &[
+            pb_msg(1, &[pb_str(3, locale), pb_str(25, product)]),
+            pb_msg(2, &[value]),
+        ],
+    )
+}
+
+/// A `Value` holding a `String` item.
+fn pb_string(s: &str) -> Vec<u8> {
+    pb_msg(4, &[pb_msg(2, &[pb_str(1, s)])])
+}
+
+/// An `Entry` of `id` and `name` with `parts`.
+fn pb_entry(id: u64, name: &str, parts: &[Vec<u8>]) -> Vec<u8> {
+    let mut all = vec![pb_msg(1, &[pb_int(1, id)]), pb_str(2, name)];
+    all.extend_from_slice(parts);
+    pb_msg(3, &all)
+}
+
+/// A `Type` of `id` and `name` holding `entries`.
+fn pb_type(id: u64, name: &str, entries: &[Vec<u8>]) -> Vec<u8> {
+    let mut all = vec![pb_msg(1, &[pb_int(1, id)]), pb_str(2, name)];
+    all.extend_from_slice(entries);
+    pb_msg(3, &all)
+}
+
+/// A `ResourceTable` naming shared library `com.lib` at 0x02 and holding
+/// package `com.feature` at 0x80 with `types`.
+fn pb_table(types: &[Vec<u8>]) -> Vec<u8> {
+    let mut package = vec![pb_msg(1, &[pb_int(1, 0x80)]), pb_str(2, "com.feature")];
+    package.extend_from_slice(types);
+    [
+        pb_msg(5, &[pb_msg(1, &[pb_int(1, 2)]), pb_str(2, "com.lib")]),
+        pb_msg(2, &package),
+    ]
+    .concat()
+}
+
+/// The table of [`a_converted_table_keeps_aapt2s_model`].
+fn model_table() -> Vec<u8> {
+    let reference = |id: u64| pb_msg(1, &[pb_int(2, id)]);
+    let style_entry = |key: u64, value: u64| {
+        pb_msg(
+            3,
+            &[
+                pb_msg(3, &[pb_int(2, key)]),
+                pb_msg(4, &[pb_msg(7, &[pb_int(6, value)])]),
+            ],
+        )
+    };
+    let plural = |arity: u64, s: &str| {
+        pb_msg(
+            1,
+            &[pb_int(3, arity), pb_msg(4, &[pb_msg(2, &[pb_str(1, s)])])],
+        )
+    };
+    pb_table(&[
+        pb_type(
+            1,
+            "string",
+            &[
+                pb_entry(
+                    0,
+                    "dup",
+                    &[
+                        pb_msg(3, &[pb_int(1, 2)]),
+                        pb_value("", "", pb_string("same")),
+                        pb_value("fr", "", pb_string("same")),
+                        pb_msg(8, &[pb_msg(2, &[pb_string("hidden")])]),
+                    ],
+                ),
+                pb_entry(
+                    1,
+                    "prod",
+                    &[
+                        pb_value("", "tablet", pb_string("tablet")),
+                        pb_value("", "", pb_string("phone")),
+                    ],
+                ),
+                pb_entry(
+                    3,
+                    "path",
+                    &[pb_value(
+                        "",
+                        "",
+                        pb_msg(4, &[pb_msg(5, &[pb_str(1, "same")])]),
+                    )],
+                ),
+                pb_entry(
+                    4,
+                    "styled",
+                    &[pb_value(
+                        "",
+                        "",
+                        pb_msg(
+                            4,
+                            &[pb_msg(
+                                4,
+                                &[
+                                    pb_str(1, "bold"),
+                                    pb_msg(2, &[pb_str(1, "b"), pb_int(2, 0), pb_int(3, 3)]),
+                                ],
+                            )],
+                        ),
+                    )],
+                ),
+            ],
+        ),
+        pb_type(
+            2,
+            "plurals",
+            &[pb_entry(
+                0,
+                "count",
+                &[pb_value(
+                    "",
+                    "",
+                    pb_msg(
+                        5,
+                        &[pb_msg(5, &[plural(1, "a"), plural(1, "b"), plural(5, "c")])],
+                    ),
+                )],
+            )],
+        ),
+        pb_type(
+            3,
+            "style",
+            &[pb_entry(
+                0,
+                "s",
+                &[pb_value(
+                    "",
+                    "",
+                    [
+                        pb_int(3, 1),
+                        pb_msg(
+                            5,
+                            &[pb_msg(
+                                2,
+                                &[
+                                    reference(0x0103_0000),
+                                    style_entry(0x8004_0000, 3),
+                                    style_entry(0x0001_0001, 2),
+                                    style_entry(0x0101_0001, 1),
+                                ],
+                            )],
+                        ),
+                    ]
+                    .concat(),
+                )],
+            )],
+        ),
+        pb_type(
+            4,
+            "attr",
+            &[pb_entry(
+                0,
+                "a",
+                &[pb_value(
+                    "",
+                    "",
+                    pb_msg(5, &[pb_msg(1, &[pb_int(1, 4), pb_int(2, 0), pb_int(3, 9)])]),
+                )],
+            )],
+        ),
+        pb_type(5, "styleable", &[pb_entry(0, "S", &[])]),
+        pb_type(
+            7,
+            "id",
+            &[pb_entry(
+                0,
+                "anchor",
+                &[
+                    pb_msg(7, &[pb_int(2, 0x8007_0005)]),
+                    pb_value(
+                        "",
+                        "",
+                        [pb_int(3, 1), pb_msg(4, &[pb_msg(6, &[])])].concat(),
+                    ),
+                ],
+            )],
+        ),
+    ])
+}
+
+/// **A converted table keeps aapt2's model.** The shared libraries are the
+/// table's and the package's own mapping of its id. Of two products in one
+/// configuration the last is written; a plural form given twice keeps its
+/// last item and its first string leaves the pool; a style's keys are
+/// ordered with a dynamic id after a framework one; an attribute states its
+/// bounds; a styleable type is not written, so the type pool fills its id
+/// and the next with `?5` and `?6`; a staged id becomes an alias to the
+/// entry. The value pool holds the styled string first, then a file path
+/// (high priority) apart from the same text as a string, a string shared by
+/// two configurations once, and the string of a value disabled by a
+/// feature flag.
+#[test]
+fn a_converted_table_keeps_aapt2s_model() {
+    let pb = model_table();
+    let flat = ProtoTable::parse(&pb).flatten(&Limits::NONE).unwrap();
+    let expected = [
+        "Binary APK",
+        "DynamicRefTable entryCount=2",
+        "  0x02 -> com.lib",
+        "  0x80 -> com.feature",
+        "Package name=com.feature id=80",
+        "  type string id=01 entryCount=4",
+        "    resource 0x80010000 string/dup PUBLIC",
+        "      () \"same\"",
+        "      (fr) \"same\"",
+        "    resource 0x80010001 string/prod",
+        "      () \"tablet\"",
+        "    resource 0x80010003 string/path",
+        "      () \"same\"",
+        "    resource 0x80010004 string/styled",
+        "      () (styled string) \"bold\" b:0,3",
+        "  type plurals id=02 entryCount=1",
+        "    resource 0x80020000 plurals/count",
+        "      () (plurals) size=2",
+        "        one=\"b\"",
+        "        other=\"c\"",
+        "  type style id=03 entryCount=1",
+        "    resource 0x80030000 style/s",
+        "      () (style) size=3 parent=0x01030000",
+        "        0x01010001=1",
+        "        0x00010001=2",
+        "        a(0x80040000)=3",
+        "  type attr id=04 entryCount=1",
+        "    resource 0x80040000 attr/a",
+        "      () (attr) type=integer",
+        "  type id id=07 entryCount=1",
+        "    resource 0x80070000 id/anchor STAGED_ID=0x80070005",
+        "      () (id)",
+    ];
+    assert_eq!(dump(&build(&flat)).lines().collect::<Vec<_>>(), expected);
+
+    let arsc = Arsc::parse(&flat, &Limits::NONE).unwrap();
+    let all = |pool: &StringPool<'_>| -> Vec<String> {
+        (0..pool.len()).map(|i| string(pool, i)).collect()
+    };
+    let values = arsc.strings().unwrap();
+    assert_eq!(
+        all(values),
+        [
+            "bold", "same", "b", "c", "hidden", "phone", "same", "tablet"
+        ]
+    );
+    assert!(values.style(0).is_some() && values.style(1).is_none());
+    let package = arsc.packages().next().unwrap();
+    assert_eq!(
+        all(package.type_strings().unwrap()),
+        ["string", "plurals", "style", "attr", "?5", "?6", "id"]
+    );
+    assert_eq!(
+        all(package.key_strings().unwrap()),
+        ["dup", "prod", "path", "styled", "count", "s", "a", "anchor"]
+    );
+    let kinds: Vec<&str> = package
+        .chunks()
+        .map(|c| match c {
+            PackageChunk::Pool(_) => "pool",
+            PackageChunk::TypeSpec(_) => "spec",
+            PackageChunk::Type(_) => "type",
+            PackageChunk::Library(_) => "library",
+            PackageChunk::Overlayable(_) => "overlayable",
+            PackageChunk::StagedAlias(_) => "alias",
+            _ => "other",
+        })
+        .collect();
+    assert_eq!(
+        kinds,
+        [
+            "pool", "pool", "spec", "type", "type", "spec", "type", "spec", "type", "spec", "type",
+            "spec", "type", "library", "alias"
+        ]
+    );
+    let strings = package.type_spec(1).unwrap();
+    assert_eq!(
+        (0..4)
+            .map(|i| strings.flags(i).unwrap())
+            .collect::<Vec<_>>(),
+        [SPEC_PUBLIC | CONFIG_LOCALE, 0, 0, 0]
+    );
+    let entry = |type_id: u8, index: u16| {
+        package
+            .types_of(type_id)
+            .next()
+            .unwrap()
+            .entry(index)
+            .unwrap()
+            .unwrap()
+    };
+    assert!(!entry(1, 0).is_weak() && entry(3, 0).is_weak() && entry(7, 0).is_weak());
+    assert_eq!(
+        package.types_of(7).next().unwrap().header().entry_count(),
+        6
+    );
+    let bounds: Vec<(u32, u32)> = entry(4, 0)
+        .map()
+        .unwrap()
+        .items()
+        .map(|item| {
+            let item = item.unwrap();
+            (item.name().0, item.value().data())
+        })
+        .collect();
+    assert_eq!(bounds, [(ATTR_TYPE, 4), (ATTR_MIN, 0), (ATTR_MAX, 9)]);
+}
+
+/// **What aapt2 refuses to convert is refused.** Two values in one
+/// configuration and product (two products are two values); an entry
+/// without an id; an overlayable without a policy or naming no group; a
+/// reference to a macro in a type that is written (a macro type is not);
+/// a style parent without an id; a locale aapt2 cannot read. Past
+/// `inflate_bytes` the output stops.
+#[test]
+fn what_aapt2_refuses_is_refused() {
+    let flatten = |pb: Vec<u8>, limits: &Limits| ProtoTable::parse(&pb).flatten(limits).map(drop);
+    let refused = |pb: Vec<u8>| flatten(pb, &Limits::NONE).unwrap_err();
+    let strings =
+        |values: &[Vec<u8>]| pb_table(&[pb_type(1, "string", &[pb_entry(0, "x", values)])]);
+
+    assert!(matches!(
+        refused(strings(&[
+            pb_value("", "", pb_string("a")),
+            pb_value("", "", pb_string("b"))
+        ])),
+        Error::Unsupported {
+            what: "duplicate configuration in resource table",
+            ..
+        }
+    ));
+    assert!(
+        flatten(
+            strings(&[
+                pb_value("", "", pb_string("a")),
+                pb_value("", "p", pb_string("b"))
+            ]),
+            &Limits::NONE
+        )
+        .is_ok()
+    );
+
+    let anonymous = pb_msg(
+        2,
+        &[
+            pb_str(2, "p"),
+            pb_msg(
+                3,
+                &[
+                    pb_str(2, "string"),
+                    pb_msg(3, &[pb_str(2, "x"), pb_value("", "", pb_string("a"))]),
+                ],
+            ),
+        ],
+    );
+    assert!(matches!(
+        refused(anonymous),
+        Error::NotFound {
+            what: "resource table entry id"
+        }
+    ));
+
+    let overlayable = |item: Vec<u8>| {
+        [
+            pb_msg(3, &[pb_str(1, "group"), pb_str(3, "actor")]),
+            strings(&[pb_value("", "", pb_string("a")), pb_msg(5, &[item])]),
+        ]
+        .concat()
+    };
+    assert!(matches!(
+        refused(overlayable(pb_int(4, 0))),
+        Error::NotFound {
+            what: "overlayable policy"
+        }
+    ));
+    assert!(matches!(
+        refused(overlayable(pb_int(4, 1))),
+        Error::BadIndex {
+            what: "overlayable_idx",
+            ..
+        }
+    ));
+    assert!(flatten(overlayable(pb_msg(3, &[vec![1, 5]])), &Limits::NONE).is_ok());
+    assert!(matches!(
+        refused(overlayable(pb_int(3, 10))),
+        Error::Unsupported {
+            what: "overlayable policy",
+            value: 10
+        }
+    ));
+
+    let to_macro = pb_value("", "", pb_msg(4, &[pb_msg(1, &[pb_str(3, "macro/m")])]));
+    assert!(matches!(
+        refused(strings(slice::from_ref(&to_macro))),
+        Error::Unsupported {
+            what: "resource table reference to a macro",
+            ..
+        }
+    ));
+    assert!(
+        flatten(
+            pb_table(&[pb_type(1, "macro", &[pb_entry(0, "x", &[to_macro])])]),
+            &Limits::NONE
+        )
+        .is_ok()
+    );
+
+    let orphan = pb_value(
+        "",
+        "",
+        pb_msg(5, &[pb_msg(2, &[pb_msg(1, &[pb_str(3, "style/p")])])]),
+    );
+    assert!(matches!(
+        refused(pb_table(&[pb_type(
+            1,
+            "style",
+            &[pb_entry(0, "s", &[orphan])]
+        )])),
+        Error::NotFound {
+            what: "resource table style parent id"
+        }
+    ));
+
+    assert!(matches!(
+        refused(strings(&[pb_value("en-abcdefghi", "", pb_string("a"))])),
+        Error::Malformed {
+            what: "configuration locale",
+            ..
+        }
+    ));
+
+    let table = strings(&[pb_value("", "", pb_string("a"))]);
+    let size = ProtoTable::parse(&table)
+        .flatten(&Limits::NONE)
+        .unwrap()
+        .len() as u64;
+    assert!(flatten(table.clone(), &Limits::NONE.with_inflate_bytes(size)).is_ok());
+    assert!(matches!(
+        flatten(table, &Limits::NONE.with_inflate_bytes(size / 2)),
+        Err(Error::LimitExceeded {
+            what: "inflate_bytes",
+            ..
+        })
+    ));
 }

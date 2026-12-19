@@ -14,10 +14,14 @@
     clippy::missing_docs_in_private_items
 )]
 
-use std::{collections::BTreeMap, path::PathBuf};
+use std::{
+    collections::BTreeMap,
+    fs,
+    path::{Path, PathBuf},
+};
 
 use apkscope::{
-    Limits, Zip,
+    Apk, Limits, Zip,
     profile::{DM_ENTRY, Profile, ProfileMetadata, ProfileVersion},
 };
 
@@ -35,11 +39,12 @@ struct Want {
 }
 
 fn listing() -> Vec<Want> {
+    listing_at(&dir().join("profile.txt"))
+}
+
+fn listing_at(path: &Path) -> Vec<Want> {
     let mut out: Vec<Want> = Vec::new();
-    for l in std::fs::read_to_string(dir().join("profile.txt"))
-        .unwrap()
-        .lines()
-    {
+    for l in fs::read_to_string(path).unwrap().lines() {
         let f: Vec<&str> = l.split_whitespace().collect();
         match f[0] {
             "dex" => {
@@ -107,14 +112,14 @@ fn check(data: &[u8], want: &[Want]) -> ProfileVersion {
 fn profiles_equal_the_transcoder_data() {
     let want = listing();
     assert_eq!(
-        check(&std::fs::read(dir().join("baseline.prof")).unwrap(), &want),
+        check(&fs::read(dir().join("baseline.prof")).unwrap(), &want),
         ProfileVersion::P
     );
     assert_eq!(
-        check(&std::fs::read(dir().join("primary.prof")).unwrap(), &want),
+        check(&fs::read(dir().join("primary.prof")).unwrap(), &want),
         ProfileVersion::S
     );
-    let dm = std::fs::read(dir().join("app.dm")).unwrap();
+    let dm = fs::read(dir().join("app.dm")).unwrap();
     let zip = Zip::parse(&dm, &Limits::NONE).unwrap();
     let e = zip.by_name(DM_ENTRY.as_bytes()).unwrap();
     let mut scratch = Vec::new();
@@ -129,7 +134,7 @@ fn profiles_equal_the_transcoder_data() {
 #[test]
 fn metadata_equals_the_transcoder_data() {
     let want = listing();
-    let data = std::fs::read(dir().join("baseline.profm")).unwrap();
+    let data = fs::read(dir().join("baseline.profm")).unwrap();
     let mut scratch = Vec::new();
     let m = ProfileMetadata::parse(&data, &mut scratch, &Limits::NONE).unwrap();
     let entries: Vec<_> = m.dex_files().map(|e| e.unwrap()).collect();
@@ -145,14 +150,14 @@ fn metadata_equals_the_transcoder_data() {
     let mut scratch = Vec::new();
     assert!(Profile::parse(&data, &mut scratch, &Limits::NONE).is_err());
     let mut scratch = Vec::new();
-    let prof = std::fs::read(dir().join("baseline.prof")).unwrap();
+    let prof = fs::read(dir().join("baseline.prof")).unwrap();
     assert!(ProfileMetadata::parse(&prof, &mut scratch, &Limits::NONE).is_err());
 }
 
 #[test]
 fn flagged_methods_equal_the_flags_of_each_method() {
     for name in ["baseline.prof", "primary.prof"] {
-        let data = std::fs::read(dir().join(name)).unwrap();
+        let data = fs::read(dir().join(name)).unwrap();
         let mut scratch = Vec::new();
         let p = Profile::parse(&data, &mut scratch, &Limits::NONE).unwrap();
         for d in p.dex_files() {
@@ -166,4 +171,34 @@ fn flagged_methods_equal_the_flags_of_each_method() {
             assert_eq!(pass, each, "{name}");
         }
     }
+}
+
+/// The app ships a baseline profile of its own DEX files: the one
+/// `assets/dexopt/` holds is the transcoder's data, each DEX file's
+/// checksum that of the entry its key names, and the metadata beside it
+/// reads.
+#[test]
+fn a_packed_baseline_profile_keys_the_apks_dex_files() {
+    let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/samples/app");
+    let data = fs::read(app.join("app.apk")).unwrap();
+    let apk = Apk::parse(&data, &Limits::NONE).unwrap();
+    let read = |entry| {
+        let mut scratch = Vec::new();
+        apk.read(&entry, &mut scratch, &Limits::NONE)
+            .unwrap()
+            .data
+            .to_vec()
+    };
+    let want = listing_at(&app.join("app.apk.profile.txt"));
+    let profile = read(apk.baseline_profile_entry().unwrap());
+    assert_eq!(check(&profile, &want), ProfileVersion::P);
+    for w in &want {
+        let dex = read(apk.zip().by_name(w.keys.0.as_bytes()).unwrap());
+        let checksum = u32::from_le_bytes(dex[8..12].try_into().unwrap());
+        assert_eq!(checksum, w.checksum, "{}", w.keys.0);
+    }
+    let metadata = read(apk.baseline_metadata_entry().unwrap());
+    let mut scratch = Vec::new();
+    let m = ProfileMetadata::parse(&metadata, &mut scratch, &Limits::NONE).unwrap();
+    assert_eq!(m.dex_files().count(), want.len());
 }
