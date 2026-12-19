@@ -1,0 +1,1554 @@
+Opened 'calls.dex:classes.dex', DEX version '041'
+Class #0            -
+  Class descriptor  : 'Lgen/Big9;'
+  Direct methods    -
+    #0              : (in Lgen/Big9;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+002124:                                        |[002124] gen.Big9.<init>:()V
+002134: 7010 f003 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@03f0
+00213a: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big9;
+  Virtual methods   -
+Class #1            -
+  Class descriptor  : 'Lgen/Head;'
+  Direct methods    -
+    #0              : (in Lgen/Head;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+002124:                                        |[002124] gen.Head.<init>:()V
+002134: 7010 f003 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@03f0
+00213a: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Head;
+    #1              : (in Lgen/Head;)
+      name          : 'base'
+      type          : '()I'
+      access        : 0x0009 (PUBLIC STATIC)
+      code          -
+      registers     : 1
+      ins           : 0
+      outs          : 0
+      insns size    : 2 16-bit code units
+0020b0:                                        |[0020b0] gen.Head.base:()I
+0020c0: 1270                                   |0000: const/4 v0, #int 7 // #7
+0020c2: 0f00                                   |0001: return v0
+      catches       : (none)
+      positions     :
+      locals        :
+    #2              : (in Lgen/Head;)
+      name          : 'start'
+      type          : '(I)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 11 16-bit code units
+0020c4:                                        |[0020c4] gen.Head.start:(I)I
+0020d4: 7110 0000 0000                         |0000: invoke-static {v0}, Lgen/Big65;.back:(I)I // method@0000
+0020da: 0a00                                   |0003: move-result v0
+0020dc: 7110 ef03 0000                         |0004: invoke-static {v0}, Lgen/Tail;.twice:(I)I // method@03ef
+0020e2: 0a00                                   |0007: move-result v0
+0020e4: d800 0001                              |0008: add-int/lit8 v0, v0, #int 1 // #01
+0020e8: 0f00                                   |000a: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=4
+      locals        :
+        0x0000 - 0x000b reg=0 (null) I
+  Virtual methods   -
+Class #2            -
+  Class descriptor  : 'Lgen/Tail;'
+  Direct methods    -
+    #0              : (in Lgen/Tail;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+002124:                                        |[002124] gen.Tail.<init>:()V
+002134: 7010 f003 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@03f0
+00213a: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Tail;
+    #1              : (in Lgen/Tail;)
+      name          : 'twice'
+      type          : '(I)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 0
+      insns size    : 8 16-bit code units
+0020ec:                                        |[0020ec] gen.Tail.twice:(I)I
+0020fc: da01 0102                              |0000: mul-int/lit8 v1, v1, #int 2 // #02
+002100: 7100 eb03 0000                         |0002: invoke-static {}, Lgen/Head;.base:()I // method@03eb
+002106: 0a00                                   |0005: move-result v0
+002108: b001                                   |0006: add-int/2addr v1, v0
+00210a: 0f01                                   |0007: return v1
+      catches       : (none)
+      positions     :
+        0x0002 line=4
+      locals        :
+        0x0000 - 0x0008 reg=1 (null) I
+  Virtual methods   -
+    #0              : (in Lgen/Tail;)
+      name          : 'name'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 0
+      insns size    : 3 16-bit code units
+00210c:                                        |[00210c] gen.Tail.name:()Ljava/lang/String;
+00211c: 1a00 7d04                              |0000: const-string v0, "tail" // string@047d
+002120: 1100                                   |0002: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=7
+      locals        :
+        0x0000 - 0x0003 reg=0 this Lgen/Tail;
+Opened 'calls.dex:classes2.dex', DEX version '041'
+Class #0            -
+  Class descriptor  : 'Lgen/Big0;'
+  Direct methods    -
+    #0              : (in Lgen/Big0;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big0.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big0;
+  Virtual methods   -
+Class #1            -
+  Class descriptor  : 'Lgen/Big10;'
+  Direct methods    -
+    #0              : (in Lgen/Big10;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big10.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big10;
+  Virtual methods   -
+Class #2            -
+  Class descriptor  : 'Lgen/Big11;'
+  Direct methods    -
+    #0              : (in Lgen/Big11;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big11.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big11;
+  Virtual methods   -
+Class #3            -
+  Class descriptor  : 'Lgen/Big12;'
+  Direct methods    -
+    #0              : (in Lgen/Big12;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big12.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big12;
+  Virtual methods   -
+Class #4            -
+  Class descriptor  : 'Lgen/Big13;'
+  Direct methods    -
+    #0              : (in Lgen/Big13;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big13.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big13;
+  Virtual methods   -
+Class #5            -
+  Class descriptor  : 'Lgen/Big14;'
+  Direct methods    -
+    #0              : (in Lgen/Big14;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big14.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big14;
+  Virtual methods   -
+Class #6            -
+  Class descriptor  : 'Lgen/Big15;'
+  Direct methods    -
+    #0              : (in Lgen/Big15;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big15.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big15;
+  Virtual methods   -
+Class #7            -
+  Class descriptor  : 'Lgen/Big16;'
+  Direct methods    -
+    #0              : (in Lgen/Big16;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big16.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big16;
+  Virtual methods   -
+Class #8            -
+  Class descriptor  : 'Lgen/Big17;'
+  Direct methods    -
+    #0              : (in Lgen/Big17;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big17.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big17;
+  Virtual methods   -
+Class #9            -
+  Class descriptor  : 'Lgen/Big18;'
+  Direct methods    -
+    #0              : (in Lgen/Big18;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big18.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big18;
+  Virtual methods   -
+Class #10            -
+  Class descriptor  : 'Lgen/Big19;'
+  Direct methods    -
+    #0              : (in Lgen/Big19;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big19.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big19;
+  Virtual methods   -
+Class #11            -
+  Class descriptor  : 'Lgen/Big1;'
+  Direct methods    -
+    #0              : (in Lgen/Big1;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big1.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big1;
+  Virtual methods   -
+Class #12            -
+  Class descriptor  : 'Lgen/Big20;'
+  Direct methods    -
+    #0              : (in Lgen/Big20;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big20.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big20;
+  Virtual methods   -
+Class #13            -
+  Class descriptor  : 'Lgen/Big21;'
+  Direct methods    -
+    #0              : (in Lgen/Big21;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big21.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big21;
+  Virtual methods   -
+Class #14            -
+  Class descriptor  : 'Lgen/Big22;'
+  Direct methods    -
+    #0              : (in Lgen/Big22;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big22.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big22;
+  Virtual methods   -
+Class #15            -
+  Class descriptor  : 'Lgen/Big23;'
+  Direct methods    -
+    #0              : (in Lgen/Big23;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big23.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big23;
+  Virtual methods   -
+Class #16            -
+  Class descriptor  : 'Lgen/Big24;'
+  Direct methods    -
+    #0              : (in Lgen/Big24;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big24.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big24;
+  Virtual methods   -
+Class #17            -
+  Class descriptor  : 'Lgen/Big25;'
+  Direct methods    -
+    #0              : (in Lgen/Big25;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big25.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big25;
+  Virtual methods   -
+Class #18            -
+  Class descriptor  : 'Lgen/Big26;'
+  Direct methods    -
+    #0              : (in Lgen/Big26;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big26.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big26;
+  Virtual methods   -
+Class #19            -
+  Class descriptor  : 'Lgen/Big27;'
+  Direct methods    -
+    #0              : (in Lgen/Big27;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big27.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big27;
+  Virtual methods   -
+Class #20            -
+  Class descriptor  : 'Lgen/Big28;'
+  Direct methods    -
+    #0              : (in Lgen/Big28;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big28.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big28;
+  Virtual methods   -
+Class #21            -
+  Class descriptor  : 'Lgen/Big29;'
+  Direct methods    -
+    #0              : (in Lgen/Big29;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big29.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big29;
+  Virtual methods   -
+Class #22            -
+  Class descriptor  : 'Lgen/Big2;'
+  Direct methods    -
+    #0              : (in Lgen/Big2;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big2.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big2;
+  Virtual methods   -
+Class #23            -
+  Class descriptor  : 'Lgen/Big30;'
+  Direct methods    -
+    #0              : (in Lgen/Big30;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big30.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big30;
+  Virtual methods   -
+Class #24            -
+  Class descriptor  : 'Lgen/Big31;'
+  Direct methods    -
+    #0              : (in Lgen/Big31;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big31.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big31;
+  Virtual methods   -
+Class #25            -
+  Class descriptor  : 'Lgen/Big32;'
+  Direct methods    -
+    #0              : (in Lgen/Big32;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big32.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big32;
+  Virtual methods   -
+Class #26            -
+  Class descriptor  : 'Lgen/Big33;'
+  Direct methods    -
+    #0              : (in Lgen/Big33;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big33.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big33;
+  Virtual methods   -
+Class #27            -
+  Class descriptor  : 'Lgen/Big34;'
+  Direct methods    -
+    #0              : (in Lgen/Big34;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big34.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big34;
+  Virtual methods   -
+Class #28            -
+  Class descriptor  : 'Lgen/Big35;'
+  Direct methods    -
+    #0              : (in Lgen/Big35;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big35.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big35;
+  Virtual methods   -
+Class #29            -
+  Class descriptor  : 'Lgen/Big36;'
+  Direct methods    -
+    #0              : (in Lgen/Big36;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big36.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big36;
+  Virtual methods   -
+Class #30            -
+  Class descriptor  : 'Lgen/Big37;'
+  Direct methods    -
+    #0              : (in Lgen/Big37;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big37.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big37;
+  Virtual methods   -
+Class #31            -
+  Class descriptor  : 'Lgen/Big38;'
+  Direct methods    -
+    #0              : (in Lgen/Big38;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big38.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big38;
+  Virtual methods   -
+Class #32            -
+  Class descriptor  : 'Lgen/Big39;'
+  Direct methods    -
+    #0              : (in Lgen/Big39;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big39.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big39;
+  Virtual methods   -
+Class #33            -
+  Class descriptor  : 'Lgen/Big3;'
+  Direct methods    -
+    #0              : (in Lgen/Big3;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big3.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big3;
+  Virtual methods   -
+Class #34            -
+  Class descriptor  : 'Lgen/Big40;'
+  Direct methods    -
+    #0              : (in Lgen/Big40;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big40.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big40;
+  Virtual methods   -
+Class #35            -
+  Class descriptor  : 'Lgen/Big41;'
+  Direct methods    -
+    #0              : (in Lgen/Big41;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big41.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big41;
+  Virtual methods   -
+Class #36            -
+  Class descriptor  : 'Lgen/Big42;'
+  Direct methods    -
+    #0              : (in Lgen/Big42;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big42.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big42;
+  Virtual methods   -
+Class #37            -
+  Class descriptor  : 'Lgen/Big43;'
+  Direct methods    -
+    #0              : (in Lgen/Big43;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big43.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big43;
+  Virtual methods   -
+Class #38            -
+  Class descriptor  : 'Lgen/Big44;'
+  Direct methods    -
+    #0              : (in Lgen/Big44;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big44.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big44;
+  Virtual methods   -
+Class #39            -
+  Class descriptor  : 'Lgen/Big45;'
+  Direct methods    -
+    #0              : (in Lgen/Big45;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big45.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big45;
+  Virtual methods   -
+Class #40            -
+  Class descriptor  : 'Lgen/Big46;'
+  Direct methods    -
+    #0              : (in Lgen/Big46;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big46.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big46;
+  Virtual methods   -
+Class #41            -
+  Class descriptor  : 'Lgen/Big47;'
+  Direct methods    -
+    #0              : (in Lgen/Big47;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big47.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big47;
+  Virtual methods   -
+Class #42            -
+  Class descriptor  : 'Lgen/Big48;'
+  Direct methods    -
+    #0              : (in Lgen/Big48;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big48.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big48;
+  Virtual methods   -
+Class #43            -
+  Class descriptor  : 'Lgen/Big49;'
+  Direct methods    -
+    #0              : (in Lgen/Big49;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big49.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big49;
+  Virtual methods   -
+Class #44            -
+  Class descriptor  : 'Lgen/Big4;'
+  Direct methods    -
+    #0              : (in Lgen/Big4;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big4.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big4;
+  Virtual methods   -
+Class #45            -
+  Class descriptor  : 'Lgen/Big50;'
+  Direct methods    -
+    #0              : (in Lgen/Big50;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big50.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big50;
+  Virtual methods   -
+Class #46            -
+  Class descriptor  : 'Lgen/Big51;'
+  Direct methods    -
+    #0              : (in Lgen/Big51;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big51.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big51;
+  Virtual methods   -
+Class #47            -
+  Class descriptor  : 'Lgen/Big52;'
+  Direct methods    -
+    #0              : (in Lgen/Big52;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big52.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big52;
+  Virtual methods   -
+Class #48            -
+  Class descriptor  : 'Lgen/Big53;'
+  Direct methods    -
+    #0              : (in Lgen/Big53;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big53.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big53;
+  Virtual methods   -
+Class #49            -
+  Class descriptor  : 'Lgen/Big54;'
+  Direct methods    -
+    #0              : (in Lgen/Big54;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big54.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big54;
+  Virtual methods   -
+Class #50            -
+  Class descriptor  : 'Lgen/Big55;'
+  Direct methods    -
+    #0              : (in Lgen/Big55;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big55.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big55;
+  Virtual methods   -
+Class #51            -
+  Class descriptor  : 'Lgen/Big56;'
+  Direct methods    -
+    #0              : (in Lgen/Big56;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big56.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big56;
+  Virtual methods   -
+Class #52            -
+  Class descriptor  : 'Lgen/Big57;'
+  Direct methods    -
+    #0              : (in Lgen/Big57;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big57.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big57;
+  Virtual methods   -
+Class #53            -
+  Class descriptor  : 'Lgen/Big58;'
+  Direct methods    -
+    #0              : (in Lgen/Big58;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big58.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big58;
+  Virtual methods   -
+Class #54            -
+  Class descriptor  : 'Lgen/Big59;'
+  Direct methods    -
+    #0              : (in Lgen/Big59;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big59.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big59;
+  Virtual methods   -
+Class #55            -
+  Class descriptor  : 'Lgen/Big5;'
+  Direct methods    -
+    #0              : (in Lgen/Big5;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big5.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big5;
+  Virtual methods   -
+Class #56            -
+  Class descriptor  : 'Lgen/Big60;'
+  Direct methods    -
+    #0              : (in Lgen/Big60;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big60.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big60;
+  Virtual methods   -
+Class #57            -
+  Class descriptor  : 'Lgen/Big61;'
+  Direct methods    -
+    #0              : (in Lgen/Big61;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big61.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big61;
+  Virtual methods   -
+Class #58            -
+  Class descriptor  : 'Lgen/Big62;'
+  Direct methods    -
+    #0              : (in Lgen/Big62;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big62.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big62;
+  Virtual methods   -
+Class #59            -
+  Class descriptor  : 'Lgen/Big63;'
+  Direct methods    -
+    #0              : (in Lgen/Big63;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big63.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big63;
+  Virtual methods   -
+Class #60            -
+  Class descriptor  : 'Lgen/Big64;'
+  Direct methods    -
+    #0              : (in Lgen/Big64;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big64.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big64;
+  Virtual methods   -
+Class #61            -
+  Class descriptor  : 'Lgen/Big65;'
+  Direct methods    -
+    #0              : (in Lgen/Big65;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big65.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big65;
+    #1              : (in Lgen/Big65;)
+      name          : 'back'
+      type          : '(I)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 0
+      insns size    : 6 16-bit code units
+083f0c:                                        |[083f0c] gen.Big65.back:(I)I
+083f1c: 7100 2cfe 0000                         |0000: invoke-static {}, Lgen/Head;.base:()I // method@fe2c
+083f22: 0a00                                   |0003: move-result v0
+083f24: b010                                   |0004: add-int/2addr v0, v1
+083f26: 0f00                                   |0005: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1003
+      locals        :
+        0x0000 - 0x0006 reg=1 (null) I
+    #1002              : (in Lgen/Big65;)
+      name          : 'own'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0009 (PUBLIC STATIC)
+      code          -
+      registers     : 1
+      ins           : 0
+      outs          : 0
+      insns size    : 3 16-bit code units
+083f28:                                        |[083f28] gen.Big65.own:()Ljava/lang/String;
+083f38: 1a00 8f00                              |0000: const-string v0, "back" // string@008f
+083f3c: 1100                                   |0002: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1005
+      locals        :
+    #1003              : (in Lgen/Big65;)
+      name          : 'same'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0009 (PUBLIC STATIC)
+      code          -
+      registers     : 1
+      ins           : 0
+      outs          : 0
+      insns size    : 3 16-bit code units
+083f40:                                        |[083f40] gen.Big65.same:()Ljava/lang/String;
+083f50: 1a00 7d04                              |0000: const-string v0, "tail" // string@047d
+083f54: 1100                                   |0002: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1004
+      locals        :
+  Virtual methods   -
+Class #62            -
+  Class descriptor  : 'Lgen/Big6;'
+  Direct methods    -
+    #0              : (in Lgen/Big6;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big6.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big6;
+  Virtual methods   -
+Class #63            -
+  Class descriptor  : 'Lgen/Big7;'
+  Direct methods    -
+    #0              : (in Lgen/Big7;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big7.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big7;
+  Virtual methods   -
+Class #64            -
+  Class descriptor  : 'Lgen/Big8;'
+  Direct methods    -
+    #0              : (in Lgen/Big8;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+083f58:                                        |[083f58] gen.Big8.<init>:()V
+083f68: 7010 2dfe 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@fe2d
+083f6e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=2
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lgen/Big8;
+  Virtual methods   -

@@ -2,7 +2,7 @@
 # Builds the fixture image if needed and runs build.sh in it.
 #
 #   tests/samples/build/run.sh [stage...]
-#   tests/samples/build/run.sh dotnet
+#   tests/samples/build/run.sh dotnet [store] [nuget]
 #
 # With no stage, every stage of build.sh runs. `dotnet` builds the assembly
 # store fixtures instead, in the image of dotnet/Dockerfile with

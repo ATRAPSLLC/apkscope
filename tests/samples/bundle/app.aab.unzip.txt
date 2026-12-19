@@ -1,4 +1,6 @@
 BundleConfig.pb
+BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof
+BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm
 base/dex/classes.dex
 base/res/drawable-hdpi-v4/icon.png
 base/res/xml/prefs.xml

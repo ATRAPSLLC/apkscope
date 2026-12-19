@@ -1,0 +1,257 @@
+Processing 'classes.dex'...
+Opened 'classes.dex', DEX version '035'
+DEX file header:
+magic               : 'dex\n035\0'
+checksum            : 77270bdd
+signature           : 7596...d421
+file_size           : 1784
+header_size         : 112
+link_size           : 0
+link_off            : 0 (0x000000)
+string_ids_size     : 37
+string_ids_off      : 112 (0x000070)
+type_ids_size       : 15
+type_ids_off        : 260 (0x000104)
+proto_ids_size      : 8
+proto_ids_off       : 320 (0x000140)
+field_ids_size      : 0
+field_ids_off       : 0 (0x000000)
+method_ids_size     : 15
+method_ids_off      : 416 (0x0001a0)
+class_defs_size     : 3
+class_defs_off      : 536 (0x000218)
+data_size           : 1152
+data_off            : 632 (0x000278)
+
+Class #0 header:
+class_idx           : 9
+access_flags        : 1 (0x0001)
+superclass_idx      : 6
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 21
+annotations_off     : 1568 (0x000620)
+class_data_off      : 1472 (0x0005c0)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 1
+virtual_methods_size: 1
+
+Class #0 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/jni/Native;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=9 name="In$ner"
+
+Class #0            -
+  Class descriptor  : 'Lorg/dexscope/jni/Native$In$ner;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/jni/Native$In$ner;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 2
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+000278:                                        |[000278] org.dexscope.jni.Native$In$ner.<init>:()V
+000288: 7010 0000 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0000
+00028e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=17
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/jni/Native$In$ner;
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/jni/Native$In$ner;)
+      name          : 'value'
+      type          : '([[FLorg/dexscope/jni/Native;)D'
+      access        : 0x0101 (PUBLIC NATIVE)
+      method_idx    : 3
+      code          : (none)
+
+  source_file_idx   : 21 (Native.java)
+
+Class #1 header:
+class_idx           : 10
+access_flags        : 1 (0x0001)
+superclass_idx      : 6
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 21
+annotations_off     : 1584 (0x000630)
+class_data_off      : 1486 (0x0005ce)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 4
+virtual_methods_size: 2
+
+Class #1 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/MemberClasses; value={ Lorg/dexscope/jni/Native$In$ner; }
+
+Class #1            -
+  Class descriptor  : 'Lorg/dexscope/jni/Native;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/jni/Native;)
+      name          : '<clinit>'
+      type          : '()V'
+      access        : 0x10008 (STATIC CONSTRUCTOR)
+      method_idx    : 4
+      code          -
+      registers     : 1
+      ins           : 0
+      outs          : 1
+      insns size    : 6 16-bit code units
+000290:                                        |[000290] org.dexscope.jni.Native.<clinit>:()V
+0002a0: 1a00 1f00                              |0000: const-string v0, "native" // string@001f
+0002a4: 7110 0100 0000                         |0002: invoke-static {v0}, Ljava/lang/System;.loadLibrary:(Ljava/lang/String;)V // method@0001
+0002aa: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=22
+      locals        :
+
+    #1              : (in Lorg/dexscope/jni/Native;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 5
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+0002ac:                                        |[0002ac] org.dexscope.jni.Native.<init>:()V
+0002bc: 7010 0000 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0000
+0002c2: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=4
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/jni/Native;
+
+    #2              : (in Lorg/dexscope/jni/Native;)
+      name          : 'over'
+      type          : '(I)I'
+      access        : 0x0109 (PUBLIC STATIC NATIVE)
+      method_idx    : 7
+      code          : (none)
+
+    #3              : (in Lorg/dexscope/jni/Native;)
+      name          : 'over'
+      type          : '([Ljava/lang/String;J)I'
+      access        : 0x0109 (PUBLIC STATIC NATIVE)
+      method_idx    : 8
+      code          : (none)
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/jni/Native;)
+      name          : 'café'
+      type          : '()V'
+      access        : 0x0101 (PUBLIC NATIVE)
+      method_idx    : 6
+      code          : (none)
+
+    #1              : (in Lorg/dexscope/jni/Native;)
+      name          : 'with_underscore'
+      type          : '()V'
+      access        : 0x0101 (PUBLIC NATIVE)
+      method_idx    : 9
+      code          : (none)
+
+  source_file_idx   : 21 (Native.java)
+
+Class #2 header:
+class_idx           : 11
+access_flags        : 1 (0x0001)
+superclass_idx      : 6
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 22
+annotations_off     : 0 (0x000000)
+class_data_off      : 1518 (0x0005ee)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 4
+virtual_methods_size: 1
+
+Class #2            -
+  Class descriptor  : 'Lorg/dexscope/jni/Registered;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/jni/Registered;)
+      name          : '<clinit>'
+      type          : '()V'
+      access        : 0x10008 (STATIC CONSTRUCTOR)
+      method_idx    : 10
+      code          -
+      registers     : 1
+      ins           : 0
+      outs          : 1
+      insns size    : 6 16-bit code units
+0002c4:                                        |[0002c4] org.dexscope.jni.Registered.<clinit>:()V
+0002d4: 1a00 1f00                              |0000: const-string v0, "native" // string@001f
+0002d8: 7110 0100 0000                         |0002: invoke-static {v0}, Ljava/lang/System;.loadLibrary:(Ljava/lang/String;)V // method@0001
+0002de: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=16
+      locals        :
+
+    #1              : (in Lorg/dexscope/jni/Registered;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 11
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+0002e0:                                        |[0002e0] org.dexscope.jni.Registered.<init>:()V
+0002f0: 7010 0000 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0000
+0002f6: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=8
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/jni/Registered;
+
+    #2              : (in Lorg/dexscope/jni/Registered;)
+      name          : 'sum'
+      type          : '(II)I'
+      access        : 0x0109 (PUBLIC STATIC NATIVE)
+      method_idx    : 13
+      code          : (none)
+
+    #3              : (in Lorg/dexscope/jni/Registered;)
+      name          : 'sum'
+      type          : '(JJ)J'
+      access        : 0x0109 (PUBLIC STATIC NATIVE)
+      method_idx    : 14
+      code          : (none)
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/jni/Registered;)
+      name          : 'name'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0101 (PUBLIC NATIVE)
+      method_idx    : 12
+      code          : (none)
+
+  source_file_idx   : 22 (Registered.java)
+

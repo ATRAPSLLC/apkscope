@@ -1,0 +1,91 @@
+Processing 'classes2.dex'...
+Opened 'classes2.dex', DEX version '035'
+DEX file header:
+magic               : 'dex\n035\0'
+checksum            : 764d7209
+signature           : d3f0...f6c0
+file_size           : 744
+header_size         : 112
+link_size           : 0
+link_off            : 0 (0x000000)
+string_ids_size     : 9
+string_ids_off      : 112 (0x000070)
+type_ids_size       : 4
+type_ids_off        : 148 (0x000094)
+proto_ids_size      : 2
+proto_ids_off       : 164 (0x0000a4)
+field_ids_size      : 0
+field_ids_off       : 0 (0x000000)
+method_ids_size     : 4
+method_ids_off      : 188 (0x0000bc)
+class_defs_size     : 1
+class_defs_off      : 220 (0x0000dc)
+data_size           : 492
+data_off            : 252 (0x0000fc)
+
+Class #0 header:
+class_idx           : 1
+access_flags        : 1 (0x0001)
+superclass_idx      : 2
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 2
+annotations_off     : 0 (0x000000)
+class_data_off      : 579 (0x000243)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 1
+virtual_methods_size: 1
+
+Class #0            -
+  Class descriptor  : 'Lorg/dexscope/app/Far;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Lorg/dexscope/app/Shapes$Square;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/app/Far;)
+      name          : '<init>'
+      type          : '(D)V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 0
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 3
+      insns size    : 4 16-bit code units
+00011c:                                        |[00011c] org.dexscope.app.Far.<init>:(D)V
+00012c: 7030 0200 1002                         |0000: invoke-direct {v0, v1, v2}, Lorg/dexscope/app/Shapes$Square;.<init>:(D)V // method@0002
+000132: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=6
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/app/Far;
+        0x0000 - 0x0004 reg=1 (null) D
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/app/Far;)
+      name          : 'area'
+      type          : '()D'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 1
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 1
+      insns size    : 8 16-bit code units
+0000fc:                                        |[0000fc] org.dexscope.app.Far.area:()D
+00010c: 6f10 0300 0400                         |0000: invoke-super {v4}, Lorg/dexscope/app/Shapes$Square;.area:()D // method@0003
+000112: 0b00                                   |0003: move-result-wide v0
+000114: 1902 0040                              |0004: const-wide/high16 v2, #long 4611686018427387904 // #4000
+000118: ce20                                   |0006: div-double/2addr v0, v2
+00011a: 1000                                   |0007: return-wide v0
+      catches       : (none)
+      positions     :
+        0x0000 line=11
+      locals        :
+        0x0000 - 0x0008 reg=4 this Lorg/dexscope/app/Far;
+
+  source_file_idx   : 2 (Far.java)
+

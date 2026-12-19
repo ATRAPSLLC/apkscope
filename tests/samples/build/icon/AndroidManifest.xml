@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon fixture: an adaptive icon from Android 8, a raster before it. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.dexscope.icon"
+    android:versionCode="1"
+    android:versionName="1.0">
+    <application android:label="icon" android:icon="@mipmap/launcher" android:hasCode="false" />
+</manifest>

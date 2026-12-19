@@ -1,0 +1,7 @@
+# The table JNI_OnLoad registers, one method a line: the class, the
+# method's name and signature, and the C function implementing it. The
+# build writes registered.c from it, and the listing beside the APK states
+# each function's address in each library.
+org/dexscope/jni/Registered sum (II)I registered_sum_int
+org/dexscope/jni/Registered sum (JJ)J registered_sum_long
+org/dexscope/jni/Registered name ()Ljava/lang/String; registered_name

@@ -1,0 +1,14 @@
+Binary APK
+Package name=org.dexscope.icon id=7f
+  type color id=01 entryCount=1
+    resource 0x7f010000 color/back
+      () #ff336699
+  type drawable id=02 entryCount=1
+    resource 0x7f020000 drawable/front
+      (mdpi) (file) res/drawable-mdpi-v4/front.png type=PNG
+      (xxxhdpi) (file) res/drawable-xxxhdpi-v4/front.png type=PNG
+  type mipmap id=03 entryCount=1
+    resource 0x7f030000 mipmap/launcher
+      (mdpi) (file) res/mipmap-mdpi-v4/launcher.png type=PNG
+      (xxhdpi) (file) res/mipmap-xxhdpi-v4/launcher.png type=PNG
+      (anydpi-v26) (file) res/mipmap-anydpi-v26/launcher.xml type=XML

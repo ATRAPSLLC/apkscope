@@ -11,6 +11,8 @@ class kotlin/Metadata kind=1
 class org/dexscope/kt/AppKt kind=2
   fun second
   fun describe
+  fun joined
+  fun spelled
   fun main
   val topLevel
 class org/dexscope/kt/AppKt$WhenMappings kind=3

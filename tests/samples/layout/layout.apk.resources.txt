@@ -5,32 +5,59 @@ Package name=org.dexscope.layout id=7f
       () 48.000000dp
     resource 0x7f010001 dimen/gap
       () 16.000000dp
-  type id id=02 entryCount=7
+      (land) 8.000000dp
+  type id id=02 entryCount=15
     resource 0x7f020000 id/chart
       () (id)
-    resource 0x7f020001 id/icon
+    resource 0x7f020001 id/fields
       () (id)
-    resource 0x7f020002 id/label
+    resource 0x7f020002 id/footer
       () (id)
-    resource 0x7f020003 id/name
+    resource 0x7f020003 id/form
       () (id)
-    resource 0x7f020004 id/ok
+    resource 0x7f020004 id/icon
       () (id)
-    resource 0x7f020005 id/root
+    resource 0x7f020005 id/keys
       () (id)
-    resource 0x7f020006 id/title
+    resource 0x7f020006 id/label
       () (id)
-  type layout id=03 entryCount=2
-    resource 0x7f030000 layout/main
+    resource 0x7f020007 id/name
+      () (id)
+    resource 0x7f020008 id/ok
+      () (id)
+    resource 0x7f020009 id/password
+      () (id)
+    resource 0x7f02000a id/remember
+      () (id)
+    resource 0x7f02000b id/root
+      () (id)
+    resource 0x7f02000c id/status
+      () (id)
+    resource 0x7f02000d id/title
+      () (id)
+    resource 0x7f02000e id/user
+      () (id)
+  type layout id=03 entryCount=3
+    resource 0x7f030000 layout/form
+      () (file) res/layout/form.xml type=XML
+    resource 0x7f030001 layout/main
       () (file) res/layout/main.xml type=XML
-    resource 0x7f030001 layout/row
+      (land) (file) res/layout-land/main.xml type=XML
+    resource 0x7f030002 layout/row
       () (file) res/layout/row.xml type=XML
-  type string id=04 entryCount=2
+      (xhdpi) (file) res/layout-xhdpi-v4/row.xml type=XML
+  type string id=04 entryCount=5
     resource 0x7f040000 string/hint
       () "Your name"
-    resource 0x7f040001 string/title
+    resource 0x7f040001 string/password
+      () "Password"
+    resource 0x7f040002 string/remember
+      () "Remember me"
+    resource 0x7f040003 string/title
       () "Layout title"
       (de) "Titel"
+    resource 0x7f040004 string/user
+      () "User"
   type style id=05 entryCount=1
     resource 0x7f050000 style/Title
       () (style) size=1

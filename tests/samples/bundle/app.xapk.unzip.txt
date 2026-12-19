@@ -2,4 +2,5 @@ manifest.json
 base-en_3.apk
 base-master_3.apk
 base-xxhdpi_3.apk
+base-master_3.apk.idsig
 Android/obb/org.dexscope.bundle/main.7.org.dexscope.bundle.obb

@@ -4,3 +4,4 @@ version_name=1.7
 member=base-en_3.apk
 member=base-master_3.apk
 member=base-xxhdpi_3.apk
+signature=base-master_3.apk.idsig

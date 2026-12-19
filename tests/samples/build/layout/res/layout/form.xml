@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A sign-in form: a table of labelled fields and a check box spanning its
+     row, a grid of keys placed in order, by span and by cell, and a relative
+     block whose child its rules place as the layout runs. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/form"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <TableLayout
+        android:id="@+id/fields"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:stretchColumns="1">
+        <TableRow>
+            <TextView android:text="@string/user" />
+            <EditText
+                android:id="@+id/user"
+                android:hint="@string/hint" />
+        </TableRow>
+        <TableRow>
+            <TextView android:text="@string/password" />
+            <EditText
+                android:id="@+id/password"
+                android:inputType="textPassword" />
+        </TableRow>
+        <CheckBox
+            android:id="@+id/remember"
+            android:text="@string/remember" />
+    </TableLayout>
+    <GridLayout
+        android:id="@+id/keys"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:columnCount="3">
+        <Button android:text="1" />
+        <Button android:text="2" />
+        <Button android:text="3" />
+        <Button
+            android:layout_columnSpan="2"
+            android:layout_gravity="fill_horizontal"
+            android:text="@android:string/ok" />
+        <Button
+            android:layout_row="1"
+            android:layout_column="2"
+            android:text="@android:string/cancel" />
+    </GridLayout>
+    <RelativeLayout
+        android:id="@+id/footer"
+        android:layout_width="match_parent"
+        android:layout_height="64dp">
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="@string/title" />
+    </RelativeLayout>
+</LinearLayout>

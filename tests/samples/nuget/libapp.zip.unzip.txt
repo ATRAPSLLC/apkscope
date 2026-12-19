@@ -1,0 +1,134 @@
+Archive:  /samples/nuget/libapp.zip
+There is no zipfile comment.
+
+End-of-central-directory record:
+-------------------------------
+
+  Zip archive file size:                      6328 (00000000000018B8h)
+  Actual end-cent-dir record offset:          6306 (00000000000018A2h)
+  Expected end-cent-dir record offset:        6306 (00000000000018A2h)
+  (based on the length of the central directory and its expected offset)
+
+  This zipfile constitutes the sole disk of a single-part archive; its
+  central directory contains 4 entries.
+  The central directory is 255 (00000000000000FFh) bytes long,
+  and its (expected) offset in bytes from the beginning of the zipfile
+  is 6051 (00000000000017A3h).
+
+
+Central directory entry #1:
+---------------------------
+
+  Dexscope.TextKit.dll
+
+  offset of local header from start of archive:   0
+                                                  (0000000000000000h) bytes
+  file system or operating system of origin:      Unix
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             deflated
+  compression sub-type (deflation):               normal
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2020 Jan 2 03:04:06
+  32-bit CRC value (hex):                         407b4e85
+  compressed size:                                3115 bytes
+  uncompressed size:                              6656 bytes
+  length of filename:                             20 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  Unix file attributes (000644 octal):            ?rw-r--r--
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #2:
+---------------------------
+
+  LibApp.deps.json
+
+  offset of local header from start of archive:   3165
+                                                  (0000000000000C5Dh) bytes
+  file system or operating system of origin:      Unix
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             deflated
+  compression sub-type (deflation):               normal
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2020 Jan 2 03:04:06
+  32-bit CRC value (hex):                         d09ca8c5
+  compressed size:                                411 bytes
+  uncompressed size:                              977 bytes
+  length of filename:                             16 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  Unix file attributes (000644 octal):            ?rw-r--r--
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #3:
+---------------------------
+
+  LibApp.dll
+
+  offset of local header from start of archive:   3622
+                                                  (0000000000000E26h) bytes
+  file system or operating system of origin:      Unix
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             deflated
+  compression sub-type (deflation):               normal
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2020 Jan 2 03:04:06
+  32-bit CRC value (hex):                         d945649d
+  compressed size:                                2130 bytes
+  uncompressed size:                              5120 bytes
+  length of filename:                             10 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  Unix file attributes (000644 octal):            ?rw-r--r--
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #4:
+---------------------------
+
+  LibApp.runtimeconfig.json
+
+  offset of local header from start of archive:   5792
+                                                  (00000000000016A0h) bytes
+  file system or operating system of origin:      Unix
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             deflated
+  compression sub-type (deflation):               normal
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2020 Jan 2 03:04:06
+  32-bit CRC value (hex):                         d3196dc7
+  compressed size:                                204 bytes
+  uncompressed size:                              328 bytes
+  length of filename:                             25 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  Unix file attributes (000644 octal):            ?rw-r--r--
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+

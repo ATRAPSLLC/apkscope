@@ -1,0 +1,25 @@
+N: android=http://schemas.android.com/apk/res/android (line=4)
+  E: LinearLayout (line=4)
+    A: http://schemas.android.com/apk/res/android:orientation(0x010100c4)=0
+    A: http://schemas.android.com/apk/res/android:id(0x010100d0)=@0x7f02000b
+    A: http://schemas.android.com/apk/res/android:padding(0x010100d5)=@0x7f010001
+    A: http://schemas.android.com/apk/res/android:layout_width(0x010100f4)=-1
+    A: http://schemas.android.com/apk/res/android:layout_height(0x010100f5)=-1
+      E: TextView (line=10)
+        A: http://schemas.android.com/apk/res/android:id(0x010100d0)=@0x7f02000d
+        A: http://schemas.android.com/apk/res/android:layout_width(0x010100f4)=-2
+        A: http://schemas.android.com/apk/res/android:layout_height(0x010100f5)=-2
+        A: http://schemas.android.com/apk/res/android:text(0x0101014f)=@0x7f040003
+        A: style=@0x7f050000
+      E: EditText (line=16)
+        A: http://schemas.android.com/apk/res/android:id(0x010100d0)=@0x7f020007
+        A: http://schemas.android.com/apk/res/android:layout_width(0x010100f4)=0.000000dp
+        A: http://schemas.android.com/apk/res/android:layout_height(0x010100f5)=@0x7f010000
+        A: http://schemas.android.com/apk/res/android:hint(0x01010150)=@0x7f040000
+        A: http://schemas.android.com/apk/res/android:layout_weight(0x01010181)=1
+      E: view (line=22)
+        A: http://schemas.android.com/apk/res/android:id(0x010100d0)=@0x7f020000
+        A: http://schemas.android.com/apk/res/android:layout_width(0x010100f4)=0.000000dp
+        A: http://schemas.android.com/apk/res/android:layout_height(0x010100f5)=-1
+        A: http://schemas.android.com/apk/res/android:layout_weight(0x01010181)=2
+        A: class="org.dexscope.layout.Chart" (Raw: "org.dexscope.layout.Chart")

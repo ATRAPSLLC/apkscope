@@ -18,6 +18,8 @@ RUN apt-get update -qq \
     && apt-get install -y -qq --no-install-recommends \
         default-jdk-headless python3 curl ca-certificates unzip zip \
         gcc libc6-dev binutils \
+        gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf \
+        libc6-dev-arm64-cross libc6-dev-armhf-cross \
     && rm -rf /var/lib/apt/lists/*
 
 # Android SDK build-tools 37: aapt, aapt2, apksigner, d8 (with R8), dexdump, zipalign.

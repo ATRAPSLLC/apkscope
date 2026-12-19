@@ -1,0 +1,1399 @@
+Processing 'debug.dex'...
+Opened 'debug.dex', DEX version '035'
+DEX file header:
+magic               : 'dex\n035\0'
+checksum            : 969bedc6
+signature           : 05b4...050c
+file_size           : 7936
+header_size         : 112
+link_size           : 0
+link_off            : 0 (0x000000)
+string_ids_size     : 170
+string_ids_off      : 112 (0x000070)
+type_ids_size       : 45
+type_ids_off        : 792 (0x000318)
+proto_ids_size      : 45
+proto_ids_off       : 972 (0x0003cc)
+field_ids_size      : 2
+field_ids_off       : 1512 (0x0005e8)
+method_ids_size     : 83
+method_ids_off      : 1528 (0x0005f8)
+class_defs_size     : 10
+class_defs_off      : 2192 (0x000890)
+data_size           : 5424
+data_off            : 2512 (0x0009d0)
+
+Class #0 header:
+class_idx           : 32
+access_flags        : 17 (0x0011)
+superclass_idx      : 22
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 5
+annotations_off     : 0 (0x000000)
+class_data_off      : 7314 (0x001c92)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 10
+virtual_methods_size: 0
+
+Class #0            -
+  Class descriptor  : 'Lorg/dexscope/app/Calls;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/app/Calls;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10002 (PRIVATE CONSTRUCTOR)
+      method_idx    : 37
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+000bd8:                                        |[000bd8] org.dexscope.app.Calls.<init>:()V
+000be8: 7010 0c00 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@000c
+000bee: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=7
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/app/Calls;
+
+    #1              : (in Lorg/dexscope/app/Calls;)
+      name          : 'built'
+      type          : '(Ljava/lang/String;I)Ljava/lang/String;'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 38
+      code          -
+      registers     : 4
+      ins           : 2
+      outs          : 2
+      insns size    : 20 16-bit code units
+000b74:                                        |[000b74] org.dexscope.app.Calls.built:(Ljava/lang/String;I)Ljava/lang/String;
+000b84: 2200 1900                              |0000: new-instance v0, Ljava/lang/StringBuilder; // type@0019
+000b88: 7020 1700 2000                         |0002: invoke-direct {v0, v2}, Ljava/lang/StringBuilder;.<init>:(Ljava/lang/String;)V // method@0017
+000b8e: 6e20 1a00 3000                         |0005: invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@001a
+000b94: 0c00                                   |0008: move-result-object v0
+000b96: 1301 2100                              |0009: const/16 v1, #int 33 // #21
+000b9a: 6e20 1800 1000                         |000b: invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;.append:(C)Ljava/lang/StringBuilder; // method@0018
+000ba0: 0c00                                   |000e: move-result-object v0
+000ba2: 6e10 1d00 0000                         |000f: invoke-virtual {v0}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@001d
+000ba8: 0c00                                   |0012: move-result-object v0
+000baa: 1100                                   |0013: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=63
+      locals        :
+        0x0000 - 0x0014 reg=2 a Ljava/lang/String;
+        0x0000 - 0x0014 reg=3 n I
+
+    #2              : (in Lorg/dexscope/app/Calls;)
+      name          : 'checked'
+      type          : '(Ljava/lang/String;)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 39
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 1
+      insns size    : 11 16-bit code units
+0009d0:                                        |[0009d0] org.dexscope.app.Calls.checked:(Ljava/lang/String;)I
+0009e0: 3901 0600                              |0000: if-nez v1, 0006 // +0006
+0009e4: 1200                                   |0002: const/4 v0, #int 0 // #0
+0009e6: 7110 2300 0000                         |0003: invoke-static {v0}, Ljava/util/Objects;.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object; // method@0023
+0009ec: 6e10 1300 0100                         |0006: invoke-virtual {v1}, Ljava/lang/String;.length:()I // method@0013
+0009f2: 0a00                                   |0009: move-result v0
+0009f4: 0f00                                   |000a: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=41
+        0x0002 line=42
+        0x0006 line=44
+      locals        :
+        0x0000 - 0x000b reg=1 text Ljava/lang/String;
+
+    #3              : (in Lorg/dexscope/app/Calls;)
+      name          : 'exits'
+      type          : '(I)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 40
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 1
+      insns size    : 8 16-bit code units
+0009f8:                                        |[0009f8] org.dexscope.app.Calls.exits:(I)I
+000a08: 3b01 0500                              |0000: if-gez v1, 0005 // +0005
+000a0c: 7110 1e00 0100                         |0002: invoke-static {v1}, Ljava/lang/System;.exit:(I)V // method@001e
+000a12: d800 0101                              |0005: add-int/lit8 v0, v1, #int 1 // #01
+000a16: 0f00                                   |0007: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=11
+        0x0002 line=12
+        0x0005 line=14
+      locals        :
+        0x0000 - 0x0008 reg=1 code I
+
+    #4              : (in Lorg/dexscope/app/Calls;)
+      name          : 'guarded'
+      type          : '(I)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 41
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 1
+      insns size    : 8 16-bit code units
+000a18:                                        |[000a18] org.dexscope.app.Calls.guarded:(I)I
+000a28: 3b01 0700                              |0000: if-gez v1, 0007 // +0007
+000a2c: 7110 2d00 0100                         |0002: invoke-static {v1}, Lorg/dexscope/app/Calls;.quit:(I)V // method@002d
+000a32: 12f0                                   |0005: const/4 v0, #int -1 // #ff
+000a34: 0f00                                   |0006: return v0
+000a36: 0f01                                   |0007: return v1
+      catches       : (none)
+      positions     :
+        0x0000 line=24
+        0x0002 line=25
+        0x0005 line=26
+        0x0007 line=28
+      locals        :
+        0x0000 - 0x0008 reg=1 code I
+
+    #5              : (in Lorg/dexscope/app/Calls;)
+      name          : 'halts'
+      type          : '(I)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 42
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 2
+      insns size    : 14 16-bit code units
+000a38:                                        |[000a38] org.dexscope.app.Calls.halts:(I)I
+000a48: 1300 6400                              |0000: const/16 v0, #int 100 // #64
+000a4c: 3701 0900                              |0002: if-le v1, v0, 000b // +0009
+000a50: 7100 0d00 0000                         |0004: invoke-static {}, Ljava/lang/Runtime;.getRuntime:()Ljava/lang/Runtime; // method@000d
+000a56: 0c00                                   |0007: move-result-object v0
+000a58: 6e20 0e00 1000                         |0008: invoke-virtual {v0, v1}, Ljava/lang/Runtime;.halt:(I)V // method@000e
+000a5e: d800 01ff                              |000b: add-int/lit8 v0, v1, #int -1 // #ff
+000a62: 0f00                                   |000d: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=33
+        0x0004 line=34
+        0x000b line=36
+      locals        :
+        0x0000 - 0x000e reg=1 code I
+
+    #6              : (in Lorg/dexscope/app/Calls;)
+      name          : 'keyed'
+      type          : '(Ljava/lang/String;)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 43
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 2
+      insns size    : 74 16-bit code units
+000a64:                                        |[000a64] org.dexscope.app.Calls.keyed:(Ljava/lang/String;)I
+000a74: 6e10 1100 0400                         |0000: invoke-virtual {v4}, Ljava/lang/String;.hashCode:()I // method@0011
+000a7a: 0a00                                   |0003: move-result v0
+000a7c: 1201                                   |0004: const/4 v1, #int 0 // #0
+000a7e: 1222                                   |0005: const/4 v2, #int 2 // #2
+000a80: 1213                                   |0006: const/4 v3, #int 1 // #1
+000a82: 2c00 2b00 0000                         |0007: sparse-switch v0, 00000032 // +0000002b
+000a88: 281f                                   |000a: goto 0029 // +001f
+000a8a: 1a00 7000                              |000b: const-string v0, "gamma" // string@0070
+000a8e: 6e20 1000 0400                         |000d: invoke-virtual {v4, v0}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@0010
+000a94: 0a00                                   |0010: move-result v0
+000a96: 3800 f9ff                              |0011: if-eqz v0, 000a // -0007
+000a9a: 1220                                   |0013: const/4 v0, #int 2 // #2
+000a9c: 2816                                   |0014: goto 002a // +0016
+000a9e: 1a00 5800                              |0015: const-string v0, "alpha" // string@0058
+000aa2: 6e20 1000 0400                         |0017: invoke-virtual {v4, v0}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@0010
+000aa8: 0a00                                   |001a: move-result v0
+000aaa: 3800 efff                              |001b: if-eqz v0, 000a // -0011
+000aae: 1200                                   |001d: const/4 v0, #int 0 // #0
+000ab0: 280c                                   |001e: goto 002a // +000c
+000ab2: 1a00 5e00                              |001f: const-string v0, "beta" // string@005e
+000ab6: 6e20 1000 0400                         |0021: invoke-virtual {v4, v0}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@0010
+000abc: 0a00                                   |0024: move-result v0
+000abe: 3800 e5ff                              |0025: if-eqz v0, 000a // -001b
+000ac2: 1210                                   |0027: const/4 v0, #int 1 // #1
+000ac4: 2802                                   |0028: goto 002a // +0002
+000ac6: 12f0                                   |0029: const/4 v0, #int -1 // #ff
+000ac8: 2b00 1600 0000                         |002a: packed-switch v0, 00000040 // +00000016
+000ace: 0f01                                   |002d: return v1
+000ad0: 1230                                   |002e: const/4 v0, #int 3 // #3
+000ad2: 0f00                                   |002f: return v0
+000ad4: 0f02                                   |0030: return v2
+000ad6: 0f03                                   |0031: return v3
+000ad8: 0002 0300 f015 2e00 5eb1 8905 a733 ... |0032: sparse-switch-data (14 units)
+000af4: 0001 0300 0000 0000 0700 0000 0600 ... |0040: packed-switch-data (10 units)
+      catches       : (none)
+      positions     :
+        0x0000 line=68
+        0x002d line=76
+        0x002e line=74
+        0x0030 line=72
+        0x0031 line=70
+      locals        :
+        0x0000 - 0x004a reg=4 key Ljava/lang/String;
+
+    #7              : (in Lorg/dexscope/app/Calls;)
+      name          : 'measured'
+      type          : '(Ljava/lang/String;Ljava/lang/String;)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 44
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 2
+      insns size    : 46 16-bit code units
+000b08:                                        |[000b08] org.dexscope.app.Calls.measured:(Ljava/lang/String;Ljava/lang/String;)I
+000b18: 6e10 1300 0300                         |0000: invoke-virtual {v3}, Ljava/lang/String;.length:()I // method@0013
+000b1e: 0a00                                   |0003: move-result v0
+000b20: 1301 7800                              |0004: const/16 v1, #int 120 // #78
+000b24: 6e20 1200 1300                         |0006: invoke-virtual {v3, v1}, Ljava/lang/String;.indexOf:(I)I // method@0012
+000b2a: 0a01                                   |0009: move-result v1
+000b2c: b010                                   |000a: add-int/2addr v0, v1
+000b2e: 1211                                   |000b: const/4 v1, #int 1 // #1
+000b30: 6e20 1400 1300                         |000c: invoke-virtual {v3, v1}, Ljava/lang/String;.substring:(I)Ljava/lang/String; // method@0014
+000b36: 0c01                                   |000f: move-result-object v1
+000b38: 6e10 1100 0100                         |0010: invoke-virtual {v1}, Ljava/lang/String;.hashCode:()I // method@0011
+000b3e: 0a01                                   |0013: move-result v1
+000b40: b010                                   |0014: add-int/2addr v0, v1
+000b42: 6e20 1000 4300                         |0015: invoke-virtual {v3, v4}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@0010
+000b48: 0a01                                   |0018: move-result v1
+000b4a: 3801 0700                              |0019: if-eqz v1, 0020 // +0007
+000b4e: 6e20 0f00 4300                         |001b: invoke-virtual {v3, v4}, Ljava/lang/String;.compareTo:(Ljava/lang/String;)I // method@000f
+000b54: 0a01                                   |001e: move-result v1
+000b56: b010                                   |001f: add-int/2addr v0, v1
+000b58: 6e10 1300 0300                         |0020: invoke-virtual {v3}, Ljava/lang/String;.length:()I // method@0013
+000b5e: 0a01                                   |0023: move-result v1
+000b60: 6e10 1300 0400                         |0024: invoke-virtual {v4}, Ljava/lang/String;.length:()I // method@0013
+000b66: 0a02                                   |0027: move-result v2
+000b68: 7120 0b00 2100                         |0028: invoke-static {v1, v2}, Ljava/lang/Math;.max:(II)I // method@000b
+000b6e: 0a01                                   |002b: move-result v1
+000b70: b001                                   |002c: add-int/2addr v1, v0
+000b72: 0f01                                   |002d: return v1
+      catches       : (none)
+      positions     :
+        0x0000 line=54
+        0x0015 line=55
+        0x001b line=56
+        0x0020 line=58
+      locals        :
+        0x0015 - 0x002e reg=0 sum I
+        0x0000 - 0x002e reg=3 a Ljava/lang/String;
+        0x0000 - 0x002e reg=4 b Ljava/lang/String;
+
+    #8              : (in Lorg/dexscope/app/Calls;)
+      name          : 'quit'
+      type          : '(I)V'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 45
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+000bf0:                                        |[000bf0] org.dexscope.app.Calls.quit:(I)V
+000c00: 7110 1e00 0000                         |0000: invoke-static {v0}, Ljava/lang/System;.exit:(I)V // method@001e
+000c06: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=19
+        0x0003 line=20
+      locals        :
+        0x0000 - 0x0004 reg=0 code I
+
+    #9              : (in Lorg/dexscope/app/Calls;)
+      name          : 'required'
+      type          : '(Ljava/lang/String;)Ljava/lang/String;'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 46
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 2
+      insns size    : 13 16-bit code units
+000bac:                                        |[000bac] org.dexscope.app.Calls.required:(Ljava/lang/String;)Ljava/lang/String;
+000bbc: 1a00 9e00                              |0000: const-string v0, "text" // string@009e
+000bc0: 7120 2400 0100                         |0002: invoke-static {v1, v0}, Ljava/util/Objects;.requireNonNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object; // method@0024
+000bc6: 0c00                                   |0005: move-result-object v0
+000bc8: 1f00 1800                              |0006: check-cast v0, Ljava/lang/String; // type@0018
+000bcc: 6e10 1500 0000                         |0008: invoke-virtual {v0}, Ljava/lang/String;.trim:()Ljava/lang/String; // method@0015
+000bd2: 0c00                                   |000b: move-result-object v0
+000bd4: 1100                                   |000c: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=49
+      locals        :
+        0x0000 - 0x000d reg=1 text Ljava/lang/String;
+
+  Virtual methods   -
+  source_file_idx   : 5 (Calls.java)
+
+Class #1 header:
+class_idx           : 39
+access_flags        : 1537 (0x0601)
+superclass_idx      : 22
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 72
+annotations_off     : 7628 (0x001dcc)
+class_data_off      : 7360 (0x001cc0)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 0
+virtual_methods_size: 1
+
+Class #1 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/app/Shapes;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=1545 name="Shape"
+
+Class #1            -
+  Class descriptor  : 'Lorg/dexscope/app/Shapes$Shape;'
+  Access flags      : 0x0601 (PUBLIC INTERFACE ABSTRACT)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/app/Shapes$Shape;)
+      name          : 'area'
+      type          : '()D'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 71
+      code          : (none)
+
+  source_file_idx   : 72 (Shapes.java)
+
+Class #2 header:
+class_idx           : 36
+access_flags        : 1025 (0x0401)
+superclass_idx      : 22
+interfaces_off      : 4748 (0x00128c)
+source_file_idx     : 72
+annotations_off     : 7644 (0x001ddc)
+class_data_off      : 7368 (0x001cc8)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 1
+virtual_methods_size: 2
+
+Class #2 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/app/Shapes;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=1033 name="Base"
+
+Class #2            -
+  Class descriptor  : 'Lorg/dexscope/app/Shapes$Base;'
+  Access flags      : 0x0401 (PUBLIC ABSTRACT)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+    #0              : 'Lorg/dexscope/app/Shapes$Shape;'
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/app/Shapes$Base;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 61
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+000f0c:                                        |[000f0c] org.dexscope.app.Shapes$Base.<init>:()V
+000f1c: 7010 0c00 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@000c
+000f22: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=18
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/app/Shapes$Base;
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/app/Shapes$Base;)
+      name          : 'describe'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 63
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 3
+      insns size    : 26 16-bit code units
+000ec8:                                        |[000ec8] org.dexscope.app.Shapes$Base.describe:()Ljava/lang/String;
+000ed8: 2200 1900                              |0000: new-instance v0, Ljava/lang/StringBuilder; // type@0019
+000edc: 7010 1600 0000                         |0002: invoke-direct {v0}, Ljava/lang/StringBuilder;.<init>:()V // method@0016
+000ee2: 6e10 4000 0300                         |0005: invoke-virtual {v3}, Lorg/dexscope/app/Shapes$Base;.name:()Ljava/lang/String; // method@0040
+000ee8: 0c01                                   |0008: move-result-object v1
+000eea: 6e20 1c00 1000                         |0009: invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@001c
+000ef0: 0c00                                   |000c: move-result-object v0
+000ef2: 6e10 3e00 0300                         |000d: invoke-virtual {v3}, Lorg/dexscope/app/Shapes$Base;.area:()D // method@003e
+000ef8: 0b01                                   |0010: move-result-wide v1
+000efa: 6e30 1900 1002                         |0011: invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;.append:(D)Ljava/lang/StringBuilder; // method@0019
+000f00: 0c00                                   |0014: move-result-object v0
+000f02: 6e10 1d00 0000                         |0015: invoke-virtual {v0}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@001d
+000f08: 0c00                                   |0018: move-result-object v0
+000f0a: 1100                                   |0019: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=22
+      locals        :
+        0x0000 - 0x001a reg=3 this Lorg/dexscope/app/Shapes$Base;
+
+    #1              : (in Lorg/dexscope/app/Shapes$Base;)
+      name          : 'name'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      method_idx    : 64
+      code          : (none)
+
+  source_file_idx   : 72 (Shapes.java)
+
+Class #3 header:
+class_idx           : 40
+access_flags        : 1 (0x0001)
+superclass_idx      : 36
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 72
+annotations_off     : 7660 (0x001dec)
+class_data_off      : 7386 (0x001cda)
+static_fields_size  : 0
+instance_fields_size: 1
+direct_methods_size : 1
+virtual_methods_size: 2
+
+Class #3 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/app/Shapes;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=9 name="Square"
+
+Class #3            -
+  Class descriptor  : 'Lorg/dexscope/app/Shapes$Square;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Lorg/dexscope/app/Shapes$Base;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lorg/dexscope/app/Shapes$Square;)
+      name          : 'side'
+      type          : 'D'
+      access        : 0x0014 (PROTECTED FINAL)
+  Direct methods    -
+    #0              : (in Lorg/dexscope/app/Shapes$Square;)
+      name          : '<init>'
+      type          : '(D)V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 72
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 1
+      insns size    : 6 16-bit code units
+001010:                                        |[001010] org.dexscope.app.Shapes$Square.<init>:(D)V
+001020: 7010 3d00 0000                         |0000: invoke-direct {v0}, Lorg/dexscope/app/Shapes$Base;.<init>:()V // method@003d
+001026: 5a01 0100                              |0003: iput-wide v1, v0, Lorg/dexscope/app/Shapes$Square;.side:D // field@0001
+00102a: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=30
+        0x0003 line=31
+        0x0005 line=32
+      locals        :
+        0x0000 - 0x0006 reg=0 this Lorg/dexscope/app/Shapes$Square;
+        0x0000 - 0x0006 reg=1 side D
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/app/Shapes$Square;)
+      name          : 'area'
+      type          : '()D'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 73
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 0
+      insns size    : 7 16-bit code units
+000fd8:                                        |[000fd8] org.dexscope.app.Shapes$Square.area:()D
+000fe8: 5340 0100                              |0000: iget-wide v0, v4, Lorg/dexscope/app/Shapes$Square;.side:D // field@0001
+000fec: 5342 0100                              |0002: iget-wide v2, v4, Lorg/dexscope/app/Shapes$Square;.side:D // field@0001
+000ff0: ad00 0002                              |0004: mul-double v0, v0, v2
+000ff4: 1000                                   |0006: return-wide v0
+      catches       : (none)
+      positions     :
+        0x0000 line=36
+      locals        :
+        0x0000 - 0x0007 reg=4 this Lorg/dexscope/app/Shapes$Square;
+
+    #1              : (in Lorg/dexscope/app/Shapes$Square;)
+      name          : 'name'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 74
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 0
+      insns size    : 3 16-bit code units
+000ff8:                                        |[000ff8] org.dexscope.app.Shapes$Square.name:()Ljava/lang/String;
+001008: 1a00 9900                              |0000: const-string v0, "square" // string@0099
+00100c: 1100                                   |0002: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=41
+      locals        :
+        0x0000 - 0x0003 reg=1 this Lorg/dexscope/app/Shapes$Square;
+
+  source_file_idx   : 72 (Shapes.java)
+
+Class #4 header:
+class_idx           : 33
+access_flags        : 1 (0x0001)
+superclass_idx      : 40
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 11
+annotations_off     : 0 (0x000000)
+class_data_off      : 7406 (0x001cee)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 1
+virtual_methods_size: 1
+
+Class #4            -
+  Class descriptor  : 'Lorg/dexscope/app/Far;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Lorg/dexscope/app/Shapes$Square;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/app/Far;)
+      name          : '<init>'
+      type          : '(D)V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 47
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 3
+      insns size    : 4 16-bit code units
+000c28:                                        |[000c28] org.dexscope.app.Far.<init>:(D)V
+000c38: 7030 4800 1002                         |0000: invoke-direct {v0, v1, v2}, Lorg/dexscope/app/Shapes$Square;.<init>:(D)V // method@0048
+000c3e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=6
+        0x0003 line=7
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/app/Far;
+        0x0000 - 0x0004 reg=1 side D
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/app/Far;)
+      name          : 'area'
+      type          : '()D'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 48
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 1
+      insns size    : 8 16-bit code units
+000c08:                                        |[000c08] org.dexscope.app.Far.area:()D
+000c18: 6f10 4900 0400                         |0000: invoke-super {v4}, Lorg/dexscope/app/Shapes$Square;.area:()D // method@0049
+000c1e: 0b00                                   |0003: move-result-wide v0
+000c20: 1902 0040                              |0004: const-wide/high16 v2, #long 4611686018427387904 // #4000
+000c24: ce20                                   |0006: div-double/2addr v0, v2
+000c26: 1000                                   |0007: return-wide v0
+      catches       : (none)
+      positions     :
+        0x0000 line=11
+      locals        :
+        0x0000 - 0x0008 reg=4 this Lorg/dexscope/app/Far;
+
+  source_file_idx   : 11 (Far.java)
+
+Class #5 header:
+class_idx           : 34
+access_flags        : 17 (0x0011)
+superclass_idx      : 22
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 12
+annotations_off     : 0 (0x000000)
+class_data_off      : 7420 (0x001cfc)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 7
+virtual_methods_size: 0
+
+Class #5            -
+  Class descriptor  : 'Lorg/dexscope/app/Gated;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/app/Gated;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10002 (PRIVATE CONSTRUCTOR)
+      method_idx    : 49
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+000cbc:                                        |[000cbc] org.dexscope.app.Gated.<init>:()V
+000ccc: 7010 0c00 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@000c
+000cd2: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=18
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/app/Gated;
+
+    #1              : (in Lorg/dexscope/app/Gated;)
+      name          : 'buzz'
+      type          : '(Landroid/os/Vibrator;)V'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 50
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 3
+      insns size    : 6 16-bit code units
+000cd4:                                        |[000cd4] org.dexscope.app.Gated.buzz:(Landroid/os/Vibrator;)V
+000ce4: 1600 1400                              |0000: const-wide/16 v0, #int 20 // #14
+000ce8: 6e30 0a00 0201                         |0002: invoke-virtual {v2, v0, v1}, Landroid/os/Vibrator;.vibrate:(J)V // method@000a
+000cee: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=22
+        0x0005 line=23
+      locals        :
+        0x0000 - 0x0006 reg=2 vibrator Landroid/os/Vibrator;
+
+    #2              : (in Lorg/dexscope/app/Gated;)
+      name          : 'online'
+      type          : '(Landroid/net/ConnectivityManager;)Z'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 51
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 1
+      insns size    : 10 16-bit code units
+000c40:                                        |[000c40] org.dexscope.app.Gated.online:(Landroid/net/ConnectivityManager;)Z
+000c50: 6e10 0800 0100                         |0000: invoke-virtual {v1}, Landroid/net/ConnectivityManager;.getActiveNetworkInfo:()Landroid/net/NetworkInfo; // method@0008
+000c56: 0c00                                   |0003: move-result-object v0
+000c58: 3800 0400                              |0004: if-eqz v0, 0008 // +0004
+000c5c: 1210                                   |0006: const/4 v0, #int 1 // #1
+000c5e: 2802                                   |0007: goto 0009 // +0002
+000c60: 1200                                   |0008: const/4 v0, #int 0 // #0
+000c62: 0f00                                   |0009: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=27
+      locals        :
+        0x0000 - 0x000a reg=1 connectivity Landroid/net/ConnectivityManager;
+
+    #3              : (in Lorg/dexscope/app/Gated;)
+      name          : 'open'
+      type          : '(Landroid/app/Activity;Landroid/content/Intent;)V'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 52
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 3
+      insns size    : 5 16-bit code units
+000cf0:                                        |[000cf0] org.dexscope.app.Gated.open:(Landroid/app/Activity;Landroid/content/Intent;)V
+000d00: 1210                                   |0000: const/4 v0, #int 1 // #1
+000d02: 6e30 0300 2100                         |0001: invoke-virtual {v1, v2, v0}, Landroid/app/Activity;.startActivityForResult:(Landroid/content/Intent;I)V // method@0003
+000d08: 0e00                                   |0004: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=37
+        0x0004 line=38
+      locals        :
+        0x0000 - 0x0005 reg=1 activity Landroid/app/Activity;
+        0x0000 - 0x0005 reg=2 intent Landroid/content/Intent;
+
+    #4              : (in Lorg/dexscope/app/Gated;)
+      name          : 'reach'
+      type          : '(Landroid/app/Activity;Landroid/content/Intent;)V'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 53
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 2
+      insns size    : 44 16-bit code units
+000d0c:                                        |[000d0c] org.dexscope.app.Gated.reach:(Landroid/app/Activity;Landroid/content/Intent;)V
+000d1c: 1a00 a500                              |0000: const-string v0, "vibrator" // string@00a5
+000d20: 6e20 0100 0100                         |0002: invoke-virtual {v1, v0}, Landroid/app/Activity;.getSystemService:(Ljava/lang/String;)Ljava/lang/Object; // method@0001
+000d26: 0c00                                   |0005: move-result-object v0
+000d28: 1f00 0f00                              |0006: check-cast v0, Landroid/os/Vibrator; // type@000f
+000d2c: 7110 3200 0000                         |0008: invoke-static {v0}, Lorg/dexscope/app/Gated;.buzz:(Landroid/os/Vibrator;)V // method@0032
+000d32: 1a00 6500                              |000b: const-string v0, "connectivity" // string@0065
+000d36: 6e20 0100 0100                         |000d: invoke-virtual {v1, v0}, Landroid/app/Activity;.getSystemService:(Ljava/lang/String;)Ljava/lang/Object; // method@0001
+000d3c: 0c00                                   |0010: move-result-object v0
+000d3e: 1f00 0900                              |0011: check-cast v0, Landroid/net/ConnectivityManager; // type@0009
+000d42: 7110 3300 0000                         |0013: invoke-static {v0}, Lorg/dexscope/app/Gated;.online:(Landroid/net/ConnectivityManager;)Z // method@0033
+000d48: 1a00 a700                              |0016: const-string v0, "wifi" // string@00a7
+000d4c: 6e20 0100 0100                         |0018: invoke-virtual {v1, v0}, Landroid/app/Activity;.getSystemService:(Ljava/lang/String;)Ljava/lang/Object; // method@0001
+000d52: 0c00                                   |001b: move-result-object v0
+000d54: 1f00 0d00                              |001c: check-cast v0, Landroid/net/wifi/WifiManager; // type@000d
+000d58: 7110 3700 0000                         |001e: invoke-static {v0}, Lorg/dexscope/app/Gated;.wifi:(Landroid/net/wifi/WifiManager;)Ljava/lang/Object; // method@0037
+000d5e: 7120 3400 2100                         |0021: invoke-static {v1, v2}, Lorg/dexscope/app/Gated;.open:(Landroid/app/Activity;Landroid/content/Intent;)V // method@0034
+000d64: 6e10 0600 0200                         |0024: invoke-virtual {v2}, Landroid/content/Intent;.getData:()Landroid/net/Uri; // method@0006
+000d6a: 0c00                                   |0027: move-result-object v0
+000d6c: 7120 3600 0100                         |0028: invoke-static {v1, v0}, Lorg/dexscope/app/Gated;.rows:(Landroid/content/Context;Landroid/net/Uri;)I // method@0036
+000d72: 0e00                                   |002b: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=48
+        0x000b line=49
+        0x0016 line=50
+        0x0021 line=51
+        0x0024 line=52
+        0x002b line=53
+      locals        :
+        0x0000 - 0x002c reg=1 activity Landroid/app/Activity;
+        0x0000 - 0x002c reg=2 intent Landroid/content/Intent;
+
+    #5              : (in Lorg/dexscope/app/Gated;)
+      name          : 'rows'
+      type          : '(Landroid/content/Context;Landroid/net/Uri;)I'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 54
+      code          -
+      registers     : 8
+      ins           : 2
+      outs          : 6
+      insns size    : 22 16-bit code units
+000c64:                                        |[000c64] org.dexscope.app.Gated.rows:(Landroid/content/Context;Landroid/net/Uri;)I
+000c74: 6e10 0500 0600                         |0000: invoke-virtual {v6}, Landroid/content/Context;.getContentResolver:()Landroid/content/ContentResolver; // method@0005
+000c7a: 0c00                                   |0003: move-result-object v0
+000c7c: 1204                                   |0004: const/4 v4, #int 0 // #0
+000c7e: 1205                                   |0005: const/4 v5, #int 0 // #0
+000c80: 1202                                   |0006: const/4 v2, #int 0 // #0
+000c82: 1203                                   |0007: const/4 v3, #int 0 // #0
+000c84: 0771                                   |0008: move-object v1, v7
+000c86: 7406 0400 0000                         |0009: invoke-virtual/range {v0, v1, v2, v3, v4, v5}, Landroid/content/ContentResolver;.query:(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor; // method@0004
+000c8c: 0c07                                   |000c: move-result-object v7
+000c8e: 3907 0400                              |000d: if-nez v7, 0011 // +0004
+000c92: 1200                                   |000f: const/4 v0, #int 0 // #0
+000c94: 2805                                   |0010: goto 0015 // +0005
+000c96: 7210 0700 0700                         |0011: invoke-interface {v7}, Landroid/database/Cursor;.getCount:()I // method@0007
+000c9c: 0a00                                   |0014: move-result v0
+000c9e: 0f00                                   |0015: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=42
+        0x000d line=43
+      locals        :
+        0x0000 - 0x0009 reg=7 uri Landroid/net/Uri;
+        0x0009 - 0x0016 reg=1 uri Landroid/net/Uri;
+        0x0000 - 0x0016 reg=6 context Landroid/content/Context;
+        0x000d - 0x0016 reg=7 cursor Landroid/database/Cursor;
+
+    #6              : (in Lorg/dexscope/app/Gated;)
+      name          : 'wifi'
+      type          : '(Landroid/net/wifi/WifiManager;)Ljava/lang/Object;'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 55
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 1
+      insns size    : 5 16-bit code units
+000ca0:                                        |[000ca0] org.dexscope.app.Gated.wifi:(Landroid/net/wifi/WifiManager;)Ljava/lang/Object;
+000cb0: 6e10 0900 0100                         |0000: invoke-virtual {v1}, Landroid/net/wifi/WifiManager;.getConnectionInfo:()Landroid/net/wifi/WifiInfo; // method@0009
+000cb6: 0c00                                   |0003: move-result-object v0
+000cb8: 1100                                   |0004: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=32
+      locals        :
+        0x0000 - 0x0005 reg=1 wifi Landroid/net/wifi/WifiManager;
+
+  Virtual methods   -
+  source_file_idx   : 12 (Gated.java)
+
+Class #6 header:
+class_idx           : 35
+access_flags        : 1 (0x0001)
+superclass_idx      : 4
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 70
+annotations_off     : 0 (0x000000)
+class_data_off      : 7454 (0x001d1e)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 1
+virtual_methods_size: 1
+
+Class #6            -
+  Class descriptor  : 'Lorg/dexscope/app/Main;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Landroid/app/Activity;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/app/Main;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 56
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+000d74:                                        |[000d74] org.dexscope.app.Main.<init>:()V
+000d84: 7010 0000 0000                         |0000: invoke-direct {v0}, Landroid/app/Activity;.<init>:()V // method@0000
+000d8a: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=7
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/app/Main;
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/app/Main;)
+      name          : 'onCreate'
+      type          : '(Landroid/os/Bundle;)V'
+      access        : 0x0004 (PROTECTED)
+      method_idx    : 59
+      code          -
+      registers     : 12
+      ins           : 2
+      outs          : 3
+      insns size    : 150 16-bit code units
+000d8c:                                        |[000d8c] org.dexscope.app.Main.onCreate:(Landroid/os/Bundle;)V
+000d9c: 6f20 0200 ba00                         |0000: invoke-super {v10, v11}, Landroid/app/Activity;.onCreate:(Landroid/os/Bundle;)V // method@0002
+000da2: 6e10 3a00 0a00                         |0003: invoke-virtual {v10}, Lorg/dexscope/app/Main;.getPackageName:()Ljava/lang/String; // method@003a
+000da8: 0c00                                   |0006: move-result-object v0
+000daa: 6e10 1300 0000                         |0007: invoke-virtual {v0}, Ljava/lang/String;.length:()I // method@0013
+000db0: 0a01                                   |000a: move-result v1
+000db2: 7110 2800 0100                         |000b: invoke-static {v1}, Lorg/dexscope/app/Calls;.exits:(I)I // method@0028
+000db8: 0a01                                   |000e: move-result v1
+000dba: 6e10 1300 0000                         |000f: invoke-virtual {v0}, Ljava/lang/String;.length:()I // method@0013
+000dc0: 0a02                                   |0012: move-result v2
+000dc2: 7110 2a00 0200                         |0013: invoke-static {v2}, Lorg/dexscope/app/Calls;.halts:(I)I // method@002a
+000dc8: 0a02                                   |0016: move-result v2
+000dca: b021                                   |0017: add-int/2addr v1, v2
+000dcc: 6e10 1300 0000                         |0018: invoke-virtual {v0}, Ljava/lang/String;.length:()I // method@0013
+000dd2: 0a02                                   |001b: move-result v2
+000dd4: 7110 2900 0200                         |001c: invoke-static {v2}, Lorg/dexscope/app/Calls;.guarded:(I)I // method@0029
+000dda: 0a02                                   |001f: move-result v2
+000ddc: b021                                   |0020: add-int/2addr v1, v2
+000dde: 7110 2e00 0000                         |0021: invoke-static {v0}, Lorg/dexscope/app/Calls;.required:(Ljava/lang/String;)Ljava/lang/String; // method@002e
+000de4: 0c02                                   |0024: move-result-object v2
+000de6: 7110 2b00 0200                         |0025: invoke-static {v2}, Lorg/dexscope/app/Calls;.keyed:(Ljava/lang/String;)I // method@002b
+000dec: 0a02                                   |0028: move-result v2
+000dee: 7120 2600 1000                         |0029: invoke-static {v0, v1}, Lorg/dexscope/app/Calls;.built:(Ljava/lang/String;I)Ljava/lang/String; // method@0026
+000df4: 0c03                                   |002c: move-result-object v3
+000df6: 7120 2c00 3000                         |002d: invoke-static {v0, v3}, Lorg/dexscope/app/Calls;.measured:(Ljava/lang/String;Ljava/lang/String;)I // method@002c
+000dfc: 0a03                                   |0030: move-result v3
+000dfe: b032                                   |0031: add-int/2addr v2, v3
+000e00: b021                                   |0032: add-int/2addr v1, v2
+000e02: 8312                                   |0033: int-to-double v2, v1
+000e04: 7120 4d00 3200                         |0034: invoke-static {v2, v3}, Lorg/dexscope/app/Shapes;.exact:(D)D // method@004d
+000e0a: 0b02                                   |0037: move-result-wide v2
+000e0c: 8314                                   |0038: int-to-double v4, v1
+000e0e: 7120 4e00 5400                         |0039: invoke-static {v4, v5}, Lorg/dexscope/app/Shapes;.far:(D)D // method@004e
+000e14: 0b04                                   |003c: move-result-wide v4
+000e16: cb42                                   |003d: add-double/2addr v2, v4
+000e18: 2204 2600                              |003e: new-instance v4, Lorg/dexscope/app/Shapes$Cube; // type@0026
+000e1c: 8315                                   |0040: int-to-double v5, v1
+000e1e: 7030 4400 5406                         |0041: invoke-direct {v4, v5, v6}, Lorg/dexscope/app/Shapes$Cube;.<init>:(D)V // method@0044
+000e24: 7110 5100 0400                         |0044: invoke-static {v4}, Lorg/dexscope/app/Shapes;.through:(Lorg/dexscope/app/Shapes$Shape;)D // method@0051
+000e2a: 0b04                                   |0047: move-result-wide v4
+000e2c: cb42                                   |0048: add-double/2addr v2, v4
+000e2e: 2204 2500                              |0049: new-instance v4, Lorg/dexscope/app/Shapes$Circle; // type@0025
+000e32: 8315                                   |004b: int-to-double v5, v1
+000e34: 7030 4100 5406                         |004c: invoke-direct {v4, v5, v6}, Lorg/dexscope/app/Shapes$Circle;.<init>:(D)V // method@0041
+000e3a: 7110 5200 0400                         |004f: invoke-static {v4}, Lorg/dexscope/app/Shapes;.virtual:(Lorg/dexscope/app/Shapes$Base;)D // method@0052
+000e40: 0b04                                   |0052: move-result-wide v4
+000e42: 1216                                   |0053: const/4 v6, #int 1 // #1
+000e44: 1207                                   |0054: const/4 v7, #int 0 // #0
+000e46: 3d01 0400                              |0055: if-lez v1, 0059 // +0004
+000e4a: 1218                                   |0057: const/4 v8, #int 1 // #1
+000e4c: 2802                                   |0058: goto 005a // +0002
+000e4e: 1208                                   |0059: const/4 v8, #int 0 // #0
+000e50: 7110 4c00 0800                         |005a: invoke-static {v8}, Lorg/dexscope/app/Shapes;.either:(Z)Ljava/util/AbstractList; // method@004c
+000e56: 0c08                                   |005d: move-result-object v8
+000e58: 6e10 2000 0800                         |005e: invoke-virtual {v8}, Ljava/util/AbstractList;.size:()I // method@0020
+000e5e: 0a08                                   |0061: move-result v8
+000e60: 8388                                   |0062: int-to-double v8, v8
+000e62: cb84                                   |0063: add-double/2addr v4, v8
+000e64: cb42                                   |0064: add-double/2addr v2, v4
+000e66: 2204 1900                              |0065: new-instance v4, Ljava/lang/StringBuilder; // type@0019
+000e6a: 7010 1600 0400                         |0067: invoke-direct {v4}, Ljava/lang/StringBuilder;.<init>:()V // method@0016
+000e70: 2205 2500                              |006a: new-instance v5, Lorg/dexscope/app/Shapes$Circle; // type@0025
+000e74: 7030 4100 2503                         |006c: invoke-direct {v5, v2, v3}, Lorg/dexscope/app/Shapes$Circle;.<init>:(D)V // method@0041
+000e7a: 7110 5000 0500                         |006f: invoke-static {v5}, Lorg/dexscope/app/Shapes;.sealed:(Lorg/dexscope/app/Shapes$Circle;)Ljava/lang/String; // method@0050
+000e80: 0c05                                   |0072: move-result-object v5
+000e82: 6e20 1c00 5400                         |0073: invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@001c
+000e88: 0c04                                   |0076: move-result-object v4
+000e8a: 1608 0000                              |0077: const-wide/16 v8, #int 0 // #0
+000e8e: 2f05 0208                              |0079: cmpl-double v5, v2, v8
+000e92: 3d05 0300                              |007b: if-lez v5, 007e // +0003
+000e96: 2802                                   |007d: goto 007f // +0002
+000e98: 1206                                   |007e: const/4 v6, #int 0 // #0
+000e9a: 7110 4f00 0600                         |007f: invoke-static {v6}, Lorg/dexscope/app/Shapes;.maybe:(Z)Ljava/util/List; // method@004f
+000ea0: 0c05                                   |0082: move-result-object v5
+000ea2: 6e20 1b00 5400                         |0083: invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder; // method@001b
+000ea8: 0c04                                   |0086: move-result-object v4
+000eaa: 6e10 1d00 0400                         |0087: invoke-virtual {v4}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@001d
+000eb0: 0c04                                   |008a: move-result-object v4
+000eb2: 6e20 3c00 4a00                         |008b: invoke-virtual {v10, v4}, Lorg/dexscope/app/Main;.setTitle:(Ljava/lang/CharSequence;)V // method@003c
+000eb8: 6e10 3900 0a00                         |008e: invoke-virtual {v10}, Lorg/dexscope/app/Main;.getIntent:()Landroid/content/Intent; // method@0039
+000ebe: 0c04                                   |0091: move-result-object v4
+000ec0: 7120 3500 4a00                         |0092: invoke-static {v10, v4}, Lorg/dexscope/app/Gated;.reach:(Landroid/app/Activity;Landroid/content/Intent;)V // method@0035
+000ec6: 0e00                                   |0095: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=10
+        0x0003 line=11
+        0x0007 line=12
+        0x0018 line=13
+        0x0021 line=14
+        0x0033 line=15
+        0x0049 line=16
+        0x0065 line=17
+        0x008e line=18
+        0x0095 line=19
+      locals        :
+        0x0007 - 0x0096 reg=0 name Ljava/lang/String;
+        0x0018 - 0x0096 reg=1 code I
+        0x0049 - 0x0096 reg=2 area D
+        0x0000 - 0x0096 reg=10 this Lorg/dexscope/app/Main;
+        0x0000 - 0x0096 reg=11 state Landroid/os/Bundle;
+
+  source_file_idx   : 70 (Main.java)
+
+Class #7 header:
+class_idx           : 37
+access_flags        : 17 (0x0011)
+superclass_idx      : 36
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 72
+annotations_off     : 7676 (0x001dfc)
+class_data_off      : 7468 (0x001d2c)
+static_fields_size  : 0
+instance_fields_size: 1
+direct_methods_size : 1
+virtual_methods_size: 2
+
+Class #7 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/app/Shapes;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=25 name="Circle"
+
+Class #7            -
+  Class descriptor  : 'Lorg/dexscope/app/Shapes$Circle;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Lorg/dexscope/app/Shapes$Base;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lorg/dexscope/app/Shapes$Circle;)
+      name          : 'radius'
+      type          : 'D'
+      access        : 0x0012 (PRIVATE FINAL)
+  Direct methods    -
+    #0              : (in Lorg/dexscope/app/Shapes$Circle;)
+      name          : '<init>'
+      type          : '(D)V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 65
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 1
+      insns size    : 6 16-bit code units
+000f68:                                        |[000f68] org.dexscope.app.Shapes$Circle.<init>:(D)V
+000f78: 7010 3d00 0000                         |0000: invoke-direct {v0}, Lorg/dexscope/app/Shapes$Base;.<init>:()V // method@003d
+000f7e: 5a01 0000                              |0003: iput-wide v1, v0, Lorg/dexscope/app/Shapes$Circle;.radius:D // field@0000
+000f82: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=66
+        0x0003 line=67
+        0x0005 line=68
+      locals        :
+        0x0000 - 0x0006 reg=0 this Lorg/dexscope/app/Shapes$Circle;
+        0x0000 - 0x0006 reg=1 radius D
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/app/Shapes$Circle;)
+      name          : 'area'
+      type          : '()D'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 66
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 0
+      insns size    : 14 16-bit code units
+000f24:                                        |[000f24] org.dexscope.app.Shapes$Circle.area:()D
+000f34: 1800 182d 4454 fb21 0940               |0000: const-wide v0, #double 3.14159 // #400921fb54442d18
+000f3e: 5342 0000                              |0005: iget-wide v2, v4, Lorg/dexscope/app/Shapes$Circle;.radius:D // field@0000
+000f42: ad02 0200                              |0007: mul-double v2, v2, v0
+000f46: 5340 0000                              |0009: iget-wide v0, v4, Lorg/dexscope/app/Shapes$Circle;.radius:D // field@0000
+000f4a: ad02 0200                              |000b: mul-double v2, v2, v0
+000f4e: 1002                                   |000d: return-wide v2
+      catches       : (none)
+      positions     :
+        0x0000 line=72
+      locals        :
+        0x0000 - 0x000e reg=4 this Lorg/dexscope/app/Shapes$Circle;
+
+    #1              : (in Lorg/dexscope/app/Shapes$Circle;)
+      name          : 'name'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 67
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 0
+      insns size    : 3 16-bit code units
+000f50:                                        |[000f50] org.dexscope.app.Shapes$Circle.name:()Ljava/lang/String;
+000f60: 1a00 6200                              |0000: const-string v0, "circle" // string@0062
+000f64: 1100                                   |0002: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=77
+      locals        :
+        0x0000 - 0x0003 reg=1 this Lorg/dexscope/app/Shapes$Circle;
+
+  source_file_idx   : 72 (Shapes.java)
+
+Class #8 header:
+class_idx           : 38
+access_flags        : 1 (0x0001)
+superclass_idx      : 40
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 72
+annotations_off     : 7692 (0x001e0c)
+class_data_off      : 7488 (0x001d40)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 1
+virtual_methods_size: 2
+
+Class #8 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/EnclosingClass; value=Lorg/dexscope/app/Shapes;
+  VISIBILITY_SYSTEM Ldalvik/annotation/InnerClass; accessFlags=9 name="Cube"
+
+Class #8            -
+  Class descriptor  : 'Lorg/dexscope/app/Shapes$Cube;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Lorg/dexscope/app/Shapes$Square;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/app/Shapes$Cube;)
+      name          : '<init>'
+      type          : '(D)V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      method_idx    : 68
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 3
+      insns size    : 4 16-bit code units
+000fc0:                                        |[000fc0] org.dexscope.app.Shapes$Cube.<init>:(D)V
+000fd0: 7030 4800 1002                         |0000: invoke-direct {v0, v1, v2}, Lorg/dexscope/app/Shapes$Square;.<init>:(D)V // method@0048
+000fd6: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=48
+        0x0003 line=49
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/app/Shapes$Cube;
+        0x0000 - 0x0004 reg=1 side D
+
+  Virtual methods   -
+    #0              : (in Lorg/dexscope/app/Shapes$Cube;)
+      name          : 'area'
+      type          : '()D'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 69
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 1
+      insns size    : 9 16-bit code units
+000f84:                                        |[000f84] org.dexscope.app.Shapes$Cube.area:()D
+000f94: 1900 1840                              |0000: const-wide/high16 v0, #long 4618441417868443648 // #4018
+000f98: 6f10 4900 0400                         |0002: invoke-super {v4}, Lorg/dexscope/app/Shapes$Square;.area:()D // method@0049
+000f9e: 0b02                                   |0005: move-result-wide v2
+000fa0: ad02 0200                              |0006: mul-double v2, v2, v0
+000fa4: 1002                                   |0008: return-wide v2
+      catches       : (none)
+      positions     :
+        0x0000 line=53
+      locals        :
+        0x0000 - 0x0009 reg=4 this Lorg/dexscope/app/Shapes$Cube;
+
+    #1              : (in Lorg/dexscope/app/Shapes$Cube;)
+      name          : 'name'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0001 (PUBLIC)
+      method_idx    : 70
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 0
+      insns size    : 3 16-bit code units
+000fa8:                                        |[000fa8] org.dexscope.app.Shapes$Cube.name:()Ljava/lang/String;
+000fb8: 1a00 6700                              |0000: const-string v0, "cube" // string@0067
+000fbc: 1100                                   |0002: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=58
+      locals        :
+        0x0000 - 0x0003 reg=1 this Lorg/dexscope/app/Shapes$Cube;
+
+  source_file_idx   : 72 (Shapes.java)
+
+Class #9 header:
+class_idx           : 41
+access_flags        : 17 (0x0011)
+superclass_idx      : 22
+interfaces_off      : 0 (0x000000)
+source_file_idx     : 72
+annotations_off     : 7708 (0x001e1c)
+class_data_off      : 7506 (0x001d52)
+static_fields_size  : 0
+instance_fields_size: 0
+direct_methods_size : 8
+virtual_methods_size: 0
+
+Class #9 annotations:
+Annotations on class
+  VISIBILITY_SYSTEM Ldalvik/annotation/MemberClasses; value={ Lorg/dexscope/app/Shapes$Square; Lorg/dexscope/app/Shapes$Circle; Lorg/dexscope/app/Shapes$Base; Lorg/dexscope/app/Shapes$Shape; Lorg/dexscope/app/Shapes$Cube; }
+Annotations on method #76 'either'
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "(Z)" "Ljava/util/AbstractList<" "Ljava/lang/String;" ">;" }
+Annotations on method #79 'maybe'
+  VISIBILITY_SYSTEM Ldalvik/annotation/Signature; value={ "(Z)" "Ljava/util/List<" "Ljava/lang/String;" ">;" }
+
+Class #9            -
+  Class descriptor  : 'Lorg/dexscope/app/Shapes;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lorg/dexscope/app/Shapes;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10002 (PRIVATE CONSTRUCTOR)
+      method_idx    : 75
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+001130:                                        |[001130] org.dexscope.app.Shapes.<init>:()V
+001140: 7010 0c00 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@000c
+001146: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=10
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lorg/dexscope/app/Shapes;
+
+    #1              : (in Lorg/dexscope/app/Shapes;)
+      name          : 'either'
+      type          : '(Z)Ljava/util/AbstractList;'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 76
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 2
+      insns size    : 19 16-bit code units
+0010d4:                                        |[0010d4] org.dexscope.app.Shapes.either:(Z)Ljava/util/AbstractList;
+0010e4: 3802 0800                              |0000: if-eqz v2, 0008 // +0008
+0010e8: 2200 1c00                              |0002: new-instance v0, Ljava/util/ArrayList; // type@001c
+0010ec: 7010 2100 0000                         |0004: invoke-direct {v0}, Ljava/util/ArrayList;.<init>:()V // method@0021
+0010f2: 2806                                   |0007: goto 000d // +0006
+0010f4: 2200 1d00                              |0008: new-instance v0, Ljava/util/LinkedList; // type@001d
+0010f8: 7010 2200 0000                         |000a: invoke-direct {v0}, Ljava/util/LinkedList;.<init>:()V // method@0022
+0010fe: 1a01 a800                              |000d: const-string v1, "x" // string@00a8
+001102: 6e20 1f00 1000                         |000f: invoke-virtual {v0, v1}, Ljava/util/AbstractList;.add:(Ljava/lang/Object;)Z // method@001f
+001108: 1100                                   |0012: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=84
+        0x0002 line=85
+        0x0008 line=87
+        0x000d line=89
+        0x0012 line=90
+      locals        :
+        0x0007 - 0x0008 reg=0 list Ljava/util/AbstractList; Ljava/util/AbstractList<Ljava/lang/String;>;
+        0x000d - 0x0013 reg=0 list Ljava/util/AbstractList; Ljava/util/AbstractList<Ljava/lang/String;>;
+        0x0000 - 0x0013 reg=2 array Z
+
+    #2              : (in Lorg/dexscope/app/Shapes;)
+      name          : 'exact'
+      type          : '(D)D'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 77
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 3
+      insns size    : 10 16-bit code units
+00102c:                                        |[00102c] org.dexscope.app.Shapes.exact:(D)D
+00103c: 2200 2800                              |0000: new-instance v0, Lorg/dexscope/app/Shapes$Square; // type@0028
+001040: 7030 4800 3004                         |0002: invoke-direct {v0, v3, v4}, Lorg/dexscope/app/Shapes$Square;.<init>:(D)V // method@0048
+001046: 6e10 4900 0000                         |0005: invoke-virtual {v0}, Lorg/dexscope/app/Shapes$Square;.area:()D // method@0049
+00104c: 0b01                                   |0008: move-result-wide v1
+00104e: 1001                                   |0009: return-wide v1
+      catches       : (none)
+      positions     :
+        0x0000 line=101
+        0x0005 line=102
+      locals        :
+        0x0005 - 0x000a reg=0 square Lorg/dexscope/app/Shapes$Square;
+        0x0000 - 0x000a reg=3 side D
+
+    #3              : (in Lorg/dexscope/app/Shapes;)
+      name          : 'far'
+      type          : '(D)D'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 78
+      code          -
+      registers     : 7
+      ins           : 2
+      outs          : 3
+      insns size    : 15 16-bit code units
+001050:                                        |[001050] org.dexscope.app.Shapes.far:(D)D
+001060: 2200 2100                              |0000: new-instance v0, Lorg/dexscope/app/Far; // type@0021
+001064: 7030 2f00 5006                         |0002: invoke-direct {v0, v5, v6}, Lorg/dexscope/app/Far;.<init>:(D)V // method@002f
+00106a: 6e10 3e00 0000                         |0005: invoke-virtual {v0}, Lorg/dexscope/app/Shapes$Base;.area:()D // method@003e
+001070: 0b01                                   |0008: move-result-wide v1
+001072: 7110 5200 0000                         |0009: invoke-static {v0}, Lorg/dexscope/app/Shapes;.virtual:(Lorg/dexscope/app/Shapes$Base;)D // method@0052
+001078: 0b03                                   |000c: move-result-wide v3
+00107a: cb31                                   |000d: add-double/2addr v1, v3
+00107c: 1001                                   |000e: return-wide v1
+      catches       : (none)
+      positions     :
+        0x0000 line=122
+        0x0005 line=123
+      locals        :
+        0x0005 - 0x000f reg=0 base Lorg/dexscope/app/Shapes$Base;
+        0x0000 - 0x000f reg=5 side D
+
+    #4              : (in Lorg/dexscope/app/Shapes;)
+      name          : 'maybe'
+      type          : '(Z)Ljava/util/List;'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 79
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 1
+      insns size    : 10 16-bit code units
+00110c:                                        |[00110c] org.dexscope.app.Shapes.maybe:(Z)Ljava/util/List;
+00111c: 3801 0400                              |0000: if-eqz v1, 0004 // +0004
+001120: 1200                                   |0002: const/4 v0, #int 0 // #0
+001122: 2806                                   |0003: goto 0009 // +0006
+001124: 2200 1c00                              |0004: new-instance v0, Ljava/util/ArrayList; // type@001c
+001128: 7010 2100 0000                         |0006: invoke-direct {v0}, Ljava/util/ArrayList;.<init>:()V // method@0021
+00112e: 1100                                   |0009: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=95
+        0x0009 line=96
+      locals        :
+        0x0009 - 0x000a reg=0 list Ljava/util/List; Ljava/util/List<Ljava/lang/String;>;
+        0x0000 - 0x000a reg=1 none Z
+
+    #5              : (in Lorg/dexscope/app/Shapes;)
+      name          : 'sealed'
+      type          : '(Lorg/dexscope/app/Shapes$Circle;)Ljava/lang/String;'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 80
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 1
+      insns size    : 5 16-bit code units
+0010b8:                                        |[0010b8] org.dexscope.app.Shapes.sealed:(Lorg/dexscope/app/Shapes$Circle;)Ljava/lang/String;
+0010c8: 6e10 4300 0100                         |0000: invoke-virtual {v1}, Lorg/dexscope/app/Shapes$Circle;.name:()Ljava/lang/String; // method@0043
+0010ce: 0c00                                   |0003: move-result-object v0
+0010d0: 1100                                   |0004: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=107
+      locals        :
+        0x0000 - 0x0005 reg=1 circle Lorg/dexscope/app/Shapes$Circle;
+
+    #6              : (in Lorg/dexscope/app/Shapes;)
+      name          : 'through'
+      type          : '(Lorg/dexscope/app/Shapes$Shape;)D'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 81
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 1
+      insns size    : 5 16-bit code units
+001080:                                        |[001080] org.dexscope.app.Shapes.through:(Lorg/dexscope/app/Shapes$Shape;)D
+001090: 7210 4700 0200                         |0000: invoke-interface {v2}, Lorg/dexscope/app/Shapes$Shape;.area:()D // method@0047
+001096: 0b00                                   |0003: move-result-wide v0
+001098: 1000                                   |0004: return-wide v0
+      catches       : (none)
+      positions     :
+        0x0000 line=117
+      locals        :
+        0x0000 - 0x0005 reg=2 shape Lorg/dexscope/app/Shapes$Shape;
+
+    #7              : (in Lorg/dexscope/app/Shapes;)
+      name          : 'virtual'
+      type          : '(Lorg/dexscope/app/Shapes$Base;)D'
+      access        : 0x0009 (PUBLIC STATIC)
+      method_idx    : 82
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 1
+      insns size    : 5 16-bit code units
+00109c:                                        |[00109c] org.dexscope.app.Shapes.virtual:(Lorg/dexscope/app/Shapes$Base;)D
+0010ac: 6e10 3e00 0200                         |0000: invoke-virtual {v2}, Lorg/dexscope/app/Shapes$Base;.area:()D // method@003e
+0010b2: 0b00                                   |0003: move-result-wide v0
+0010b4: 1000                                   |0004: return-wide v0
+      catches       : (none)
+      positions     :
+        0x0000 line=112
+      locals        :
+        0x0000 - 0x0005 reg=2 base Lorg/dexscope/app/Shapes$Base;
+
+  Virtual methods   -
+  source_file_idx   : 72 (Shapes.java)
+
