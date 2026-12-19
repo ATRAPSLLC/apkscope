@@ -137,6 +137,33 @@ fn reads_a_plain_archive() {
     assert!(zip.by_name(b"missing").is_none());
 }
 
+/// **Every end record in the search window is listed, last first.** A
+/// comment holding five more records, past the four the notes once kept,
+/// lists six, the last one first; the clean archive lists its one.
+#[test]
+fn every_end_record_is_listed() {
+    let a = two();
+    let clean = parse(&a.bytes);
+    let offsets = |zip: &Zip<'_>| {
+        zip.end_records()
+            .iter()
+            .map(EocdRecord::offset)
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(offsets(&clean), [a.eocd]);
+
+    let mut b = a.bytes.clone();
+    let fake = b[a.eocd..].to_vec();
+    put16(&mut b, a.eocd + 20, (fake.len() * 5) as u16);
+    for _ in 0..5 {
+        b.extend_from_slice(&fake);
+    }
+    let zip = parse(&b);
+    let expected: Vec<usize> = (0..6).rev().map(|k| a.eocd + 22 * k).collect();
+    assert_eq!(offsets(&zip), expected);
+    assert_eq!(zip.last_eocd_signature(), a.eocd + 22 * 5);
+}
+
 #[test]
 fn end_record_notes_and_refusals() {
     let a = two();

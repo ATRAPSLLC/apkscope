@@ -109,9 +109,9 @@ pub struct Zip<'a> {
     eocd: EocdRecord<'a>,
     /// The ZIP64 end record, when the classic one points to it.
     eocd64: Option<Zip64Eocd<'a>>,
-    /// Offset of the last end record signature in the search window: the
-    /// one Android takes.
-    last_signature: usize,
+    /// Every end record in the search window whose fixed fields read, last
+    /// first: the first is the one Android takes.
+    end_records: Vec<EocdRecord<'a>>,
     /// Offset of the central directory.
     cd_offset: usize,
     /// End of the records read.
@@ -170,9 +170,13 @@ impl<'a> Zip<'a> {
     /// [`Error::LimitExceeded`] past `limits.zip_entries` records.
     pub fn parse(data: &'a [u8], limits: &Limits) -> Result<Self> {
         let mut notes = Notes::new(limits);
-        let (eocd, extra_eocds, last_signature) = Self::find_eocd(data)?;
+        let (eocd, end_records) = Self::find_eocd(data)?;
         let eocd_at = eocd.offset();
-        for other in extra_eocds.into_iter().flatten() {
+        for other in end_records
+            .iter()
+            .map(EocdRecord::offset)
+            .filter(|&other| other != eocd_at)
+        {
             notes.add(NoteKind::ExtraEocd, other, eocd_at as u64, other as u64);
         }
         let end = eocd_at
@@ -285,7 +289,7 @@ impl<'a> Zip<'a> {
             data: Blob(data),
             eocd,
             eocd64,
-            last_signature,
+            end_records,
             cd_offset: cd_start,
             cd_end: pos,
             index,
@@ -298,16 +302,14 @@ impl<'a> Zip<'a> {
     }
 
     /// Finds the end record: the last signature in the search window whose
-    /// record fits the data. Returns it, the offsets of up to four other
-    /// signatures in the window, and the offset of the last signature of all
-    /// (the one Android takes even when it does not fit).
-    fn find_eocd(data: &'a [u8]) -> Result<(EocdRecord<'a>, [Option<usize>; 4], usize)> {
+    /// record fits the data. Returns it and every record in the window whose
+    /// fixed fields read, last first (the first is the one Android takes even
+    /// when it does not fit). The window bounds them.
+    fn find_eocd(data: &'a [u8]) -> Result<(EocdRecord<'a>, Vec<EocdRecord<'a>>)> {
         let start = data.len().saturating_sub(EOCD_SEARCH);
         let last = data.len().saturating_sub(EocdRecord::SIZE);
         let mut found: Option<EocdRecord<'a>> = None;
-        let mut others = [None; 4];
-        let mut other_count = 0_usize;
-        let mut last_signature = None;
+        let mut end_records = Vec::new();
         let mut i = last;
         loop {
             if i < start {
@@ -316,16 +318,13 @@ impl<'a> Zip<'a> {
             if u32_at(data, i) == Some(EOCD_SIGNATURE)
                 && let Ok(record) = EocdRecord::parse(data, i)
             {
-                last_signature.get_or_insert(i);
+                end_records.push(record);
                 let fits = i
                     .saturating_add(EocdRecord::SIZE)
                     .saturating_add(usize::from(record.comment_len()))
                     <= data.len();
                 if found.is_none() && fits {
                     found = Some(record);
-                } else if let Some(slot) = others.get_mut(other_count) {
-                    *slot = Some(i);
-                    other_count = other_count.saturating_add(1);
                 }
             }
             match i.checked_sub(1) {
@@ -333,12 +332,9 @@ impl<'a> Zip<'a> {
                 None => break,
             }
         }
-        let last_signature = last_signature.unwrap_or(0);
-        found
-            .map(|f| (f, others, last_signature))
-            .ok_or(Error::NotFound {
-                what: "zip end of central directory",
-            })
+        found.map(|f| (f, end_records)).ok_or(Error::NotFound {
+            what: "zip end of central directory",
+        })
     }
 
     /// Sorts the name index and ranks duplicate names, noting each duplicate.
@@ -555,7 +551,14 @@ impl<'a> Zip<'a> {
     /// Returns the offset of the last end record signature: the one Android
     /// takes, which may differ from [`Zip::eocd`] when it does not fit.
     pub fn last_eocd_signature(&self) -> usize {
-        self.last_signature
+        self.end_records.first().map_or(0, EocdRecord::offset)
+    }
+
+    /// Returns every end record in the search window whose fixed fields
+    /// read, last first: the one Android takes, the one used
+    /// ([`Zip::eocd`]) and any others a writer or a tamperer left.
+    pub fn end_records(&self) -> &[EocdRecord<'a>] {
+        &self.end_records
     }
 
     /// Returns the ZIP64 end record, when the archive uses one.
