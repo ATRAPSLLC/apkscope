@@ -7,6 +7,9 @@
 //! | APKM (APKMirror) | `info.json` | the `.apk` entries at the root |
 //! | XAPK (APKPure) | `manifest.json` | the `.apk` entries at the root, and `Android/obb/` expansions |
 //!
+//! A member's v4 signature is the `.idsig` entry beside it
+//! ([`Bundle::v4_signature`]), read by [`V4Signature`](crate::sign::v4::V4Signature).
+//!
 //! [`Bundle::parse`] tells the kind by its index (in that order) and lists
 //! the members; the index is read by [`Toc`], [`ApkmInfo`] and
 //! [`XapkManifest`] from its bytes, which the caller reads from the
@@ -25,6 +28,7 @@
 use core::iter::FusedIterator;
 
 use crate::{
+    apk::{DexEntries, NativeLibs},
     error::Result,
     json::{JsonStr, JsonValue},
     limits::Limits,
@@ -40,6 +44,15 @@ pub const APKM_INFO: &str = "info.json";
 pub const XAPK_MANIFEST: &str = "manifest.json";
 /// The configuration of an AAB.
 pub const BUNDLE_CONFIG: &str = "BundleConfig.pb";
+/// The baseline profile an AAB carries in its metadata, which bundletool
+/// packs into the base APK at [`BASELINE_ENTRY`](crate::profile::BASELINE_ENTRY).
+pub const BUNDLE_BASELINE: &str = "BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof";
+/// The metadata of that profile, packed at
+/// [`BASELINE_METADATA_ENTRY`](crate::profile::BASELINE_METADATA_ENTRY).
+pub const BUNDLE_BASELINE_METADATA: &str =
+    "BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm";
+/// The name of the base module.
+pub const BASE_MODULE: &[u8] = b"base";
 
 /// The kind of an archive of APKs.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -107,6 +120,18 @@ impl<'z, 'a> Bundle<'z, 'a> {
         let root_only = self.kind != BundleKind::Apks;
         self.zip.entries().filter(move |e| {
             e.name().ends_with(b".apk") && !(root_only && e.name().contains(&b'/'))
+        })
+    }
+
+    /// Returns the APK Signature Scheme v4 file beside `member`: the entry
+    /// named as it is with `.idsig` added, which an incremental install
+    /// (`adb install-multiple --incremental`) reads beside each APK.
+    pub fn v4_signature(&self, member: &Entry<'a>) -> Option<Entry<'a>> {
+        let name = member.name();
+        self.zip.entries().find(|e| {
+            e.name()
+                .strip_prefix(name)
+                .is_some_and(|rest| rest == b".idsig")
         })
     }
 
@@ -478,6 +503,22 @@ impl<'z, 'a> Aab<'z, 'a> {
         self.zip.by_name(BUNDLE_CONFIG.as_bytes())
     }
 
+    /// Returns the baseline profile entry ([`BUNDLE_BASELINE`]), if any.
+    pub fn baseline_profile_entry(&self) -> Option<Entry<'a>> {
+        self.zip.by_name(BUNDLE_BASELINE.as_bytes())
+    }
+
+    /// Returns the baseline profile metadata entry
+    /// ([`BUNDLE_BASELINE_METADATA`]), if any.
+    pub fn baseline_metadata_entry(&self) -> Option<Entry<'a>> {
+        self.zip.by_name(BUNDLE_BASELINE_METADATA.as_bytes())
+    }
+
+    /// Returns the base module ([`BASE_MODULE`]), if the bundle has one.
+    pub fn base(&self) -> Option<Module<'z, 'a>> {
+        self.modules().find(Module::is_base)
+    }
+
     /// Returns the modules, in the order of their manifests in the central
     /// directory.
     pub fn modules(&self) -> Modules<'z, 'a> {
@@ -548,14 +589,40 @@ impl<'z, 'a> Module<'z, 'a> {
         self.manifest
     }
 
-    /// Returns the entry of `path` inside the module.
-    fn entry(&self, path: &[u8]) -> Option<Entry<'a>> {
-        self.zip.entries().find(|e| {
-            e.name()
-                .strip_prefix(self.name)
-                .and_then(|r| r.strip_prefix(b"/"))
-                .is_some_and(|r| r == path)
-        })
+    /// Returns whether the module is the base module ([`BASE_MODULE`]).
+    pub fn is_base(&self) -> bool {
+        self.name == BASE_MODULE
+    }
+
+    /// Returns the module's directory with its slash (`base/`).
+    pub fn root(&self) -> &'a [u8] {
+        let name: &'a [u8] = self.manifest.name();
+        name.get(..self.name.len().saturating_add(1))
+            .unwrap_or(self.name)
+    }
+
+    /// Returns the zip.
+    pub fn zip(&self) -> &'z Zip<'a> {
+        self.zip
+    }
+
+    /// Returns the entry of `path` inside the module (the first of its
+    /// name).
+    pub fn entry(&self, path: &[u8]) -> Option<Entry<'a>> {
+        self.zip.by_name(&[self.root(), path].concat())
+    }
+
+    /// Returns the DEX entries in the order ART loads them, as bundletool
+    /// names them in the APK: `dex/classes.dex`, `dex/classes2.dex`, ... up
+    /// to the first missing name.
+    pub fn dex_entries(&self) -> DexEntries<'z, 'a> {
+        DexEntries::new(self.zip, self.root(), b"dex/")
+    }
+
+    /// Returns the native libraries: entries `lib/<abi>/<name>.so` in the
+    /// module with no further directory.
+    pub fn native_libraries(&self) -> NativeLibs<'z, 'a> {
+        NativeLibs::new(self.zip, self.root())
     }
 
     /// Returns the resource table entry (`resources.pb`).

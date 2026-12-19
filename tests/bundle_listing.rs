@@ -18,6 +18,7 @@ use std::{collections::BTreeSet, path::PathBuf};
 use apkscope::{
     Limits, Zip,
     bundle::{Aab, ApkRole, ApkmInfo, Bundle, BundleKind, Toc, XapkManifest},
+    sign::{digest::fs_verity_root, v4::V4Signature},
 };
 
 fn dir() -> PathBuf {
@@ -159,6 +160,42 @@ fn xapk_and_apkm_indexes() {
             names(b.expansions()),
             field(&want, "expansion").into_iter().collect(),
             "{name}"
+        );
+        // The v4 signatures beside the members: the base APK's, whose root
+        // hash is the fs-verity tree of the member as it is stored.
+        let signed: BTreeSet<String> = b
+            .members()
+            .filter_map(|m| b.v4_signature(&m))
+            .map(|e| String::from_utf8(e.name().to_vec()).unwrap())
+            .collect();
+        assert_eq!(
+            signed,
+            field(&want, "signature").into_iter().collect(),
+            "{name}"
+        );
+        for member in b.members() {
+            let Some(idsig) = b.v4_signature(&member) else {
+                continue;
+            };
+            let (mut s1, mut s2) = (Vec::new(), Vec::new());
+            let apk = zip
+                .read(&member, &mut s1, &Limits::NONE)
+                .unwrap()
+                .data
+                .to_vec();
+            let sig = zip
+                .read(&idsig, &mut s2, &Limits::NONE)
+                .unwrap()
+                .data
+                .to_vec();
+            let v4 = V4Signature::parse(&sig).unwrap();
+            let h = v4.hashing_info().unwrap().unwrap();
+            assert_eq!(h.root_hash, fs_verity_root(&apk, h.salt).unwrap(), "{name}");
+        }
+        // apksigner verified the pair the XAPK holds.
+        assert!(
+            lines("app.xapk.v4.txt")
+                .contains(&"Verified using v4 scheme (APK Signature Scheme v4): true".to_owned())
         );
         let mut scratch = Vec::new();
         let index = zip

@@ -33,7 +33,8 @@
 //!   every input a verifier needs is handed out.
 //! - **Bundles** ([`bundle`]): APK sets (`toc.pb`), APKM and XAPK archives
 //!   with their member APKs and index fields, and Android App Bundles with
-//!   their modules; [`wire`] reads the protobuf messages they hold.
+//!   their modules; [`wire`] reads the protobuf messages they hold, and
+//!   [`package`] reads a module as the APK bundletool builds from it.
 //! - **Kotlin metadata** ([`kotlin`]): the `kotlin.Metadata` annotation, its
 //!   payload decoded and its class, function and property names resolved
 //!   as the Kotlin compiler's reader resolves them.
@@ -103,6 +104,7 @@ pub mod layout;
 pub mod limits;
 pub mod manifest;
 pub mod note;
+pub mod package;
 pub mod platform;
 pub mod profile;
 pub mod proto;
@@ -132,6 +134,7 @@ pub use error::{Error, Result};
 pub use limits::Limits;
 pub use manifest::Manifest;
 pub use note::{Note, NoteGroup, NoteKind, Notes};
+pub use package::Package;
 pub use platform::Platform;
 pub use sign::Signing;
 pub use table::{FixedView, Table, TableIter};

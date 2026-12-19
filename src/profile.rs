@@ -40,6 +40,11 @@ use crate::{
 pub const MAGIC: [u8; 4] = *b"pro\0";
 /// The `.dm` entry holding the profile.
 pub const DM_ENTRY: &str = "primary.prof";
+/// The entry of an APK that holds its baseline profile, where the Android
+/// Gradle plugin packs it and the platform's installer looks for it.
+pub const BASELINE_ENTRY: &str = "assets/dexopt/baseline.prof";
+/// The entry of an APK that holds its baseline profile's metadata.
+pub const BASELINE_METADATA_ENTRY: &str = "assets/dexopt/baseline.profm";
 /// Method flag: hot.
 pub const FLAG_HOT: u16 = 1;
 /// Method flag: run at startup.
