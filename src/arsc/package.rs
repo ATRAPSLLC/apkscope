@@ -23,7 +23,7 @@ use crate::{
             ChunkHeader, STRING_POOL, TABLE_LIBRARY, TABLE_OVERLAYABLE, TABLE_OVERLAYABLE_POLICY,
             TABLE_STAGED_ALIAS, TABLE_TYPE, TABLE_TYPE_SPEC,
         },
-        pool::StringPool,
+        pool::{PoolStr, StringPool},
         value::ResId,
     },
 };
@@ -242,6 +242,16 @@ impl<'a> Package<'a> {
     /// Returns the entry names' pool, found where `keyStrings` points.
     pub fn key_strings(&self) -> Option<&StringPool<'a>> {
         self.key_pool.as_ref()
+    }
+
+    /// Returns the name of type `id` (`layout`, `raw`): the type pool's
+    /// string at `id - 1`, after the ids a shared library's table is offset
+    /// by (`typeIdOffset`).
+    pub fn type_name(&self, id: u8) -> Option<PoolStr<'a>> {
+        let index = u32::from(id)
+            .checked_sub(1)?
+            .checked_sub(self.type_id_offset())?;
+        self.type_pool.as_ref()?.lookup(index).ok()
     }
 
     /// Returns the walk over the package's chunks, after its header.

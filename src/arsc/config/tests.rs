@@ -317,3 +317,43 @@ fn best_match_by_density_locale_and_version() {
         Some(&Config::default().with_orientation(ORIENTATION_LAND))
     ));
 }
+
+/// **aapt2 reads a protobuf table's locale its own way.** One subtag is the
+/// language; of two, the second is a region, a script or a variant by its
+/// length; of three, script or region then region or variant; of four,
+/// all. Regions are uppercased, scripts capitalised, nothing computed; a
+/// subtag of no length aapt2 knows is refused.
+#[test]
+fn bcp47_tags_read_as_aapt2_reads_them() {
+    let d = Config::default();
+    let tag = |t: &str| d.with_bcp47_tag(t).map(|c| bcp47(&c));
+    assert_eq!(tag("fr").as_deref(), Some("fr"));
+    assert_eq!(tag("EN-us").as_deref(), Some("en-US"));
+    assert_eq!(tag("es-419").as_deref(), Some("es-419"));
+    assert_eq!(tag("sr-latn").as_deref(), Some("sr-Latn"));
+    assert_eq!(tag("de-1996").as_deref(), Some("de-1996"));
+    assert_eq!(tag("de-POSIX").as_deref(), Some("de-posix"));
+    assert_eq!(tag("sr-Latn-RS").as_deref(), Some("sr-Latn-RS"));
+    assert_eq!(tag("de-DE-1901").as_deref(), Some("de-DE-1901"));
+    assert_eq!(tag("de-Latn-DE-1901").as_deref(), Some("de-Latn-DE-1901"));
+    assert_eq!(tag("fil").map(|_| ()), Some(()));
+    assert_eq!(
+        d.with_bcp47_tag("fil").unwrap().unpacked_language(),
+        (*b"fil", 3)
+    );
+    let us = d.with_bcp47_tag("en-US").unwrap();
+    assert_eq!(
+        (us.locale_script(), us.locale_script_was_computed()),
+        ([0; 4], false)
+    );
+    assert_eq!(tag("en-abcdefghi"), None);
+    assert_eq!(tag("en-a"), None);
+    assert_eq!(tag("en-abcde-US"), None);
+    assert_eq!(tag("a-b-c-d-e"), None);
+    // Replacing an existing locale clears script, variant and numbering system.
+    let prior = d.with_bcp47_tag("de-Latn-DE-1901").unwrap();
+    let replaced = prior.with_bcp47_tag("fr").unwrap();
+    assert_eq!(bcp47(&replaced), "fr");
+    assert_eq!(replaced.locale_script(), [0; 4]);
+    assert_eq!(replaced.locale_variant(), [0; 8]);
+}
