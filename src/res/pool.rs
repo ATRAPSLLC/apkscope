@@ -27,7 +27,7 @@ use crate::{
     note::{NoteKind, Notes},
     platform::Platform,
     reader::{u8_at, u16_at, u32_at},
-    res::chunk::ChunkHeader,
+    res::chunk::{ChunkHeader, STRING_POOL},
 };
 
 /// Pool flag: the strings are sorted (`SORTED_FLAG`).
@@ -241,6 +241,30 @@ impl StringFault {
         }
     }
 }
+
+/// One span of a style a written pool holds ([`StringPool::write`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct StyleSpan {
+    /// The pool index of the tag name.
+    pub name: u32,
+    /// The first UTF-16 unit covered.
+    pub first_char: u32,
+    /// The last UTF-16 unit covered.
+    pub last_char: u32,
+}
+
+/// The encoding a written pool holds its strings in ([`StringPool::write`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Encoding {
+    /// UTF-8 ([`UTF8_FLAG`]), as aapt2 writes resource tables and XML
+    /// resources.
+    Utf8,
+    /// UTF-16, as aapt2 writes a manifest.
+    Utf16,
+}
+
+/// The size of a pool header (`ResStringPool_header`).
+const POOL_HEADER_SIZE: u16 = 28;
 
 /// A string pool. A view over the pool's bytes that reads strings on demand.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -456,6 +480,106 @@ impl<'a> StringPool<'a> {
             faults,
             string_bytes: limits.string_bytes,
         })
+    }
+
+    /// Writes a pool chunk holding `strings`, in order, to `out`, as aapt2
+    /// lays one out (`StringPool::Flatten`): each string prefixed by its
+    /// length, in UTF-16 its units, in UTF-8 its UTF-16 units then its bytes
+    /// (a length past 15 or 7 bits in two units), the bytes in modified UTF-8
+    /// (a character past the Basic Multilingual Plane as its two surrogates),
+    /// and a NUL. `styles[i]` holds the spans of `strings[i]`: the styled
+    /// strings come first, each style its spans and an end marker, the style
+    /// table closed by a whole span of `0xffffffff`. The chunk is padded to
+    /// 4 bytes.
+    ///
+    /// # Errors
+    ///
+    /// [`Error::LimitExceeded`] for a string longer than its encoding can
+    /// state (0x7fff units in UTF-8, 0x7fff_ffff in UTF-16), more styles than
+    /// strings, or a pool past 4 GiB.
+    pub fn write(
+        strings: &[impl AsRef<str>],
+        styles: &[Vec<StyleSpan>],
+        encoding: Encoding,
+        out: &mut Vec<u8>,
+    ) -> Result<()> {
+        let too_large = |limit: u64| Error::LimitExceeded {
+            what: "string pool size",
+            limit,
+        };
+        if styles.len() > strings.len() {
+            return Err(too_large(strings.len() as u64));
+        }
+        let mut offsets = Vec::with_capacity(strings.len());
+        let mut data = Vec::new();
+        for s in strings {
+            offsets.push(u32::try_from(data.len()).map_err(|_| too_large(u64::from(u32::MAX)))?);
+            let s = s.as_ref();
+            let units = s.encode_utf16().count();
+            match encoding {
+                Encoding::Utf16 => {
+                    encode_length16(units, &mut data).ok_or(too_large(0x7fff_ffff))?;
+                    data.extend(s.encode_utf16().flat_map(u16::to_le_bytes));
+                    data.extend_from_slice(&[0, 0]);
+                }
+                Encoding::Utf8 => {
+                    let modified = modified_utf8(s);
+                    encode_length8(units, &mut data).ok_or(too_large(0x7fff))?;
+                    encode_length8(modified.len(), &mut data).ok_or(too_large(0x7fff))?;
+                    data.extend_from_slice(&modified);
+                    data.push(0);
+                }
+            }
+        }
+        while data.len() % 4 != 0 {
+            data.push(0);
+        }
+        let mut style_offsets = Vec::with_capacity(styles.len());
+        let mut style_data = Vec::new();
+        for spans in styles {
+            style_offsets
+                .push(u32::try_from(style_data.len()).map_err(|_| too_large(u64::from(u32::MAX)))?);
+            for span in spans {
+                for word in [span.name, span.first_char, span.last_char] {
+                    style_data.extend_from_slice(&word.to_le_bytes());
+                }
+            }
+            style_data.extend_from_slice(&SPAN_END.to_le_bytes());
+        }
+        if !styles.is_empty() {
+            style_data.extend_from_slice(&[0xff; 8]);
+        }
+        let count = u32::try_from(strings.len()).map_err(|_| too_large(u64::from(u32::MAX)))?;
+        let style_count =
+            u32::try_from(styles.len()).map_err(|_| too_large(u64::from(u32::MAX)))?;
+        let strings_start = count
+            .checked_add(style_count)
+            .and_then(|n| n.checked_mul(4))
+            .and_then(|o| o.checked_add(u32::from(POOL_HEADER_SIZE)))
+            .ok_or(too_large(u64::from(u32::MAX)))?;
+        let styles_start = u32::try_from(data.len())
+            .ok()
+            .and_then(|d| d.checked_add(strings_start))
+            .ok_or(too_large(u64::from(u32::MAX)))?;
+        let size = u32::try_from(style_data.len())
+            .ok()
+            .and_then(|d| d.checked_add(styles_start))
+            .ok_or(too_large(u64::from(u32::MAX)))?;
+        let flags = match encoding {
+            Encoding::Utf8 => UTF8_FLAG,
+            Encoding::Utf16 => 0,
+        };
+        let styles_at = if styles.is_empty() { 0 } else { styles_start };
+        out.extend_from_slice(&STRING_POOL.to_le_bytes());
+        out.extend_from_slice(&POOL_HEADER_SIZE.to_le_bytes());
+        for word in [size, count, style_count, flags, strings_start, styles_at] {
+            out.extend_from_slice(&word.to_le_bytes());
+        }
+        out.extend(offsets.iter().flat_map(|o| o.to_le_bytes()));
+        out.extend(style_offsets.iter().flat_map(|o| o.to_le_bytes()));
+        out.extend_from_slice(&data);
+        out.extend_from_slice(&style_data);
+        Ok(())
     }
 
     /// Returns an empty pool, as Android reads a document without one.
@@ -964,6 +1088,52 @@ impl<'a> Iterator for Spans<'a> {
 }
 
 impl FusedIterator for Spans<'_> {}
+
+/// Writes the UTF-16 length `units` of a pool string (`EncodeLength<char16_t>`):
+/// one unit, or two with the high bit set past 0x7fff. `None` past 0x7fff_ffff.
+fn encode_length16(units: usize, out: &mut Vec<u8>) -> Option<()> {
+    let units = u32::try_from(units).ok().filter(|&u| u <= 0x7fff_ffff)?;
+    if units > 0x7fff {
+        out.extend_from_slice(&(0x8000 | (units >> 16) as u16).to_le_bytes());
+    }
+    out.extend_from_slice(&(units as u16).to_le_bytes());
+    Some(())
+}
+
+/// Writes a UTF-8 pool string's length `len` (`EncodeLength<char>`): one
+/// byte, or two with the high bit set past 0x7f. `None` past 0x7fff.
+fn encode_length8(len: usize, out: &mut Vec<u8>) -> Option<()> {
+    let len = u16::try_from(len).ok().filter(|&l| l <= 0x7fff)?;
+    if len > 0x7f {
+        out.push(0x80 | (len >> 8) as u8);
+    }
+    out.push(len as u8);
+    Some(())
+}
+
+/// Returns `s` in modified UTF-8 (`util::Utf8ToModifiedUtf8`): a character
+/// past the Basic Multilingual Plane as its two surrogates, each in three
+/// bytes.
+fn modified_utf8(s: &str) -> Vec<u8> {
+    let mut out = Vec::with_capacity(s.len());
+    for c in s.chars() {
+        if u32::from(c) > 0xffff {
+            let mut units = [0; 2];
+            for unit in c.encode_utf16(&mut units).iter() {
+                let u = u32::from(*unit);
+                out.extend_from_slice(&[
+                    0xe0 | (u >> 12) as u8,
+                    0x80 | ((u >> 6) & 0x3f) as u8,
+                    0x80 | (u & 0x3f) as u8,
+                ]);
+            }
+        } else {
+            let mut bytes = [0; 4];
+            out.extend_from_slice(c.encode_utf8(&mut bytes).as_bytes());
+        }
+    }
+    out
+}
 
 #[cfg(test)]
 mod tests;
