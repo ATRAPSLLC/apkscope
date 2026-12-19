@@ -2,4 +2,7 @@
 <resources>
     <string name="title">Layout title</string>
     <string name="hint">Your name</string>
+    <string name="user">User</string>
+    <string name="password">Password</string>
+    <string name="remember">Remember me</string>
 </resources>

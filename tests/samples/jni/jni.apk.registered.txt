@@ -1,0 +1,6 @@
+arm64-v8a org/dexscope/jni/Registered sum (II)I 0x0000000000000520
+arm64-v8a org/dexscope/jni/Registered sum (JJ)J 0x0000000000000528
+arm64-v8a org/dexscope/jni/Registered name ()Ljava/lang/String; 0x0000000000000530
+armeabi-v7a org/dexscope/jni/Registered sum (II)I 0x00000340
+armeabi-v7a org/dexscope/jni/Registered sum (JJ)J 0x00000344
+armeabi-v7a org/dexscope/jni/Registered name ()Ljava/lang/String; 0x00000350

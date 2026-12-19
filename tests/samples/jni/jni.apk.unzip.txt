@@ -1,0 +1,253 @@
+Archive:  jni.apk
+There is no zipfile comment.
+
+End-of-central-directory record:
+-------------------------------
+
+  Zip archive file size:                    172579 (000000000002A223h)
+  Actual end-cent-dir record offset:        172557 (000000000002A20Dh)
+  Expected end-cent-dir record offset:      172557 (000000000002A20Dh)
+  (based on the length of the central directory and its expected offset)
+
+  This zipfile constitutes the sole disk of a single-part archive; its
+  central directory contains 8 entries.
+  The central directory is 525 (000000000000020Dh) bytes long,
+  and its (expected) offset in bytes from the beginning of the zipfile
+  is 172032 (000000000002A000h).
+
+
+Central directory entry #1:
+---------------------------
+
+  AndroidManifest.xml
+
+  offset of local header from start of archive:   0
+                                                  (0000000000000000h) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   0.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   0.0
+  compression method:                             deflated
+  compression sub-type (deflation):               normal
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          1980 Jan 1 00:00:00
+  32-bit CRC value (hex):                         9e7903bf
+  compressed size:                                484 bytes
+  uncompressed size:                              1224 bytes
+  length of filename:                             19 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #2:
+---------------------------
+
+  resources.arsc
+
+  offset of local header from start of archive:   533
+                                                  (0000000000000215h) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   0.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   0.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          1980 Jan 1 00:00:00
+  32-bit CRC value (hex):                         1336500b
+  compressed size:                                40 bytes
+  uncompressed size:                              40 bytes
+  length of filename:                             14 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #3:
+---------------------------
+
+  There are an extra 7 bytes preceding this file.
+
+  classes.dex
+
+  offset of local header from start of archive:   624
+                                                  (0000000000000270h) bytes
+  file system or operating system of origin:      Unix
+  version of encoding software:                   3.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             deflated
+  compression sub-type (deflation):               normal
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2020 Jan 2 03:04:06
+  32-bit CRC value (hex):                         11341a22
+  compressed size:                                975 bytes
+  uncompressed size:                              1784 bytes
+  length of filename:                             11 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  Unix file attributes (100644 octal):            -rw-r--r--
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #4:
+---------------------------
+
+  lib/arm64-v8a/libnative.so
+
+  offset of local header from start of archive:   1640
+                                                  (0000000000000668h) bytes
+  file system or operating system of origin:      Unix
+  version of encoding software:                   3.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   1.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2020 Jan 2 03:04:06
+  32-bit CRC value (hex):                         22601e80
+  compressed size:                                66808 bytes
+  uncompressed size:                              66808 bytes
+  length of filename:                             26 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  Unix file attributes (100755 octal):            -rwxr-xr-x
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #5:
+---------------------------
+
+  There are an extra 14688 bytes preceding this file.
+
+  lib/armeabi-v7a/libnative.so
+
+  offset of local header from start of archive:   83192
+                                                  (00000000000144F8h) bytes
+  file system or operating system of origin:      Unix
+  version of encoding software:                   3.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   1.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2020 Jan 2 03:04:06
+  32-bit CRC value (hex):                         ef6a3b56
+  compressed size:                                66352 bytes
+  uncompressed size:                              66352 bytes
+  length of filename:                             28 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  Unix file attributes (100755 octal):            -rwxr-xr-x
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #6:
+---------------------------
+
+  There are an extra 15054 bytes preceding this file.
+
+  META-INF/FIXTURE.SF
+
+  offset of local header from start of archive:   164656
+                                                  (0000000000028330h) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             deflated
+  compression sub-type (deflation):               normal
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2020 Jan 2 03:04:06
+  32-bit CRC value (hex):                         9ef79103
+  compressed size:                                404 bytes
+  uncompressed size:                              610 bytes
+  length of filename:                             19 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #7:
+---------------------------
+
+  META-INF/FIXTURE.RSA
+
+  offset of local header from start of archive:   165109
+                                                  (00000000000284F5h) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             deflated
+  compression sub-type (deflation):               normal
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2020 Jan 2 03:04:06
+  32-bit CRC value (hex):                         22daf2a1
+  compressed size:                                1046 bytes
+  uncompressed size:                              1133 bytes
+  length of filename:                             20 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #8:
+---------------------------
+
+  META-INF/MANIFEST.MF
+
+  offset of local header from start of archive:   166205
+                                                  (000000000002893Dh) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             deflated
+  compression sub-type (deflation):               normal
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2020 Jan 2 03:04:06
+  32-bit CRC value (hex):                         1e303133
+  compressed size:                                320 bytes
+  uncompressed size:                              483 bytes
+  length of filename:                             20 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+

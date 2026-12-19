@@ -46,8 +46,31 @@ fun describe(c: Color): String = when (c) {
     Color.GREEN -> "green"
 }
 
+/**
+ * Parameters only their null checks name: a release build keeps no debug info
+ * naming them, and the compiler passes each non-null reference parameter's
+ * name to `Intrinsics.checkNotNullParameter`. `count`, an `Int`, is checked by
+ * nothing and stays unnamed.
+ */
+fun joined(first: String, rest: List<String>, count: Int): String =
+    first + rest.joinToString() + count
+
+/**
+ * Platform results a non-null Kotlin type holds: the compiler checks each with
+ * `Intrinsics.checkNotNullExpressionValue`, the platform's types being unknown
+ * to it. The framework states that `Integer.toString` never returns null and
+ * that `Character.getName` may.
+ */
+fun spelled(n: Int): String {
+    val digits: String = Integer.toString(n)
+    val name: String = Character.getName(n)
+    return digits + name
+}
+
 fun main() {
     val add = { x: Int -> x + topLevel }
     println(Greeter.create().greet() + add(1) + listOf(1, 2).second() + describe(Color.RED) + Point(1, 2))
     Registry.register("a")
+    println(joined("a", listOf("b"), 1))
+    println(spelled(65))
 }

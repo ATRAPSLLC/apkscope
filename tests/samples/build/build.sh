@@ -31,12 +31,13 @@ list_apk() {
     )
 }
 
-# Records the dexdump listing of a DEX file, beside it.
+# Records the dexdump listing of a DEX file, beside it, annotations included,
+# as stage_dex lists its files.
 list_dex() {
     (
         cd "$(dirname "$1")"
         f=$(basename "$1")
-        dexdump -f -h -d "$f" >"$f.dexdump.txt" 2>&1
+        dexdump -a -d -f -h "$f" >"$f.dexdump.txt" 2>&1
     )
 }
 
@@ -119,16 +120,23 @@ stage_dex() {
     echo "dex: $(ls "$out"/*.dex | wc -l) files"
 }
 
-# The 041 container. D8 splits a program into several DEX files only past
+# The 041 containers. D8 splits a program into several DEX files only past
 # 65,536 method references, so the input is generated: 66 classes of 1,000
 # native methods (no code items; names shared across classes, so the file
 # stays small). D8's container experiment packs the files into one 041
 # container; built again without it, the same input gives the separate files
 # the container is compared with. dexdump lists each container entry's header.
+#
+# `calls.dex` is the same program with code calling across the entries:
+# `Head` and `Tail`, which D8 places in the first entry, call `Big65.back`,
+# in the second, which calls `Head.base` back; `Big65` returns the string
+# `Tail.name` returns, and one of its own. dexdump lists its entries'
+# headers, and every method with code with its disassembly.
 stage_container() {
     t=$(scratch container)
     out=/samples/container
-    mkdir -p "$out" "$t/src/gen" "$t/classes" "$t/one" "$t/split"
+    mkdir -p "$out" "$t/src/gen" "$t/classes" "$t/one" "$t/split" \
+        "$t/calls/src/gen" "$t/calls/classes" "$t/calls/one"
     i=0
     while [ $i -lt 66 ]; do
         {
@@ -155,11 +163,50 @@ stage_container() {
     cp "$t/split/classes.dex" "$out/split1.dex"
     cp "$t/split/classes2.dex" "$out/split2.dex"
     ls "$t/one" "$t/split"
+    # The calling program: the same classes, `Big65` with a method of code.
+    cp "$t"/src/gen/*.java "$t/calls/src/gen/"
+    sed -i 's|^}$|    public static int back(int x) { return Head.base() + x; }\n    public static String same() { return "tail"; }\n    public static String own() { return "back"; }\n}|' \
+        "$t/calls/src/gen/Big65.java"
+    cat >"$t/calls/src/gen/Head.java" <<'JAVA'
+package gen;
+public class Head {
+    public static int start(int x) {
+        return Tail.twice(Big65.back(x)) + 1;
+    }
+    public static int base() {
+        return 7;
+    }
+}
+JAVA
+    cat >"$t/calls/src/gen/Tail.java" <<'JAVA'
+package gen;
+public class Tail {
+    public static int twice(int x) {
+        return x * 2 + Head.base();
+    }
+    public String name() {
+        return "tail";
+    }
+}
+JAVA
+    javac --release 11 -nowarn -d "$t/calls/classes" "$t"/calls/src/gen/*.java
+    classes=$(find "$t/calls/classes" -name '*.class' | sort)
+    java -Dcom.android.tools.r8.dexContainerExperiment=true \
+        -cp /opt/sdk/build-tools/37.0/lib/d8.jar com.android.tools.r8.D8 \
+        --release --min-api 35 --lib "$lib" --output "$t/calls/one" $classes 2>&1 | grep -v 'Forcing container' || true
+    cp "$t/calls/one/classes.dex" "$out/calls.dex"
     # The file header of each entry only (the class listing runs to 12 MB).
-    (cd "$out" && dexdump -f container.dex 2>&1 | grep -E \
-        '^(Opened|magic|checksum|signature|container_size|file_size|header_size|header_off|link_|string_ids|type_ids|proto_ids|field_ids|method_ids|class_defs|data_)' \
-        >container.dex.dexdump-f.txt)
+    for f in container calls; do
+        (cd "$out" && dexdump -f "$f.dex" 2>&1 | grep -E \
+            '^(Opened|magic|checksum|signature|container_size|file_size|header_size|header_off|link_|string_ids|type_ids|proto_ids|field_ids|method_ids|class_defs|data_)' \
+            >"$f.dex.dexdump-f.txt")
+    done
+    # Each class with the methods that have code, disassembled: the natives
+    # are left out, each listed as `code : (none)`.
+    (cd "$out" && dexdump -d calls.dex 2>&1 | python3 -I /w/dexcode.py \
+        >calls.dex.dexdump-code.txt)
     echo "container: $(grep -c Opened "$out/container.dex.dexdump-f.txt") entries"
+    echo "calls: $(grep -c Opened "$out/calls.dex.dexdump-f.txt") entries"
 }
 
 # ZIP archives from an independent writer (Python's zipfile), with the
@@ -278,6 +325,46 @@ PY
     echo "arsc: $(ls "$out"/*.apk | wc -l) tables"
 }
 
+# The launcher icon: an app whose icon (@mipmap/launcher, icon/) is an
+# adaptive icon from Android 8 (mipmap-anydpi-v26: a colour background and
+# the raster @drawable/front, at two densities) and a raster before it, at
+# two densities, each 2x2 PNG its own colour; linked by aapt2 against
+# android-36. Listings: dump resources and dump badging.
+stage_icon() {
+    t=$(scratch icon)
+    out=/samples/icon
+    rm -rf "$out"
+    mkdir -p "$out"
+    cp -r icon/res "$t/res"
+    python3 -I - "$t/res" <<'PY'
+import os, struct, sys, zlib
+def chunk(t, d):
+    return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+for i, (folder, name) in enumerate([
+    ("mipmap-mdpi", "launcher"),
+    ("mipmap-xxhdpi", "launcher"),
+    ("drawable-mdpi", "front"),
+    ("drawable-xxxhdpi", "front"),
+]):
+    d = os.path.join(sys.argv[1], folder)
+    os.makedirs(d, exist_ok=True)
+    rows = b"".join(b"\0" + bytes([i * 60, 255 - i * 60, 128, 255]) * 2 for _ in range(2))
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 2, 2, 8, 6, 0, 0, 0))
+    png += chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b"")
+    open(os.path.join(d, name + ".png"), "wb").write(png)
+PY
+    aapt2 compile --dir "$t/res" -o "$t/res.zip"
+    aapt2 link -I /opt/sdk/platforms/android-36/android.jar --manifest icon/AndroidManifest.xml \
+        --min-sdk-version 21 --target-sdk-version 36 -o "$t/linked.apk" "$t/res.zip"
+    zipalign -f 4 "$t/linked.apk" "$out/icon.apk"
+    (
+        cd "$out"
+        aapt2 dump resources icon.apk >icon.apk.resources.txt
+        aapt2 dump badging icon.apk >icon.apk.badging.txt 2>&1 || true
+    )
+    echo "icon: built"
+}
+
 # The signature schemes: the hello archive signed by apksigner in each form
 # its schemes allow, every signature beside its `apksigner verify` listing:
 # JAR signing, v2 and v3 alone; an EC key; two JAR and v2 signers; a v3
@@ -346,9 +433,12 @@ stage_sign() {
 }
 
 # The bundles: the resource table app with the hello code built by aapt2 in
-# protobuf format into a module, then by bundletool into an AAB and an APK
-# set, each with bundletool's listings; the APKs extracted for one device
-# packed as an XAPK and an APKM by indexes.py.
+# protobuf format into a module, then by bundletool into an AAB carrying a
+# baseline profile of that code in its metadata, and into an APK set, each
+# with bundletool's listings; the APKs extracted for one device
+# packed as an XAPK and an APKM by indexes.py, the base APK signed again
+# with its v4 signature beside it (the .idsig adb's incremental install
+# reads), with apksigner's verification of the pair.
 stage_bundle() {
     t=$(scratch bundle)
     out=/samples/bundle
@@ -381,7 +471,12 @@ PY
     bt() {
         java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -jar /opt/bundletool.jar "$@"
     }
-    bt build-bundle --modules="$t/base.zip" --output="$out/app.aab"
+    mkdir -p "$t/prof"
+    profgen "$t/prof" /samples/hello/classes.dex
+    meta=com.android.tools.build.profiles
+    bt build-bundle --modules="$t/base.zip" --output="$out/app.aab" \
+        --metadata-file="$meta/baseline.prof:$t/prof/baseline.prof" \
+        --metadata-file="$meta/baseline.profm:$t/prof/baseline.profm"
     bt build-apks --bundle="$out/app.aab" --output="$out/app.apks" --ks="$keys/old.jks" \
         --ks-pass=pass:fixture --ks-key-alias=fixture --key-pass=pass:fixture
     printf '{"supportedAbis":["arm64-v8a"],"supportedLocales":["en"],"screenDensity":480,"sdkVersion":%s}' 34 >"$t/34.json"
@@ -399,6 +494,12 @@ PY
             (cd "$t/x$sdk" && ls) >"app.apks.extract-$sdk.txt"
         done
     )
+    base="$t/x34/base-master_3.apk"
+    apksigner sign --ks "$keys/old.jks" --ks-pass pass:fixture --ks-key-alias fixture \
+        --key-pass pass:fixture --v4-signing-enabled true --in "$base" --out "$t/signed.apk"
+    mv "$t/signed.apk" "$base"
+    mv "$t/signed.apk.idsig" "$base.idsig"
+    apksigner verify -v --v4-signature-file "$base.idsig" "$base" >"$out/app.xapk.v4.txt"
     python3 -I bundle/indexes.py "$t/x34" "$out"
     (cd "$out" && unzip -Z1 app.xapk >app.xapk.unzip.txt && unzip -Z1 app.apkm >app.apkm.unzip.txt)
     echo "bundle: $(ls "$out" | wc -l) files"
@@ -427,11 +528,122 @@ stage_jni() {
     gcc -shared -fPIC -I"$inc" -I"$inc/linux" -o "$out/libnative.so" "$t/native.c"
     (cd "$out" && nm -D --defined-only libnative.so | awk '{print $3}' | grep '^Java_' | sort >libnative.so.nm.txt)
     echo "jni: $(wc -l <"$out/libnative.so.nm.txt") symbols"
+    jni_package "$t" "$inc"
+}
+
+# The JNI package: Native and Registered (whose methods no static name
+# states) dexed together, beside libnative.so built for arm64-v8a and
+# armeabi-v7a by the cross compilers: the static names, and a JNI_OnLoad
+# registering registered.txt's table through RegisterNatives, written into
+# registered.c from it. Before each library is stripped, the listing
+# jni.apk.registered.txt states where each registered function lies in it,
+# and jni.apk@lib@<abi>@libnative.so.nm.txt the names it exports.
+jni_package() {
+    t=$1/apk inc=$2
+    out=/samples/jni
+    keys=/samples/build/keys
+    mkdir -p "$t/classes" "$t/dex" "$t/pack/lib/arm64-v8a" "$t/pack/lib/armeabi-v7a"
+    javac --release 8 -nowarn -encoding UTF-8 -d "$t/classes" \
+        jni/org/dexscope/jni/Native.java jni/org/dexscope/jni/Registered.java
+    java -cp /opt/sdk/build-tools/37.0/lib/d8.jar com.android.tools.r8.D8 --release --min-api 21 \
+        --output "$t/dex" $(find "$t/classes" -name '*.class' | sort)
+    cp "$t/dex/classes.dex" "$t/pack/classes.dex"
+    python3 -I - jni/registered.txt "$t/registered.c" <<'PY'
+import sys
+from collections import OrderedDict
+
+rows = [line.split() for line in open(sys.argv[1]) if line.strip() and not line.startswith("#")]
+C = {"I": "jint", "J": "jlong", "Z": "jboolean", "F": "jfloat", "D": "jdouble", "V": "void"}
+
+
+def types(descriptor):
+    """The C types of a method descriptor's parameters and its result."""
+    params, result = descriptor[1:].split(")")
+    out, i = [], 0
+    while i < len(params):
+        if params[i] == "L":
+            end = params.index(";", i)
+            out.append("jobject")
+            i = end + 1
+        else:
+            out.append(C[params[i]])
+            i += 1
+    return out, C.get(result, "jobject")
+
+
+lines = ["#include <jni.h>", ""]
+for cls, name, descriptor, function in rows:
+    params, result = types(descriptor)
+    args = ", ".join(["JNIEnv *env", "jobject self"] + [f"{p} a{i}" for i, p in enumerate(params)])
+    numeric = [f"a{i}" for i, p in enumerate(params) if p != "jobject"]
+    if result == "void":
+        body = ""
+    elif result == "jobject":
+        body = " return NULL;"
+    else:
+        body = " return " + (" + ".join(numeric) if numeric else "0") + ";"
+    lines.append(f"static {result} {function}({args}) {{ (void)env; (void)self;{body} }}")
+classes = OrderedDict()
+for cls, name, descriptor, function in rows:
+    classes.setdefault(cls, []).append((name, descriptor, function))
+for k, (cls, methods) in enumerate(classes.items()):
+    lines.append("")
+    lines.append(f"static JNINativeMethod methods{k}[] = {{")
+    for name, descriptor, function in methods:
+        lines.append(f'    {{"{name}", "{descriptor}", (void *){function}}},')
+    lines.append("};")
+lines += [
+    "",
+    "JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {",
+    "    JNIEnv *env;",
+    "    jclass c;",
+    "    (void)reserved;",
+    "    if ((*vm)->GetEnv(vm, (void **)&env, JNI_VERSION_1_6) != JNI_OK) return JNI_ERR;",
+]
+for k, (cls, methods) in enumerate(classes.items()):
+    lines.append(f'    c = (*env)->FindClass(env, "{cls}");')
+    lines.append(f"    if (c == NULL || (*env)->RegisterNatives(env, c, methods{k}, {len(methods)}) != 0) return JNI_ERR;")
+lines += ["    return JNI_VERSION_1_6;", "}", ""]
+open(sys.argv[2], "w").write("\n".join(lines))
+PY
+    : >"$out/jni.apk.registered.txt"
+    for target in arm64-v8a:aarch64-linux-gnu armeabi-v7a:arm-linux-gnueabihf; do
+        abi=${target%%:*} triple=${target#*:}
+        "$triple-gcc" -shared -fPIC -O2 -nostdlib -I"$inc" -I"$inc/linux" \
+            -o "$t/$abi.so" "$1/native.c" "$t/registered.c"
+        # Each registered function's address, its Thumb bit included as the
+        # table holds it.
+        while read -r cls name descriptor function; do
+            case $cls in '#'* | '') continue ;; esac
+            address=$("$triple-nm" "$t/$abi.so" | awk -v f="$function" '$3 == f {print $1}')
+            echo "$abi $cls $name $descriptor 0x$address" >>"$out/jni.apk.registered.txt"
+        done <jni/registered.txt
+        "$triple-nm" -D --defined-only "$t/$abi.so" | awk '{print $3}' | sort \
+            >"$out/jni.apk@lib@$abi@libnative.so.nm.txt"
+        "$triple-strip" --strip-unneeded -o "$t/pack/lib/$abi/libnative.so" "$t/$abi.so"
+    done
+    aapt2 link -I /opt/sdk/platforms/android-36/android.jar --manifest jni/AndroidManifest.xml \
+        --min-sdk-version 21 --target-sdk-version 36 -o "$t/linked.apk"
+    cp "$t/linked.apk" "$t/packed.apk"
+    (
+        cd "$t/pack"
+        touch -d 2020-01-02T03:04:06 classes.dex lib lib/* lib/*/libnative.so
+        TZ=UTC zip -q -X "$t/packed.apk" classes.dex
+        TZ=UTC zip -q -X -0 "$t/packed.apk" lib/arm64-v8a/libnative.so lib/armeabi-v7a/libnative.so
+    )
+    zipalign -p -f 4 "$t/packed.apk" "$t/aligned.apk"
+    apksigner sign --ks "$keys/hello.jks" --ks-pass pass:fixture --min-sdk-version 21 \
+        --out "$out/jni.apk" "$t/aligned.apk"
+    rm -f "$out/jni.apk.idsig"
+    list_apk "$out/jni.apk"
+    (cd "$t/pack" && dexdump -a -d -f -h classes.dex >"$out/jni.apk@classes.dex.dexdump.txt" 2>&1)
+    echo "jni: package built"
 }
 
 # Kotlin metadata: kotlin/App.kt compiled by kotlinc, dexed by D8 and by
 # R8 keeping the metadata; the metadata of every class listed by
-# kotlin-metadata-jvm (kotlin/Dump.kt) beside each DEX file.
+# kotlin-metadata-jvm (kotlin/Dump.kt) and the dexdump listing beside each
+# DEX file.
 stage_kotlin() {
     t=$(scratch kotlin)
     out=/samples/kotlin
@@ -451,6 +663,8 @@ stage_kotlin() {
         --lib /opt/sdk/platforms/android-36/android.jar --pg-conf "$t/rules" \
         --output "$t/r8" $classes "$lib/kotlin-stdlib.jar"
     cp "$t/r8/classes.dex" "$out/r8.dex"
+    list_dex "$out/d8.dex"
+    list_dex "$out/r8.dex"
     cp="$t/dump:$lib/kotlin-metadata-jvm.jar:$lib/kotlin-stdlib.jar"
     java -cp "$cp:$t/classes" DumpKt "$t/classes" >"$out/d8.dex.metadata.txt"
     # R8 also keeps kotlin.Metadata itself, which carries metadata.
@@ -459,8 +673,10 @@ stage_kotlin() {
 }
 
 # Layouts: layout/res linked by aapt2 (an include of a merge layout, a
-# style, dimension, string and id references, a <view> with a class), with
-# aapt2's listing of each layout and of the resource table.
+# style, dimension, string and id references, a <view> with a class, a table,
+# a grid and a relative layout, a landscape variant with its own dimension and
+# a density variant), with aapt2's listing of each layout file the package
+# holds, named by its path in the package, and of the resource table.
 stage_layout() {
     t=$(scratch layout)
     out=/samples/layout
@@ -473,8 +689,8 @@ stage_layout() {
     (
         cd "$out"
         aapt2 dump resources layout.apk >layout.apk.resources.txt
-        for l in main row; do
-            aapt2 dump xmltree --file "res/layout/$l.xml" layout.apk >"layout.apk@res@layout@$l.xml.xmltree.txt"
+        for f in $(unzip -Z1 layout.apk | grep '^res/layout' | sort); do
+            aapt2 dump xmltree --file "$f" layout.apk >"layout.apk@$(echo "$f" | tr / @).xmltree.txt"
         done
     )
     echo "layout: built"
@@ -552,16 +768,179 @@ PY
 # fixture's DEX file as a baseline profile (010), a device profile (015) and
 # a .dm holding it, lists the data, and reads the baseline profile back.
 stage_profile() {
-    t=$(scratch profile)
     out=/samples/profile
     rm -rf "$out"
-    mkdir -p "$out" "$t/classes"
-    javac --release 11 -nowarn -d "$t/classes" $(find profile/src -name '*.java' | sort) 2>&1 | grep -v '^Note:' || true
-    java -cp "$t/classes" androidx.profileinstaller.ProfileGen /samples/jni/classes.dex "$out"
+    mkdir -p "$out"
+    profgen "$out" /samples/jni/classes.dex
     echo "profile: $(ls "$out" | wc -l) files"
 }
 
-stages=${*:-hello dex container zip axml arsc sign bundle jni kotlin layout profile manifest}
+# Runs ProfileGen (profile/src) into the directory $1 over the DEX files
+# that follow it.
+profgen() {
+    c=$(scratch profgen)
+    mkdir -p "$c"
+    javac --release 11 -nowarn -d "$c" $(find profile/src -name '*.java' | sort) 2>&1 | grep -v '^Note:' || true
+    dir=$1
+    shift
+    java -cp "$c" androidx.profileinstaller.ProfileGen "$1" "$dir" ${2:-}
+}
+
+# The app: an activity (app/src) reaching framework calls whose effects a
+# model states (System.exit, alone in a method that never returns and behind
+# a test, Runtime.halt, Objects.requireNonNull of null and of an object,
+# String and StringBuilder, a switch on a string), calls of methods that
+# need a permission (one the manifest declares, one it does not, a
+# conditional one, one named by an intent or a URI argument) and a class
+# hierarchy whose values meet (an ArrayList and a LinkedList, null and a
+# list), with virtual calls on an exact-type receiver, a final class, a base
+# and an interface. Far, the subclass of a class of classes.dex, is dexed
+# alone into classes2.dex, as a multidex build splits a program. Linked by
+# aapt2, signed with the hello key. Beside the package: both DEX files, the
+# program dexed whole in debug mode (line numbers and local names) and by R8
+# (renamed, not inlined, Main kept), each with its dexdump listing. The
+# package ships a baseline profile of both DEX files where the Android
+# Gradle plugin puts one (assets/dexopt/baseline.prof and its metadata),
+# listed beside it (app.apk.profile.txt).
+stage_app() {
+    t=$(scratch app)
+    out=/samples/app
+    keys=/samples/build/keys
+    lib=/opt/sdk/platforms/android-36/android.jar
+    rm -rf "$out"
+    mkdir -p "$out" "$t/classes" "$t/dex1" "$t/dex2" "$t/debug" "$t/r8" "$t/pack"
+    javac --release 8 -g -nowarn -cp "$lib" -d "$t/classes" $(find app/src -name '*.java' | sort) 2>&1 |
+        grep -v '^warning\|^Note:' || true
+    c="$t/classes/org/dexscope/app"
+    d8() { # output mode arguments...
+        dir=$1 mode=$2
+        shift 2
+        java -cp /opt/sdk/build-tools/37.0/lib/d8.jar com.android.tools.r8.D8 --"$mode" --min-api 21 \
+            --lib "$lib" --output "$dir" "$@"
+    }
+    d8 "$t/dex1" release $(find "$c" -name '*.class' ! -name 'Far.class' | sort)
+    d8 "$t/dex2" release --classpath "$t/classes" "$c/Far.class"
+    d8 "$t/debug" debug $(find "$c" -name '*.class' | sort)
+    printf '%s\n' '-keep class org.dexscope.app.Main { *; }' '-dontoptimize' '-dontwarn **' >"$t/rules"
+    java -cp /opt/sdk/build-tools/37.0/lib/d8.jar com.android.tools.r8.R8 --release --min-api 21 \
+        --lib "$lib" --pg-conf "$t/rules" --output "$t/r8" $(find "$c" -name '*.class' | sort)
+    aapt2 link -I "$lib" --manifest app/AndroidManifest.xml --min-sdk-version 21 \
+        --target-sdk-version 36 -o "$t/linked.apk"
+    cp "$t/dex1/classes.dex" "$t/pack/classes.dex"
+    cp "$t/dex2/classes.dex" "$t/pack/classes2.dex"
+    mkdir -p "$t/prof" "$t/pack/assets/dexopt"
+    profgen "$t/prof" "$t/pack/classes.dex" "$t/pack/classes2.dex"
+    cp "$t/prof/baseline.prof" "$t/prof/baseline.profm" "$t/pack/assets/dexopt/"
+    cp "$t/linked.apk" "$t/packed.apk"
+    (
+        cd "$t/pack"
+        touch -d 2020-01-02T03:04:06 classes.dex classes2.dex assets/dexopt/baseline.prof assets/dexopt/baseline.profm
+        TZ=UTC zip -q -X "$t/packed.apk" classes.dex classes2.dex assets/dexopt/baseline.prof assets/dexopt/baseline.profm
+    )
+    zipalign -p -f 4 "$t/packed.apk" "$t/aligned.apk"
+    apksigner sign --ks "$keys/hello.jks" --ks-pass pass:fixture --min-sdk-version 21 \
+        --out "$out/app.apk" "$t/aligned.apk"
+    rm -f "$out/app.apk.idsig"
+    cp "$t/pack/classes.dex" "$out/classes.dex"
+    cp "$t/pack/classes2.dex" "$out/classes2.dex"
+    cp "$t/prof/profile.txt" "$out/app.apk.profile.txt"
+    cp "$t/debug/classes.dex" "$out/debug.dex"
+    cp "$t/r8/classes.dex" "$out/r8.dex"
+    list_apk "$out/app.apk"
+    for f in classes classes2 debug r8; do
+        list_dex "$out/$f.dex"
+    done
+    echo "app: built"
+}
+
+# The textkit library of ours (library/textkit) and an application bundling
+# it (library/app), for recognising third-party code by its labels. The
+# library is published three ways, each as an analyst would ingest it: a
+# Maven JAR carrying its POM (META-INF/maven), an AAR with the POM beside it,
+# the three as a Maven repository lays them out (textkit-repo.zip), and the
+# library dexed alone in release mode (textkit.dex). The application
+# is dexed with the library twice: by D8, which keeps every library body as
+# it is (libapp-d8.dex), and by R8 optimizing, which inlines, merges and
+# renames the library's code (libapp-r8.dex, with R8's mapping of every
+# renamed class and method, libapp-r8.mapping.txt). libapp.apk ships the R8
+# output, signed with the hello key. Each DEX file has its dexdump listing.
+stage_library() {
+    t=$(scratch library)
+    out=/samples/library
+    keys=/samples/build/keys
+    lib=/opt/sdk/platforms/android-36/android.jar
+    coords=org.dexscope/textkit
+    rm -rf "$out"
+    mkdir -p "$out" "$t/lib" "$t/app" "$t/jar/META-INF/maven/$coords" "$t/aar" "$t/dex" "$t/d8" "$t/r8" "$t/pack"
+    javac --release 8 -nowarn -cp "$lib" -d "$t/lib" $(find library/textkit -name '*.java' | sort)
+    javac --release 8 -nowarn -cp "$lib:$t/lib" -d "$t/app" $(find library/app -name '*.java' | sort)
+    cp -r "$t/lib/org" "$t/jar/"
+    cp library/pom.xml "$t/jar/META-INF/maven/$coords/pom.xml"
+    printf 'groupId=org.dexscope\nartifactId=textkit\nversion=1.2.0\n' >"$t/jar/META-INF/maven/$coords/pom.properties"
+    printf 'Manifest-Version: 1.0\nCreated-By: apkscope fixtures\n\n' >"$t/jar/META-INF/MANIFEST.MF"
+    (
+        cd "$t/jar"
+        find . -exec touch -d 2020-01-02T03:04:06Z {} +
+        find META-INF/MANIFEST.MF >"$t/jar.list"
+        find . -type f ! -path ./META-INF/MANIFEST.MF | sed 's|^\./||' | sort >>"$t/jar.list"
+        TZ=UTC zip -q -X -D "$out/textkit-1.2.0.jar" -@ <"$t/jar.list"
+    )
+    cp library/pom.xml "$out/textkit-1.2.0.pom"
+    cp "$t/jar/META-INF/MANIFEST.MF" "$t/aar/MANIFEST.MF"
+    (
+        cd "$t/lib"
+        find . -exec touch -d 2020-01-02T03:04:06Z {} +
+        find . -type f | sed 's|^\./||' | sort | TZ=UTC zip -q -X -D "$t/aar/classes.jar" -@
+    )
+    cp library/aar-manifest.xml "$t/aar/AndroidManifest.xml"
+    : >"$t/aar/R.txt"
+    (
+        cd "$t/aar"
+        touch -d 2020-01-02T03:04:06Z AndroidManifest.xml classes.jar R.txt
+        TZ=UTC zip -q -X "$out/textkit-1.2.0.aar" AndroidManifest.xml classes.jar R.txt
+    )
+    # The three artifacts as a Maven repository lays them out, under the
+    # coordinates' directory, so the POM arrives beside the AAR it describes.
+    mkdir -p "$t/repo/org/dexscope/textkit/1.2.0"
+    cp "$out/textkit-1.2.0.pom" "$out/textkit-1.2.0.aar" "$out/textkit-1.2.0.jar" \
+        "$t/repo/org/dexscope/textkit/1.2.0/"
+    (
+        cd "$t/repo"
+        find . -exec touch -d 2020-01-02T03:04:06Z {} +
+        find . -type f | sed 's|^\./||' | sort | TZ=UTC zip -q -X -D "$out/textkit-repo.zip" -@
+    )
+    java -cp /opt/sdk/build-tools/37.0/lib/d8.jar com.android.tools.r8.D8 --release --min-api 21 \
+        --lib "$lib" --output "$t/dex" $(find "$t/lib" -name '*.class' | sort)
+    cp "$t/dex/classes.dex" "$out/textkit.dex"
+    classes=$(find "$t/app" "$t/lib" -name '*.class' | sort)
+    java -cp /opt/sdk/build-tools/37.0/lib/d8.jar com.android.tools.r8.D8 --release --min-api 21 \
+        --lib "$lib" --output "$t/d8" $classes
+    cp "$t/d8/classes.dex" "$out/libapp-d8.dex"
+    printf '%s\n' '-keep class org.dexscope.libapp.Main { public static void main(java.lang.String[]); }' \
+        '-dontwarn **' "-printmapping $t/mapping.txt" >"$t/rules"
+    java -cp /opt/sdk/build-tools/37.0/lib/d8.jar com.android.tools.r8.R8 --release --min-api 21 \
+        --lib "$lib" --pg-conf "$t/rules" --output "$t/r8" $classes
+    cp "$t/r8/classes.dex" "$out/libapp-r8.dex"
+    # The mapping without its header comments, which name the compiler's
+    # build and would change with nothing else.
+    grep -v '^#' "$t/mapping.txt" >"$out/libapp-r8.mapping.txt"
+    aapt2 link -I "$lib" --manifest library/AndroidManifest.xml --min-sdk-version 21 \
+        --target-sdk-version 36 -o "$t/linked.apk"
+    cp "$t/r8/classes.dex" "$t/pack/classes.dex"
+    cp "$t/linked.apk" "$t/packed.apk"
+    (cd "$t/pack" && touch -d 2020-01-02T03:04:06 classes.dex && TZ=UTC zip -q -X "$t/packed.apk" classes.dex)
+    zipalign -p -f 4 "$t/packed.apk" "$t/aligned.apk"
+    apksigner sign --ks "$keys/hello.jks" --ks-pass pass:fixture --min-sdk-version 21 \
+        --out "$out/libapp.apk" "$t/aligned.apk"
+    rm -f "$out/libapp.apk.idsig"
+    list_apk "$out/libapp.apk"
+    for f in textkit libapp-d8 libapp-r8; do
+        list_dex "$out/$f.dex"
+    done
+    echo "library: built"
+}
+
+stages=${*:-hello dex container zip axml arsc icon sign bundle jni kotlin layout profile manifest app library}
 for s in $stages; do
     "stage_$s"
 done

@@ -156,6 +156,20 @@ public class Basics {
         return r;
     }
 
+    // The handler reads what the try held when the call threw: 0 when
+    // length() threw, the length when parseInt() threw. The parse's result
+    // is written only once parseInt() has returned, so no throw brings it.
+    public static int caught(String s) {
+        int r = 0;
+        try {
+            r = s.length();
+            r = Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            return r;
+        }
+        return r * 2;
+    }
+
     public boolean types(Object o) {
         if (o instanceof String) {
             return ((String) o).isEmpty();

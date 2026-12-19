@@ -33,6 +33,9 @@ enum Kind {
     Dex,
     /// A 041 container: the file header of each entry (`dexdump -f`, filtered).
     DexContainer,
+    /// A 041 container with code: the file header of each entry, and every
+    /// method with code disassembled (`dexdump -d`, natives left out).
+    DexContainerCode,
     /// A DEX file compared with another fixture rather than a listing.
     DexTwin,
     /// A ZIP archive: `unzip -Zv`.
@@ -60,11 +63,23 @@ enum Kind {
     ApkSet,
     /// An XAPK or APKM: the index fields written, `unzip -Z1`.
     IndexedBundle,
+    /// An XAPK whose base APK has its v4 signature beside it: an
+    /// [`Kind::IndexedBundle`]'s listings and apksigner's verification of
+    /// the pair.
+    SignedBundle,
+    /// An APK shipping a baseline profile: an [`Kind::Apk`]'s listings and
+    /// the data the profile was written from.
+    ProfiledApk,
     /// A DEX file with native methods, compared with a library's symbols
     /// by `tests/jni_names.rs`.
     JniDex,
     /// A native library: its exported JNI symbols (`nm -D`).
     NativeLibrary,
+    /// An APK whose libraries export some native methods by name and
+    /// register the rest in `JNI_OnLoad`: an [`Kind::Apk`]'s listings and
+    /// the registration table the build wrote, each record with its ABI and
+    /// its code's address (`nm`), compared by `tests/jni_names.rs`.
+    JniApk,
     /// A DEX file of Kotlin classes: their metadata as kotlin-metadata-jvm
     /// lists it.
     KotlinDex,
@@ -82,6 +97,12 @@ enum Kind {
     /// What a .NET build recorded: the APK's members, the sha256 of each
     /// assembly it packed into its store, the SDK and workload.
     StoreListing,
+    /// A library as it is published for others to bundle (a Maven JAR, AAR
+    /// or POM, a NuGet package), or what its build recorded of it.
+    LibraryArtifact,
+    /// R8's mapping of every class and method it renamed, inlined or
+    /// removed, from the original name to the one in its output.
+    R8Mapping,
 }
 
 impl Kind {
@@ -96,6 +117,7 @@ impl Kind {
             ],
             Kind::Dex => &[".dexdump.txt"],
             Kind::DexContainer => &[".dexdump-f.txt"],
+            Kind::DexContainerCode => &[".dexdump-f.txt", ".dexdump-code.txt"],
             Kind::Zip => &[".unzip.txt"],
             Kind::LinkedApk => &[".unzip.txt", ".xmltree.txt"],
             Kind::TableApk => &[".resources.txt", ".badging.txt"],
@@ -108,11 +130,27 @@ impl Kind {
             ],
             Kind::ApkSet => &[".unzip.txt", ".extract-21.txt", ".extract-34.txt"],
             Kind::IndexedBundle => &[".fields.txt", ".unzip.txt"],
+            Kind::SignedBundle => &[".fields.txt", ".unzip.txt", ".v4.txt"],
+            Kind::ProfiledApk => &[
+                ".unzip.txt",
+                ".badging.txt",
+                ".xmltree.txt",
+                ".apksigner.txt",
+                ".profile.txt",
+            ],
             Kind::NativeLibrary => &[".nm.txt"],
-            Kind::KotlinDex => &[".metadata.txt"],
+            Kind::JniApk => &[
+                ".unzip.txt",
+                ".badging.txt",
+                ".xmltree.txt",
+                ".apksigner.txt",
+                ".registered.txt",
+            ],
+            Kind::KotlinDex => &[".metadata.txt", ".dexdump.txt"],
             Kind::LayoutApk => &[".resources.txt"],
             Kind::Profile | Kind::ProfileListing => &[],
             Kind::AssemblyStore | Kind::StoreListing => &[],
+            Kind::LibraryArtifact | Kind::R8Mapping => &[],
             Kind::JniDex => &[],
             Kind::DexTwin | Kind::TamperApk | Kind::EntryListing | Kind::Idsig => &[],
         }
@@ -192,10 +230,15 @@ const FIXTURES: &[Fixture] = &[
         kind: Kind::Dex,
     },
     // The 041 container (stage `container`): two entries, and the same input
-    // built as separate files (tests/container.rs compares them).
+    // built as separate files (tests/container.rs compares them); and the
+    // program with code calling across its two entries.
     Fixture {
         path: "container/container.dex",
         kind: Kind::DexContainer,
+    },
+    Fixture {
+        path: "container/calls.dex",
+        kind: Kind::DexContainerCode,
     },
     Fixture {
         path: "container/split1.dex",
@@ -321,17 +364,30 @@ const FIXTURES: &[Fixture] = &[
         path: "profile/profile.txt",
         kind: Kind::ProfileListing,
     },
-    // Layouts (stage `layout`): two layouts and the table they reference.
+    // Layouts (stage `layout`): three layouts, a landscape and a density
+    // variant, and the table they reference.
     Fixture {
         path: "layout/layout.apk",
         kind: Kind::LayoutApk,
+    },
+    Fixture {
+        path: "layout/layout.apk@res@layout@form.xml.xmltree.txt",
+        kind: Kind::EntryListing,
     },
     Fixture {
         path: "layout/layout.apk@res@layout@main.xml.xmltree.txt",
         kind: Kind::EntryListing,
     },
     Fixture {
+        path: "layout/layout.apk@res@layout-land@main.xml.xmltree.txt",
+        kind: Kind::EntryListing,
+    },
+    Fixture {
         path: "layout/layout.apk@res@layout@row.xml.xmltree.txt",
+        kind: Kind::EntryListing,
+    },
+    Fixture {
+        path: "layout/layout.apk@res@layout-xhdpi-v4@row.xml.xmltree.txt",
         kind: Kind::EntryListing,
     },
     // Kotlin metadata (stage `kotlin`): one app dexed by D8 and by R8.
@@ -353,6 +409,24 @@ const FIXTURES: &[Fixture] = &[
         path: "jni/libnative.so",
         kind: Kind::NativeLibrary,
     },
+    // The same methods and a class whose methods `JNI_OnLoad` registers,
+    // packaged with the library built for two ABIs.
+    Fixture {
+        path: "jni/jni.apk",
+        kind: Kind::JniApk,
+    },
+    Fixture {
+        path: "jni/jni.apk@classes.dex.dexdump.txt",
+        kind: Kind::EntryListing,
+    },
+    Fixture {
+        path: "jni/jni.apk@lib@arm64-v8a@libnative.so.nm.txt",
+        kind: Kind::EntryListing,
+    },
+    Fixture {
+        path: "jni/jni.apk@lib@armeabi-v7a@libnative.so.nm.txt",
+        kind: Kind::EntryListing,
+    },
     // Bundles (stage `bundle`): an AAB and its APK set built by bundletool,
     // and the APKs extracted for one device packed as an XAPK and an APKM.
     Fixture {
@@ -369,7 +443,7 @@ const FIXTURES: &[Fixture] = &[
     },
     Fixture {
         path: "bundle/app.xapk",
-        kind: Kind::IndexedBundle,
+        kind: Kind::SignedBundle,
     },
     // Signatures (stage `sign`): the hello archive signed by apksigner in
     // each scheme, with a v4 signature file beside one.
@@ -427,6 +501,85 @@ const FIXTURES: &[Fixture] = &[
         path: "manifest/classes2.dex",
         kind: Kind::Dex,
     },
+    // The app (stage `app`): framework calls a model states and a class
+    // hierarchy over two DEX files and a baseline profile of them, with the
+    // program dexed whole in debug mode and by R8.
+    // The textkit library of ours and an application bundling it (stage
+    // `library` of build.sh): the library as a Maven JAR with its POM, an
+    // AAR with the POM beside it, the three as a Maven repository lays them
+    // out, and dexed alone; the application dexed
+    // with it by D8 and by R8, with R8's mapping, and packaged.
+    Fixture {
+        path: "library/textkit-1.2.0.jar",
+        kind: Kind::LibraryArtifact,
+    },
+    Fixture {
+        path: "library/textkit-1.2.0.aar",
+        kind: Kind::LibraryArtifact,
+    },
+    Fixture {
+        path: "library/textkit-1.2.0.pom",
+        kind: Kind::LibraryArtifact,
+    },
+    Fixture {
+        path: "library/textkit-repo.zip",
+        kind: Kind::LibraryArtifact,
+    },
+    Fixture {
+        path: "library/textkit.dex",
+        kind: Kind::Dex,
+    },
+    Fixture {
+        path: "library/libapp-d8.dex",
+        kind: Kind::Dex,
+    },
+    Fixture {
+        path: "library/libapp-r8.dex",
+        kind: Kind::Dex,
+    },
+    Fixture {
+        path: "library/libapp-r8.mapping.txt",
+        kind: Kind::R8Mapping,
+    },
+    Fixture {
+        path: "library/libapp.apk",
+        kind: Kind::Apk,
+    },
+    // The Dexscope.TextKit package of ours and an application bundling it
+    // (stage `nuget` of dotnet/build.sh): the package, the application
+    // published, and the sha256 of the package's assembly in each.
+    Fixture {
+        path: "nuget/Dexscope.TextKit.1.2.0.nupkg",
+        kind: Kind::LibraryArtifact,
+    },
+    Fixture {
+        path: "nuget/libapp.zip",
+        kind: Kind::Zip,
+    },
+    Fixture {
+        path: "nuget/identity.txt",
+        kind: Kind::LibraryArtifact,
+    },
+    Fixture {
+        path: "app/app.apk",
+        kind: Kind::ProfiledApk,
+    },
+    Fixture {
+        path: "app/classes.dex",
+        kind: Kind::Dex,
+    },
+    Fixture {
+        path: "app/classes2.dex",
+        kind: Kind::Dex,
+    },
+    Fixture {
+        path: "app/debug.dex",
+        kind: Kind::Dex,
+    },
+    Fixture {
+        path: "app/r8.dex",
+        kind: Kind::Dex,
+    },
     // Resource tables (stage `arsc`): one app linked by aapt2 four ways.
     Fixture {
         path: "arsc/arsc.apk",
@@ -442,6 +595,12 @@ const FIXTURES: &[Fixture] = &[
     },
     Fixture {
         path: "arsc/sparse.apk",
+        kind: Kind::TableApk,
+    },
+    // The launcher icon (stage `icon`): an adaptive icon from Android 8,
+    // a raster before it.
+    Fixture {
+        path: "icon/icon.apk",
         kind: Kind::TableApk,
     },
     // Binary XML (stage `axml`): an app linked by aapt2, and tampered

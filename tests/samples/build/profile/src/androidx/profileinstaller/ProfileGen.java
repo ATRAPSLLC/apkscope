@@ -1,10 +1,13 @@
 // Writes ART profiles with androidx's ProfileTranscoder from fixed data about
-// one DEX file (as classes.dex and classes2.dex, keyed by dex name as
-// profgen keys baseline profiles): baseline.prof (010, the format apps
-// ship), primary.prof (015), app.dm holding it, and baseline.profm (the
-// metadata, written here to the layout androidx reads). Lists the data
-// (profile.txt) and checks that the transcoder reads baseline.prof and
-// baseline.profm back to the same data.
+// DEX files (classes.dex and classes2.dex, keyed by dex name as profgen keys
+// baseline profiles; with one file given, classes2.dex is that file again
+// under another checksum): baseline.prof (010, the format apps ship),
+// primary.prof (015), app.dm holding it, and baseline.profm (the metadata,
+// written here to the layout androidx reads). Lists the data (profile.txt)
+// and checks that the transcoder reads baseline.prof and baseline.profm back
+// to the same data.
+//
+//     ProfileGen <classes.dex> <out dir> [<classes2.dex>]
 package androidx.profileinstaller;
 
 import java.io.ByteArrayInputStream;
@@ -23,17 +26,18 @@ import java.util.zip.ZipOutputStream;
 
 public class ProfileGen {
     public static void main(String[] args) throws Exception {
-        byte[] dex = Files.readAllBytes(Paths.get(args[0]));
         String out = args[1];
-        ByteBuffer h = ByteBuffer.wrap(dex).order(ByteOrder.LITTLE_ENDIAN);
+        ByteBuffer h = header(args[0]);
         long checksum = h.getInt(8) & 0xffffffffL;
         long types = h.getInt(0x40) & 0xffffffffL;
         int methods = h.getInt(0x58);
+        ByteBuffer h2 = args.length > 2 ? header(args[2]) : h;
+        long checksum2 = args.length > 2 ? h2.getInt(8) & 0xffffffffL : checksum ^ 1;
         DexProfileData[] data = {
             data("classes.dex", checksum, types, methods, new int[] {1, 4, (int) types - 1},
                 new int[][] {{0, 1 | 2}, {3, 1}, {5, 2 | 4}, {methods - 1, 4}}),
-            data("classes2.dex", checksum ^ 1, types, methods, new int[] {0, 2},
-                new int[][] {{1, 1}, {2, 1 | 4}}),
+            data("classes2.dex", checksum2, h2.getInt(0x40) & 0xffffffffL, h2.getInt(0x58),
+                new int[] {0, 2}, new int[][] {{1, 1}, {2, 1 | 4}}),
         };
         write(out + "/baseline.prof", ProfileVersion.V010_P, data);
         write(out + "/primary.prof", ProfileVersion.V015_S, data);
@@ -80,6 +84,11 @@ public class ProfileGen {
                 throw new IllegalStateException("metadata differs for dex " + i);
             }
         }
+    }
+
+    /** The header of the DEX file at path, little-endian. */
+    static ByteBuffer header(String path) throws IOException {
+        return ByteBuffer.wrap(Files.readAllBytes(Paths.get(path))).order(ByteOrder.LITTLE_ENDIAN);
     }
 
     /** Writes metadata 002: per dex its index, key, type count and classes. */

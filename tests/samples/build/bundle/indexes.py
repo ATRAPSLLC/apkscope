@@ -1,6 +1,7 @@
 """Writes an XAPK and an APKM holding the APKs bundletool extracted for one
 device, with the index each publisher's format carries, and lists the
 fields written beside each (<archive>.fields.txt), for the tests to compare.
+A v4 signature (<apk>.idsig) found beside an APK is packed beside it.
 
     python3 -I indexes.py <dir of APKs> <out dir>
 """
@@ -8,12 +9,14 @@ import json, os, sys, zipfile
 
 src, out = sys.argv[1], sys.argv[2]
 apks = sorted(f for f in os.listdir(src) if f.endswith(".apk"))
+# A v4 signature beside an APK is packed beside it.
+idsigs = sorted(f for f in os.listdir(src) if f.endswith(".apk.idsig"))
 fields = {"package_name": "org.dexscope.bundle", "version_code": "7", "version_name": "1.7"}
 
 def write(path, index_name, index, extra):
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr(zipfile.ZipInfo(index_name, (2020, 1, 2, 3, 4, 6)), json.dumps(index, indent=1))
-        for a in apks:
+        for a in apks + idsigs:
             info = zipfile.ZipInfo(a, (2020, 1, 2, 3, 4, 6))
             z.writestr(info, open(os.path.join(src, a), "rb").read(), zipfile.ZIP_STORED)
         for name, data in extra:
@@ -23,12 +26,16 @@ def write(path, index_name, index, extra):
             f.write(f"{k}={v}\n")
         for a in apks:
             f.write(f"member={a}\n")
+        for a in idsigs:
+            f.write(f"signature={a}\n")
         for name, _ in extra:
             f.write(f"expansion={name}\n")
 
 def split_id(a):
-    stem = a[:-4]
-    return "base" if stem.endswith("master") else "config." + stem.split("-", 1)[1]
+    # base-xxhdpi_3.apk: the module, the split's configuration, and the
+    # number bundletool's extraction gives its variant.
+    config = a[:-4].split("-", 1)[1].rsplit("_", 1)[0]
+    return "base" if config == "master" else "config." + config
 
 write(os.path.join(out, "app.xapk"), "manifest.json", {
     "xapk_version": 2,

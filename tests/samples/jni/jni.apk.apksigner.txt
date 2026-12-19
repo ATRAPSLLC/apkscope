@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=dexscope hello
+V3.0 Signer: certificate SHA-256 digest: a551bab503734b6cdc41af8f6adc3e5110e4f49fadd08ba7c2feb282de83d3a2
+V3.0 Signer: certificate SHA-1 digest: 5f0d1602df79dd44216db6fe65ca677328ae25b1
+V3.0 Signer: certificate MD5 digest: 33a868db432b3c692fc685c8da88ec3e
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 2048
+V3.0 Signer: public key SHA-256 digest: 5df4ac84a0b5da8ab3ac78c90531812496bf81b331a49ca6fd79d4b00a77051a
+V3.0 Signer: public key SHA-1 digest: fa2a037c4ac66a664998b09415ee7d85b7769000
+V3.0 Signer: public key MD5 digest: 2792d7b9b9788c8fb3c4f5032d239556
