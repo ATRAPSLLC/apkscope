@@ -102,12 +102,16 @@ fn quoted(s: &str) -> String {
     s[a + 1..b].to_string()
 }
 
-/// Parses `0x1234` or `1234 (...)` style numbers at the start of `s`.
+/// Parses `0x1234` or `1234 (...)` style numbers at the start of `s`. A
+/// negative number is its 32-bit pattern: dexdump prints `NO_INDEX` as `-1`
+/// (`source_file_idx : -1 (unknown)`).
 fn number(s: &str) -> u32 {
     let s = s.trim();
     let first = s.split_whitespace().next().unwrap();
     if let Some(h) = first.strip_prefix("0x") {
         u32::from_str_radix(h, 16).unwrap()
+    } else if first.starts_with('-') {
+        first.parse::<i32>().unwrap() as u32
     } else {
         first.parse().unwrap()
     }

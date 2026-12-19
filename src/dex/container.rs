@@ -44,7 +44,7 @@ impl<'a> DexContainer<'a> {
     pub fn parse(data: &'a [u8]) -> Result<Self> {
         Ok(DexContainer {
             data,
-            first: Dex::parse_at(data, 0, None, &Limits::NONE, false)?,
+            first: Dex::parse_at(data, 0, 0, None, &Limits::NONE, false)?,
             limits: Limits::NONE,
         })
     }
@@ -56,18 +56,20 @@ impl<'a> DexContainer<'a> {
     /// The errors of [`Dex::parse`] for the first entry.
     pub fn parse_with(data: &'a [u8], limits: &Limits) -> Result<(Self, Notes)> {
         let mut notes = Notes::new(limits);
-        let first = Dex::parse_at(data, 0, None, limits, false)?;
+        let first = Dex::parse_at(data, 0, 0, None, limits, false)?;
         let container = DexContainer {
             data,
             first,
             limits: *limits,
         };
         let mut offset = 0_usize;
-        while let Ok(dex) = Dex::parse_at(data, offset, Some(&mut notes), limits, false) {
+        let mut entry = 0_usize;
+        while let Ok(dex) = Dex::parse_at(data, offset, entry, Some(&mut notes), limits, false) {
             match next_offset(&dex, data.len()) {
                 Some(next) => offset = next,
                 None => break,
             }
+            entry = entry.saturating_add(1);
         }
         Ok((container, notes))
     }
@@ -87,6 +89,7 @@ impl<'a> DexContainer<'a> {
         Entries {
             data: self.data,
             offset: Some(0),
+            entry: 0,
             limits: self.limits,
         }
     }
@@ -122,6 +125,8 @@ pub struct Entries<'a> {
     data: &'a [u8],
     /// Offset of the next header, `None` when done.
     offset: Option<usize>,
+    /// Which entry the next is, counted from 0.
+    entry: usize,
     /// The caller's limits.
     limits: Limits,
 }
@@ -131,9 +136,10 @@ impl<'a> Iterator for Entries<'a> {
 
     fn next(&mut self) -> Option<Self::Item> {
         let offset = self.offset.take()?;
-        match Dex::parse_at(self.data, offset, None, &self.limits, false) {
+        match Dex::parse_at(self.data, offset, self.entry, None, &self.limits, false) {
             Ok(dex) => {
                 self.offset = next_offset(&dex, self.data.len());
+                self.entry = self.entry.saturating_add(1);
                 Some(Ok(dex))
             }
             Err(e) => Some(Err(e)),

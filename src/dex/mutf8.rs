@@ -32,14 +32,113 @@ use crate::{
 pub struct DexStr<'a> {
     /// The declared number of UTF-16 code units.
     utf16_len: u32,
-    /// The MUTF-8 bytes, without the NUL.
-    bytes: Blob<&'a [u8]>,
     /// Offset of the `string_data_item`.
     offset: usize,
+    /// The characters after the declared length.
+    characters: Mutf8<'a>,
+}
+
+/// The characters of a DEX string: MUTF-8 bytes from the first character to
+/// the NUL, found as ART finds them, without the declared length before them.
+///
+/// What a reader holding only the offset of a string's characters reads.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Mutf8<'a> {
+    /// The MUTF-8 bytes, without the NUL.
+    bytes: Blob<&'a [u8]>,
     /// Offset of the first MUTF-8 byte.
     data_offset: usize,
     /// Whether a NUL ended the bytes (else they run to the end of the data).
     terminated: bool,
+}
+
+impl<'a> Mutf8<'a> {
+    /// Returns the characters starting at `data_offset` in `data`, searching
+    /// at most `max_bytes` bytes for the NUL.
+    ///
+    /// # Errors
+    ///
+    /// [`Error::OutOfBounds`] if `data_offset` is at or past the end of
+    /// `data`, where not even the NUL fits.
+    pub fn parse(data: &'a [u8], data_offset: usize, max_bytes: usize) -> Result<Self> {
+        let Some(rest) = data.get(data_offset..).filter(|rest| !rest.is_empty()) else {
+            return Err(Error::OutOfBounds {
+                what: "dex string characters",
+                offset: data_offset as u64,
+                limit: data.len() as u64,
+            });
+        };
+        let rest = rest.get(..max_bytes).unwrap_or(rest);
+        let (bytes, terminated) = match rest.iter().position(|&b| b == 0) {
+            Some(end) => (rest.get(..end).unwrap_or(rest), true),
+            None => (rest, false),
+        };
+        Ok(Mutf8 {
+            bytes: Blob(bytes),
+            data_offset,
+            terminated,
+        })
+    }
+
+    /// Returns the MUTF-8 bytes, without the NUL.
+    pub fn raw(&self) -> &'a [u8] {
+        self.bytes.0
+    }
+
+    /// Returns the number of UTF-16 code units the bytes decode to.
+    pub fn utf16_len(&self) -> usize {
+        self.chars().count()
+    }
+
+    /// Returns the offset of the first MUTF-8 byte.
+    pub fn data_offset(&self) -> usize {
+        self.data_offset
+    }
+
+    /// Returns whether a NUL byte ends the string.
+    pub fn is_terminated(&self) -> bool {
+        self.terminated
+    }
+
+    /// Returns the exact UTF-16 code units, decoded as ART decodes them.
+    pub fn chars(&self) -> Utf16Units<'a> {
+        Utf16Units {
+            bytes: self.bytes,
+            pending: None,
+        }
+    }
+
+    /// Returns the string as Rust text, borrowed when the bytes are plain UTF-8.
+    ///
+    /// # Errors
+    ///
+    /// [`Error::Malformed`] if the code units hold an unpaired surrogate,
+    /// which Rust text cannot hold (use [`Mutf8::chars`] or
+    /// [`Mutf8::to_str_lossy`]).
+    pub fn to_str(&self) -> Result<Cow<'a, str>> {
+        if let Ok(s) = from_utf8(self.bytes.0) {
+            return Ok(Cow::Borrowed(s));
+        }
+        char::decode_utf16(self.chars())
+            .collect::<core::result::Result<String, _>>()
+            .map(Cow::Owned)
+            .map_err(|_| Error::Malformed {
+                what: "dex string (unpaired surrogate)",
+                offset: self.data_offset,
+            })
+    }
+
+    /// Returns the string as Rust text, unpaired surrogates as U+FFFD.
+    pub fn to_str_lossy(&self) -> Cow<'a, str> {
+        if let Ok(s) = from_utf8(self.bytes.0) {
+            return Cow::Borrowed(s);
+        }
+        Cow::Owned(
+            char::decode_utf16(self.chars())
+                .map(|c| c.unwrap_or(char::REPLACEMENT_CHARACTER))
+                .collect(),
+        )
+    }
 }
 
 impl<'a> DexStr<'a> {
@@ -82,18 +181,16 @@ impl<'a> DexStr<'a> {
             .saturating_mul(3)
             .saturating_add(1)
             .min(max_bytes);
-        let rest = data.get(data_offset..).unwrap_or(&[]);
-        let rest = rest.get(..window).unwrap_or(rest);
-        let (bytes, terminated) = match rest.iter().position(|&b| b == 0) {
-            Some(end) => (rest.get(..end).unwrap_or(rest), true),
-            None => (rest, false),
-        };
+        // Characters cut off by the end of the data run to it: none.
+        let characters = Mutf8::parse(data, data_offset, window).unwrap_or(Mutf8 {
+            bytes: Blob(&[]),
+            data_offset,
+            terminated: false,
+        });
         Ok(DexStr {
             utf16_len: len.value,
-            bytes: Blob(bytes),
             offset,
-            data_offset,
-            terminated,
+            characters,
         })
     }
 
@@ -102,16 +199,23 @@ impl<'a> DexStr<'a> {
     fn from_parts(utf16_len: u32, bytes: &'a [u8]) -> Self {
         DexStr {
             utf16_len,
-            bytes: Blob(bytes),
             offset: 0,
-            data_offset: 0,
-            terminated: true,
+            characters: Mutf8 {
+                bytes: Blob(bytes),
+                data_offset: 0,
+                terminated: true,
+            },
         }
     }
 
     /// Returns the MUTF-8 bytes, without the NUL.
     pub fn raw(&self) -> &'a [u8] {
-        self.bytes.0
+        self.characters.raw()
+    }
+
+    /// Returns the characters after the declared length.
+    pub fn characters(&self) -> Mutf8<'a> {
+        self.characters
     }
 
     /// Returns the number of UTF-16 code units the file declares.
@@ -121,7 +225,7 @@ impl<'a> DexStr<'a> {
 
     /// Returns the number of UTF-16 code units the bytes decode to.
     pub fn utf16_len(&self) -> usize {
-        self.chars().count()
+        self.characters.utf16_len()
     }
 
     /// Returns the offset of the `string_data_item`.
@@ -131,20 +235,17 @@ impl<'a> DexStr<'a> {
 
     /// Returns the offset of the first MUTF-8 byte.
     pub fn data_offset(&self) -> usize {
-        self.data_offset
+        self.characters.data_offset()
     }
 
     /// Returns whether a NUL byte ends the string.
     pub fn is_terminated(&self) -> bool {
-        self.terminated
+        self.characters.is_terminated()
     }
 
     /// Returns the exact UTF-16 code units, decoded as ART decodes them.
     pub fn chars(&self) -> Utf16Units<'a> {
-        Utf16Units {
-            bytes: self.bytes,
-            pending: None,
-        }
+        self.characters.chars()
     }
 
     /// Returns the string as Rust text, borrowed when the bytes are plain UTF-8.
@@ -155,28 +256,12 @@ impl<'a> DexStr<'a> {
     /// which Rust text cannot hold (use [`DexStr::chars`] or
     /// [`DexStr::to_str_lossy`]).
     pub fn to_str(&self) -> Result<Cow<'a, str>> {
-        if let Ok(s) = from_utf8(self.bytes.0) {
-            return Ok(Cow::Borrowed(s));
-        }
-        char::decode_utf16(self.chars())
-            .collect::<core::result::Result<String, _>>()
-            .map(Cow::Owned)
-            .map_err(|_| Error::Malformed {
-                what: "dex string (unpaired surrogate)",
-                offset: self.data_offset,
-            })
+        self.characters.to_str()
     }
 
     /// Returns the string as Rust text, unpaired surrogates as U+FFFD.
     pub fn to_str_lossy(&self) -> Cow<'a, str> {
-        if let Ok(s) = core::str::from_utf8(self.bytes.0) {
-            return Cow::Borrowed(s);
-        }
-        Cow::Owned(
-            char::decode_utf16(self.chars())
-                .map(|c| c.unwrap_or(char::REPLACEMENT_CHARACTER))
-                .collect(),
-        )
+        self.characters.to_str_lossy()
     }
 
     /// Checks the string against the rules of ART's verifier.
@@ -188,11 +273,16 @@ impl<'a> DexStr<'a> {
     /// than `C0 80`, a missing NUL, or a code unit count other than the
     /// declared one.
     pub fn check(&self) -> Result<()> {
+        let Mutf8 {
+            bytes,
+            data_offset,
+            terminated,
+        } = self.characters;
         let bad = |at: usize, what: &'static str| Error::Malformed {
             what,
-            offset: self.data_offset.saturating_add(at),
+            offset: data_offset.saturating_add(at),
         };
-        let b = |i: usize| self.bytes.0.get(i).copied();
+        let b = |i: usize| bytes.0.get(i).copied();
         let mut i = 0_usize;
         let mut units = 0_u64;
         while let Some(one) = b(i) {
@@ -227,7 +317,7 @@ impl<'a> DexStr<'a> {
             units = units.saturating_add(1);
             i = i.saturating_add(1).saturating_add(extra);
         }
-        if !self.terminated {
+        if !terminated {
             return Err(bad(i, "dex string (no NUL terminator)"));
         }
         if units != u64::from(self.utf16_len) {
@@ -318,6 +408,35 @@ mod tests {
         assert!(matches!(s.to_str().unwrap(), Cow::Borrowed(_)));
         assert!(s.check().is_ok());
         assert_eq!(s.utf16_len(), 3);
+    }
+
+    #[test]
+    fn the_characters_read_alone_are_the_strings() {
+        // Two items back to back: "a<U+0000>b" (C0 80 inside) and U+1F600 as
+        // MUTF-8's surrogate pair, six bytes.
+        let d = [
+            0x03, b'a', 0xc0, 0x80, b'b', 0, 0x02, 0xed, 0xa0, 0xbd, 0xed, 0xb8, 0x80, 0,
+        ];
+        for item in [0, 6] {
+            let whole = DexStr::parse(&d, item).unwrap();
+            let alone = Mutf8::parse(&d, whole.data_offset(), usize::MAX).unwrap();
+            assert_eq!(alone, whole.characters());
+            assert_eq!(alone.to_str().unwrap(), whole.to_str().unwrap());
+            assert!(alone.is_terminated());
+        }
+        assert_eq!(
+            Mutf8::parse(&d, 1, usize::MAX).unwrap().to_str().unwrap(),
+            "a\0b"
+        );
+        assert_eq!(
+            Mutf8::parse(&d, 7, usize::MAX).unwrap().to_str().unwrap(),
+            "\u{1f600}"
+        );
+        // Cut off: the bytes to the end, unterminated; past the end: refused.
+        let cut = Mutf8::parse(&d, 7, 3).unwrap();
+        assert!(!cut.is_terminated());
+        assert_eq!(cut.raw(), &[0xed, 0xa0, 0xbd]);
+        assert!(Mutf8::parse(&d, d.len(), usize::MAX).is_err());
     }
 
     #[test]

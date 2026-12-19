@@ -52,7 +52,7 @@ use super::{
     code::CodeItem,
     debug::DebugInfo,
     ids::{StringIdx, TypeIdx, TypeList},
-    map::ItemType,
+    map::{ItemType, Seam, SeamKind, Section},
     mutf8::DexStr,
     value::EncodedArray,
 };
@@ -187,13 +187,16 @@ impl<'a> Dex<'a> {
     /// module's Cost), with nesting bounded by `limits.value_depth`; items
     /// that cannot be read at all are skipped
     /// (their accessors return the error).
-    pub fn audit(&self, limits: &Limits, notes: &mut Notes) {
+    ///
+    /// Returns the sections the walk placed, as [`Dex::sections`] returns
+    /// them, so a caller reading their extents walks the file once.
+    pub fn audit(&self, limits: &Limits, notes: &mut Notes) -> Vec<Section> {
         let mut steps = Steps::new(limits);
         self.audit_digests(notes);
         self.audit_strings(&mut steps, notes);
         self.audit_ids(&mut steps, notes);
         self.audit_classes(&mut steps, notes);
-        self.audit_sections(limits, notes);
+        self.audit_sections(limits, notes)
     }
 
     /// Notes stored checksum and signature that differ from the computed ones.
@@ -645,17 +648,26 @@ impl<'a> Dex<'a> {
         }
     }
 
-    /// Notes map sections that overlap, leave gaps, or are misaligned, by
-    /// walking each section's items to find where it ends.
-    fn audit_sections(&self, limits: &Limits, notes: &mut Notes) {
+    /// Returns the sections the map list places, in its order, each walked
+    /// item by item to where it ends. A type the map names a second time is
+    /// walked once (ART refuses such a map, `CheckMap`, and walking each
+    /// repeat would multiply the work); an unknown type is not walked. Linear
+    /// in the file, as [`Dex::audit`].
+    pub fn sections(&self, limits: &Limits) -> Vec<Section> {
+        self.walk_sections(limits, |_, _| {})
+    }
+
+    /// Walks the map's sections as [`Dex::sections`] does, handing `visit`
+    /// each item's type and offset as the walk reaches it.
+    fn walk_sections(
+        &self,
+        limits: &Limits,
+        mut visit: impl FnMut(ItemType, usize),
+    ) -> Vec<Section> {
         let Some(map) = self.map else {
-            return;
+            return Vec::new();
         };
-        // (start, end, alignment of the next item) of the previous section.
-        let mut prev: Option<(usize, usize)> = None;
-        // Each type is walked once: ART refuses a map that repeats one
-        // (`CheckMap`), and walking a repeat again would multiply the work
-        // by the number of repeats.
+        let mut sections = Vec::new();
         let mut walked = 0_u32;
         for item in map.items() {
             let kind = item.item_type();
@@ -668,63 +680,111 @@ impl<'a> Dex<'a> {
             walked |= kind.bit_mask();
             let start = usize::try_from(item.item_offset()).unwrap_or(usize::MAX);
             let align = kind.alignment();
-            let at = self
-                .data_start
-                .saturating_add(item.offset())
-                .saturating_add(8);
-            if start.checked_rem(align).is_some_and(|r| r != 0) {
-                notes.add(NoteKind::SectionMisaligned, at, start as u64, align as u64);
-            }
-            // Walk the section's items to its end.
-            let mut end = start;
-            let mut readable = true;
             let count = if kind == ItemType::Header || kind == ItemType::MapList {
                 1
             } else {
                 item.size()
             };
+            let mut end = Some(start);
             for _ in 0..count {
-                let pos = if kind.item_size().is_some() {
-                    end
-                } else {
-                    align_up(end, align)
+                let Some(at) = end else {
+                    break;
                 };
-                if kind == ItemType::TypeList
-                    && let Ok(list) = self.type_list(u32::try_from(pos).unwrap_or(u32::MAX))
-                {
-                    // Each list once, as the section holds it.
-                    let types = self.types().len();
-                    for t in list.items() {
-                        self.check_index(notes, t.offset(), t.type_idx().get(), types);
-                    }
-                }
-                if kind == ItemType::Code
-                    && let Ok(code) = self.code_at(u32::try_from(pos).unwrap_or(u32::MAX))
-                {
-                    // Each code item once, as the section holds it: a file whose
-                    // methods share one body cannot make the audit quadratic.
-                    self.audit_code(&code, notes);
-                }
-                match self.item_end(kind, pos, limits) {
-                    Some(e) => end = e,
-                    None => {
-                        readable = false;
-                        break;
-                    }
-                }
+                let pos = if kind.item_size().is_some() {
+                    at
+                } else {
+                    align_up(at, align)
+                };
+                visit(kind, pos);
+                end = self.item_end(kind, pos, limits);
             }
-            if let Some((_, prev_end)) = prev {
-                let expected = align_up(prev_end, align);
-                if start < prev_end {
-                    notes.add(NoteKind::SectionOverlap, at, prev_end as u64, start as u64);
-                } else if start > expected && !self.version().has_container() {
-                    // From 041 on, ART does not check what lies between
-                    // sections (`CheckPadding`): in a container, other
-                    // entries' bytes lie there by design.
-                    notes.add(NoteKind::SectionGap, at, prev_end as u64, start as u64);
-                }
-            }
-            prev = readable.then_some((start, end)).or(Some((start, start)));
+            sections.push(Section {
+                kind,
+                start,
+                count: item.size(),
+                end,
+                entry: self.data_start.saturating_add(item.offset()),
+            });
         }
+        sections
+    }
+
+    /// Returns where consecutive `sections` (as [`Dex::sections`] returns
+    /// them) meet out of order: a section starting before the previous one
+    /// ends, or past where its alignment puts it. A gap is not one from
+    /// version 041 on, where ART does not check what lies between sections
+    /// (`CheckPadding`): in a container, other entries' bytes lie there by
+    /// design.
+    pub fn seams(&self, sections: &[Section]) -> Vec<Seam> {
+        let mut seams = Vec::new();
+        // Where the previous section ends (its start when the walk could
+        // not tell).
+        let mut prev_end: Option<usize> = None;
+        for section in sections {
+            let start = section.start;
+            if let Some(from) = prev_end {
+                let kind = if start < from {
+                    Some(SeamKind::Overlap)
+                } else if start > align_up(from, section.kind.alignment())
+                    && !self.version().has_container()
+                {
+                    Some(SeamKind::Gap)
+                } else {
+                    None
+                };
+                if let Some(kind) = kind {
+                    seams.push(Seam {
+                        kind,
+                        from,
+                        to: start,
+                        entry: section.entry,
+                    });
+                }
+            }
+            prev_end = Some(section.end.unwrap_or(start));
+        }
+        seams
+    }
+
+    /// Notes map sections that overlap, leave gaps, or are misaligned, from
+    /// where the walk finds each one ends; the walk checks the type lists'
+    /// indices and the code items as it reaches them. Returns the sections.
+    fn audit_sections(&self, limits: &Limits, notes: &mut Notes) -> Vec<Section> {
+        let types = self.types().len();
+        let sections = self.walk_sections(limits, |kind, pos| {
+            let at = u32::try_from(pos).unwrap_or(u32::MAX);
+            if kind == ItemType::TypeList
+                && let Ok(list) = self.type_list(at)
+            {
+                // Each list once, as the section holds it.
+                for t in list.items() {
+                    self.check_index(notes, t.offset(), t.type_idx().get(), types);
+                }
+            }
+            if kind == ItemType::Code
+                && let Ok(code) = self.code_at(at)
+            {
+                // Each code item once, as the section holds it: a file whose
+                // methods share one body cannot make the audit quadratic.
+                self.audit_code(&code, notes);
+            }
+        });
+        for section in &sections {
+            let align = section.kind.alignment();
+            let start = section.start;
+            if start.checked_rem(align).is_some_and(|r| r != 0) {
+                let at = section.entry.saturating_add(8);
+                notes.add(NoteKind::SectionMisaligned, at, start as u64, align as u64);
+            }
+        }
+        for seam in self.seams(&sections) {
+            let kind = match seam.kind {
+                SeamKind::Overlap => NoteKind::SectionOverlap,
+                SeamKind::Gap => NoteKind::SectionGap,
+            };
+            let at = seam.entry.saturating_add(8);
+            notes.add(kind, at, seam.from as u64, seam.to as u64);
+        }
+        sections
     }
 }

@@ -251,6 +251,61 @@ impl MapItem<'_> {
     }
 }
 
+/// A section the map list places, walked item by item to where it ends: what
+/// [`Dex::sections`](crate::dex::Dex::sections) returns.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Section {
+    /// The section's type.
+    pub kind: ItemType,
+    /// Where the section starts, as the map item states it.
+    pub start: usize,
+    /// How many items the map item states.
+    pub count: u32,
+    /// Where the section's last item ends; `None` when an item does not
+    /// read, so the walk cannot tell.
+    pub end: Option<usize>,
+    /// Where the map item stating the section lies in the file.
+    pub entry: usize,
+}
+
+/// Where two sections the map list places one after the other meet out of
+/// order: what [`Dex::seams`](crate::dex::Dex::seams) returns.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Seam {
+    /// Whether the later section starts inside the earlier one, or past
+    /// where its alignment puts it.
+    pub kind: SeamKind,
+    /// Where the earlier section ends.
+    pub from: usize,
+    /// Where the later section starts.
+    pub to: usize,
+    /// Where the map item stating the later section lies in the file.
+    pub entry: usize,
+}
+
+/// How two sections meet out of order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SeamKind {
+    /// The later section starts before the earlier one ends.
+    Overlap,
+    /// Bytes no section holds lie between them, past the alignment padding.
+    Gap,
+}
+
+impl Seam {
+    /// Returns the bytes between the two ends: those both sections claim for
+    /// an overlap, those neither holds (the padding included) for a gap.
+    pub fn len(&self) -> usize {
+        self.from.abs_diff(self.to)
+    }
+
+    /// Returns whether the seam spans no byte (never, for a seam
+    /// [`Dex::seams`](crate::dex::Dex::seams) returns).
+    pub fn is_empty(&self) -> bool {
+        self.from == self.to
+    }
+}
+
 /// The `map_list`: a count and that many [`MapItem`]s. Table.
 ///
 /// | Offset | Size | Field |

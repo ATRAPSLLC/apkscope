@@ -133,6 +133,28 @@ impl<'a> DebugInfo<'a> {
         }
     }
 
+    /// Returns the position table: each address a line starts at, with the
+    /// line and the file it is of, in the order the state machine emits
+    /// them. A position is of the class's source file until a
+    /// `DBG_SET_FILE` names another ([`PositionFile`]). Ends at the first
+    /// error of the item, which is its last item.
+    pub fn positions(&self) -> impl Iterator<Item = Result<Position>> + 'a {
+        let mut file = PositionFile::OfClass;
+        self.events().filter_map(move |event| match event {
+            Ok(DebugEvent::Position { address, line }) => Some(Ok(Position {
+                address,
+                line,
+                file,
+            })),
+            Ok(DebugEvent::SetFile { name, .. }) => {
+                file = name.map_or(PositionFile::Unknown, PositionFile::Named);
+                None
+            }
+            Ok(_) => None,
+            Err(error) => Some(Err(error)),
+        })
+    }
+
     /// Returns the offset just past the item.
     ///
     /// # Errors
@@ -145,6 +167,29 @@ impl<'a> DebugInfo<'a> {
         }
         Ok(events.pos)
     }
+}
+
+/// One entry of a method's position table ([`DebugInfo::positions`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Position {
+    /// The address the line starts at, in code units.
+    pub address: u32,
+    /// The line.
+    pub line: u32,
+    /// The file the line is of.
+    pub file: PositionFile,
+}
+
+/// The source file a [`Position`] is of.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PositionFile {
+    /// The source file of the method's class (`class_def_item.source_file_idx`):
+    /// every position before a `DBG_SET_FILE`.
+    OfClass,
+    /// The file a `DBG_SET_FILE` named.
+    Named(StringIdx),
+    /// A `DBG_SET_FILE` with no name: the file is not known.
+    Unknown,
 }
 
 /// The parameter names of a [`DebugInfo`].
@@ -442,6 +487,44 @@ mod tests {
             ]
         );
         assert_eq!(info.end().unwrap(), d.len() - 1);
+    }
+
+    /// The position table of an item: each position event with its line,
+    /// of the class's file until a `DBG_SET_FILE` names one, then of that
+    /// file, and of no known file after one names none.
+    #[test]
+    fn positions_carry_the_file_set_before_them() {
+        let d = [
+            5, 0,    // line_start 5, no parameters
+            0x0e, // special: line 5, address 0
+            0x09, 3,    // set file string 2
+            0x1e, // special: address 1, line 6
+            0x09, 0,    // set file none
+            0x1e, // special: address 2, line 7
+            0x00,
+        ];
+        let info = DebugInfo::parse(&d, 0).unwrap();
+        let positions: Vec<Position> = info.positions().map(|p| p.unwrap()).collect();
+        assert_eq!(
+            positions,
+            [
+                Position {
+                    address: 0,
+                    line: 5,
+                    file: PositionFile::OfClass
+                },
+                Position {
+                    address: 1,
+                    line: 6,
+                    file: PositionFile::Named(StringIdx(2))
+                },
+                Position {
+                    address: 2,
+                    line: 7,
+                    file: PositionFile::Unknown
+                },
+            ]
+        );
     }
 
     #[test]
