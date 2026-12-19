@@ -59,6 +59,11 @@ fn spec(id: u8, count: u32) -> Vec<u8> {
 /// A type chunk with a 64-byte configuration of `density` and `count`
 /// 32-bit offsets, entries of integer values (`None` for an absent entry).
 fn ty(id: u8, density: u16, values: &[Option<u32>]) -> Vec<u8> {
+    typed(id, density, 0x10, values)
+}
+
+/// A type chunk as [`ty`] builds it, its values of type `data_type`.
+fn typed(id: u8, density: u16, data_type: u8, values: &[Option<u32>]) -> Vec<u8> {
     let mut offsets = Vec::new();
     let mut entries = Vec::new();
     for (k, v) in values.iter().enumerate() {
@@ -68,7 +73,7 @@ fn ty(id: u8, density: u16, values: &[Option<u32>]) -> Vec<u8> {
                 entries.extend_from_slice(&8_u16.to_le_bytes());
                 entries.extend_from_slice(&0_u16.to_le_bytes());
                 entries.extend_from_slice(&(k as u32).to_le_bytes());
-                entries.extend_from_slice(&[8, 0, 0, 0x10]);
+                entries.extend_from_slice(&[8, 0, 0, data_type]);
                 entries.extend_from_slice(&v.to_le_bytes());
             }
             None => offsets.push(u32::MAX),
@@ -93,7 +98,17 @@ fn package(id: u32, children: &[Vec<u8>]) -> Vec<u8> {
 }
 
 fn package_with(id: u32, type_id_offset: u32, children: &[Vec<u8>]) -> Vec<u8> {
-    let types = pool(&["integer", "string"]);
+    package_typed(id, type_id_offset, &["integer", "string"], children)
+}
+
+/// A package as [`package_with`] builds it, its type pool `type_names`.
+fn package_typed(
+    id: u32,
+    type_id_offset: u32,
+    type_names: &[&str],
+    children: &[Vec<u8>],
+) -> Vec<u8> {
+    let types = pool(type_names);
     let keys = pool(&["a", "b", "c"]);
     let mut h = Vec::new();
     h.extend_from_slice(&id.to_le_bytes());
@@ -671,4 +686,80 @@ fn the_index_finds_what_the_walk_finds() {
         assert!(n > 0);
         assert_eq!(indexed.packages().count(), walked.packages().count());
     }
+}
+
+/// **A table names its files.** A string value of a type other than
+/// `string` is a file of the package: a layout's `.xml` reads as binary XML,
+/// a `raw` one as it is; a `string` value is text, no file. Each names its
+/// resource, its type, by the type pool after `typeIdOffset`, and the
+/// configuration of its entry: a layout's density variant is its own file.
+#[test]
+fn a_table_names_its_files() {
+    let package = package_typed(
+        0x7f,
+        0,
+        &["layout", "raw", "string"],
+        &[
+            spec(1, 1),
+            typed(1, 0, 0x03, &[Some(0)]),
+            typed(1, 320, 0x03, &[Some(3)]),
+            spec(2, 1),
+            typed(2, 0, 0x03, &[Some(1)]),
+            spec(3, 1),
+            typed(3, 0, 0x03, &[Some(2)]),
+        ],
+    );
+    let data = table(
+        1,
+        Some(pool(&[
+            "res/layout/main.xml",
+            "res/raw/data.xml",
+            "hello.xml",
+            "res/layout-xhdpi-v4/main.xml",
+        ])),
+        &[package],
+    );
+    let arsc = Arsc::parse(&data, &Limits::NONE).unwrap();
+    let package = arsc.package(0x7f).unwrap();
+    assert!(package.type_name(1).unwrap().eq_str("layout"));
+    assert!(package.type_name(0).is_none());
+    assert!(package.type_name(4).is_none());
+    let files: Vec<(u32, String, String, u16, bool)> = arsc
+        .files()
+        .map(|file| {
+            (
+                file.resource.0,
+                file.type_name.unwrap().to_string(),
+                file.path.to_string(),
+                file.config.config().density(),
+                file.is_xml(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        files,
+        [
+            (
+                0x7f01_0000,
+                "layout".to_owned(),
+                "res/layout/main.xml".to_owned(),
+                0,
+                true
+            ),
+            (
+                0x7f01_0000,
+                "layout".to_owned(),
+                "res/layout-xhdpi-v4/main.xml".to_owned(),
+                320,
+                true
+            ),
+            (
+                0x7f02_0000,
+                "raw".to_owned(),
+                "res/raw/data.xml".to_owned(),
+                0,
+                false
+            ),
+        ]
+    );
 }

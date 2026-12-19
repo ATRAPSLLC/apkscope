@@ -490,6 +490,86 @@ impl Config {
         self
     }
 
+    /// Returns the configuration with the locale of BCP 47 tag `tag` as
+    /// aapt2 reads a protobuf table's (`LocaleValue::InitFromBcp47Tag` and
+    /// `WriteTo`), which differs from the platform's reading
+    /// ([`Config::with_bcp47_locale`]). The tag is lowercased and split at
+    /// `-` into one to four subtags, the language first. Of two, the second
+    /// is a region (two or three characters), a script (four, not starting
+    /// with a digit) or a variant (four to eight). Of three, the second is a
+    /// script (four) or a region (two or three), the third a variant (four
+    /// or more) or else the region. Of four: script, region, variant. A
+    /// region is uppercased, a script capitalised; each field keeps what fits
+    /// it. No script is computed. `None` for a tag aapt2 refuses.
+    pub fn with_bcp47_tag(mut self, tag: &str) -> Option<Self> {
+        let parts: Vec<Vec<u8>> = tag
+            .split('-')
+            .map(|p| p.bytes().map(|b| b.to_ascii_lowercase()).collect())
+            .collect();
+        let none: &[u8] = &[];
+        let (language, script, region, variant) = match parts.as_slice() {
+            [language] => (language.as_slice(), none, none, none),
+            [language, second] => match second.len() {
+                2 | 3 => (language.as_slice(), none, second.as_slice(), none),
+                4 if !second.first().is_some_and(u8::is_ascii_digit) => {
+                    (language.as_slice(), second.as_slice(), none, none)
+                }
+                4..=8 => (language.as_slice(), none, none, second.as_slice()),
+                _ => return None,
+            },
+            [language, second, third] => {
+                let (script, region) = match second.len() {
+                    4 => (second.as_slice(), none),
+                    2 | 3 => (none, second.as_slice()),
+                    _ => return None,
+                };
+                if third.len() >= 4 {
+                    (language.as_slice(), script, region, third.as_slice())
+                } else {
+                    (language.as_slice(), script, third.as_slice(), none)
+                }
+            }
+            [language, script, region, variant] => (
+                language.as_slice(),
+                script.as_slice(),
+                region.as_slice(),
+                variant.as_slice(),
+            ),
+            _ => return None,
+        };
+        for (at, zeros) in [
+            (8, &[0_u8; 4][..]),
+            (36, &[0; 4]),
+            (40, &[0; 8]),
+            (52, &[0; 1]),
+            (53, &[0; 8]),
+        ] {
+            self.set_field(at, zeros);
+        }
+        let field = |text: &[u8], width: usize| -> Vec<u8> {
+            let mut out = vec![0_u8; width];
+            for (o, c) in out.iter_mut().zip(text) {
+                *o = *c;
+            }
+            out
+        };
+        let region: Vec<u8> = region.iter().map(u8::to_ascii_uppercase).collect();
+        self.set_field(8, &pack_language_or_region(&field(language, 4), b'a'));
+        self.set_field(10, &pack_language_or_region(&field(&region, 4), b'0'));
+        if !script.is_empty() {
+            let capitalised: Vec<u8> = script
+                .iter()
+                .enumerate()
+                .map(|(i, c)| if i == 0 { c.to_ascii_uppercase() } else { *c })
+                .collect();
+            self.set_field(36, &field(&capitalised, 4));
+        }
+        if !variant.is_empty() {
+            self.set_field(40, &field(variant, 8));
+        }
+        Some(self)
+    }
+
     /// Reads one part of a BCP 47 tag (`assignLocaleComponent`).
     fn assign_locale_part(
         &mut self,

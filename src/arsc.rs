@@ -75,7 +75,8 @@ use crate::{
             TABLE_OVERLAYABLE_POLICY, TABLE_PACKAGE, TABLE_STAGED_ALIAS, TABLE_TYPE,
             TABLE_TYPE_SPEC,
         },
-        pool::{PoolFault, StringPool},
+        pool::{PoolFault, PoolStr, StringPool},
+        value::{ResId, TYPE_STRING},
     },
 };
 
@@ -1065,6 +1066,64 @@ impl<'a> Arsc<'a> {
     /// Returns the first package of id `id`.
     pub fn package(&self, id: u8) -> Option<Package<'a>> {
         self.packages().find(|p| p.id() == u32::from(id))
+    }
+
+    /// Returns the files the table's entries name, in table order: each
+    /// simple value that is a string of the table's pool in a type other than
+    /// `string`, which is how a table points at a file of the package
+    /// (`res/layout/main.xml`). The runtime opens such a file as its type
+    /// reads it: an `.xml` one as binary XML, except a `raw` one, which it
+    /// hands over as it is.
+    pub fn files(&self) -> impl Iterator<Item = TableFile<'a>> + '_ {
+        let values = self.pool;
+        self.packages().flat_map(move |package| {
+            package.types().flat_map(move |chunk| {
+                let type_name = package.type_name(chunk.id());
+                let text = type_name.is_some_and(|name| name.eq_str("string"));
+                let config = chunk.config();
+                chunk.entries().filter_map(move |(index, entry)| {
+                    let value = entry.ok()?.value()?;
+                    if text || value.data_type != TYPE_STRING {
+                        return None;
+                    }
+                    Some(TableFile {
+                        resource: ResId(
+                            (package.id() & 0xff) << 24
+                                | u32::from(chunk.id()) << 16
+                                | u32::from(index),
+                        ),
+                        type_name,
+                        config,
+                        path: values?.lookup(value.data).ok()?,
+                    })
+                })
+            })
+        })
+    }
+}
+
+/// A file a resource table names ([`Arsc::files`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TableFile<'a> {
+    /// The resource naming it.
+    pub resource: ResId,
+    /// The name of the resource's type (`layout`, `raw`).
+    pub type_name: Option<PoolStr<'a>>,
+    /// The configuration of the entry naming it: the runtime opens this file
+    /// for the resource where this configuration is the best match
+    /// ([`Arsc::resolve`]), so one resource's files are its variants
+    /// (`res/layout/main.xml` and `res/layout-land/main.xml`).
+    pub config: ConfigView<'a>,
+    /// The file's path in the package (`res/layout/main.xml`).
+    pub path: PoolStr<'a>,
+}
+
+impl TableFile<'_> {
+    /// Whether the runtime reads the file as binary XML: an `.xml` file of
+    /// any type but `raw`.
+    pub fn is_xml(&self) -> bool {
+        self.path.to_string().ends_with(".xml")
+            && !self.type_name.is_some_and(|name| name.eq_str("raw"))
     }
 }
 
