@@ -39,8 +39,12 @@ use support::dexdump;
 fn fixtures() -> Vec<PathBuf> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/samples");
     let mut out = Vec::new();
-    for dir in ["hello", "dex"] {
-        for e in std::fs::read_dir(root.join(dir)).unwrap() {
+    let dirs = std::fs::read_dir(&root)
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .filter(|p| p.is_dir() && !p.ends_with("build"));
+    for dir in dirs {
+        for e in std::fs::read_dir(dir).unwrap() {
             let p = e.unwrap().path();
             if p.extension().is_some_and(|x| x == "dex") {
                 let listing = p.with_file_name(format!(
@@ -356,13 +360,12 @@ fn check_method(dex: &Dex<'_>, m: &EncodedMethod, want: &dexdump::Method, ctx: &
             if code.debug_info_off() != 0 {
                 let last = last_instruction(&code, &c.insns);
                 let info = dex.debug_info_at(code.debug_info_off()).unwrap();
-                for e in info.events() {
-                    if let DebugEvent::Position { address, line } = e.unwrap() {
-                        if address > last {
-                            break;
-                        }
-                        positions.push((address, line));
+                for position in info.positions() {
+                    let position = position.unwrap();
+                    if position.address > last {
+                        break;
                     }
+                    positions.push((position.address, position.line));
                 }
             }
             assert_eq!(positions, c.positions, "{ctx} positions");

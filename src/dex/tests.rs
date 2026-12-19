@@ -1,5 +1,6 @@
 //! Tests of the DEX skeleton against the hello fixture and mutations of it.
 
+use super::map::{Seam, SeamKind};
 use super::*;
 
 /// Returns the hello fixture's DEX (dexdump listing beside it).
@@ -137,6 +138,93 @@ fn map_order_and_unknown_types_are_notes() {
     let (_, notes) = Dex::parse_with(&m, &Limits::NONE).unwrap();
     assert!(notes.contains(NoteKind::MapUnknownType));
     assert!(notes.contains(NoteKind::MapUnsorted));
+}
+
+/// **The sections of a conforming file tile it.** d8 writes the header
+/// first and the map list last, each section starting where the one before
+/// it ends, rounded up to its own alignment; so the walk's sections start at
+/// zero, follow one another in map order with no byte left over, and the
+/// last ends at the file's size.
+#[test]
+fn the_sections_of_a_conforming_file_tile_it() {
+    let d = hello();
+    let dex = Dex::parse(&d).unwrap();
+    let sections = dex.sections(&Limits::NONE);
+    let map = dex.map().unwrap();
+    assert_eq!(sections.len(), map.items().len());
+    assert_eq!(
+        sections.first().map(|s| (s.kind, s.start)),
+        Some((ItemType::Header, 0))
+    );
+    assert_eq!(sections.last().map(|s| s.kind), Some(ItemType::MapList));
+    assert_eq!(sections.last().and_then(|s| s.end), Some(d.len()));
+    for pair in sections.windows(2) {
+        let (before, after) = (pair[0], pair[1]);
+        let end = before.end.expect("every section of the fixture reads");
+        let align = after.kind.alignment();
+        assert_eq!(
+            after.start,
+            end.div_ceil(align) * align,
+            "{before:?} then {after:?}"
+        );
+    }
+}
+
+/// **Sections meeting out of order are seams, both ways.** A conforming
+/// file has none. With the string ids moved 16 bytes back, into the header,
+/// they overlap the header by 16 bytes and leave 16 bytes before the type ids
+/// that no section holds; the audit notes each where the map item states the
+/// section, and returns the sections it walked.
+#[test]
+fn sections_meeting_out_of_order_are_seams() {
+    let d = hello();
+    let dex = Dex::parse(&d).unwrap();
+    assert_eq!(dex.seams(&dex.sections(&Limits::NONE)), []);
+
+    let strings = dex.map().unwrap().items().get(1).unwrap();
+    assert_eq!(strings.item_type(), ItemType::StringId);
+    let (start, count) = (strings.item_offset() as usize, strings.size() as usize);
+    let mut m = d.clone();
+    put(&mut m, strings.offset() + 8, (start - 16) as u32);
+    let (moved, mut notes) = Dex::parse_with(&m, &Limits::NONE).unwrap();
+    let sections = moved.audit(&Limits::NONE, &mut notes);
+    assert_eq!(
+        sections,
+        moved.sections(&Limits::NONE),
+        "the audit walks the same sections"
+    );
+    let seams = moved.seams(&sections);
+    let entry = strings.offset();
+    let next = moved.map().unwrap().items().get(2).unwrap().offset();
+    assert_eq!(
+        seams,
+        [
+            Seam {
+                kind: SeamKind::Overlap,
+                from: start,
+                to: start - 16,
+                entry
+            },
+            Seam {
+                kind: SeamKind::Gap,
+                from: start - 16 + 4 * count,
+                to: start + 4 * count,
+                entry: next
+            },
+        ]
+    );
+    assert_eq!(seams.iter().map(Seam::len).collect::<Vec<_>>(), [16, 16]);
+    for (kind, seam) in [
+        (NoteKind::SectionOverlap, &seams[0]),
+        (NoteKind::SectionGap, &seams[1]),
+    ] {
+        assert!(
+            notes
+                .iter()
+                .any(|n| n.kind == kind && n.offset == seam.entry + 8),
+            "{kind:?} noted at its map item"
+        );
+    }
 }
 
 #[test]

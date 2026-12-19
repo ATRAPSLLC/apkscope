@@ -116,6 +116,8 @@ pub struct Dex<'a> {
     map: Option<MapList<'a>>,
     /// The caller's bound on the bytes searched for one string's end.
     string_bytes: usize,
+    /// Which entry of its container the file is, counted from 0.
+    entry: usize,
 }
 
 /// One id section as the header places it.
@@ -144,7 +146,7 @@ impl<'a> Dex<'a> {
     /// the magic is not `dex\n` and three digits; [`Error::Unsupported`] for a
     /// version above 041 or a byte-swapped file.
     pub fn parse(data: &'a [u8]) -> Result<Self> {
-        Self::parse_at(data, 0, None, &Limits::NONE, true)
+        Self::parse_at(data, 0, 0, None, &Limits::NONE, true)
     }
 
     /// Reads the skeleton as [`Dex::parse`] does and returns its notes.
@@ -154,13 +156,14 @@ impl<'a> Dex<'a> {
     /// The errors of [`Dex::parse`].
     pub fn parse_with(data: &'a [u8], limits: &Limits) -> Result<(Self, Notes)> {
         let mut notes = Notes::new(limits);
-        let dex = Self::parse_at(data, 0, Some(&mut notes), limits, true)?;
+        let dex = Self::parse_at(data, 0, 0, Some(&mut notes), limits, true)?;
         Ok((dex, notes))
     }
 
     /// Reads the skeleton of the file whose header is at `header_off` of
-    /// `input`, pushing the skeleton's notes into `notes` when given; the
-    /// string bound of `limits` applies to every later string read. A
+    /// `input`, its container's `entry`th, pushing the skeleton's notes into
+    /// `notes` when given; the string bound of `limits` applies to every
+    /// later string read. A
     /// `standalone` read of a container's first entry notes that more follow;
     /// [`DexContainer`](container::DexContainer) reads every entry itself.
     ///
@@ -170,6 +173,7 @@ impl<'a> Dex<'a> {
     fn parse_at(
         input: &'a [u8],
         header_off: usize,
+        entry: usize,
         mut notes: Option<&mut Notes>,
         limits: &Limits,
         standalone: bool,
@@ -279,6 +283,7 @@ impl<'a> Dex<'a> {
             header,
             map: None,
             string_bytes: usize::try_from(limits.string_bytes).unwrap_or(usize::MAX),
+            entry,
         };
 
         // A container read through `Dex::parse` holds more files than this one.
@@ -449,6 +454,15 @@ impl<'a> Dex<'a> {
     /// Returns the data range every stored offset is relative to.
     pub fn data(&self) -> &'a [u8] {
         self.data.0
+    }
+
+    /// Returns which entry of its container the file is, counted from 0: 0
+    /// for a file read on its own ([`Dex::parse`]) and for a container's
+    /// first, `n` for the entry [`DexContainer::get`](container::DexContainer::get)
+    /// returns for `n`. Each entry has id sections of its own, so an id names
+    /// an item only together with the entry it was read in.
+    pub fn entry(&self) -> usize {
+        self.entry
     }
 
     /// Returns the offset of [`Dex::data`] in the input.
